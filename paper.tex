@@ -1,0 +1,1233 @@
+% ------ document class ------
+% \documentclass[conference]{IEEEtran}
+\documentclass[letterpaper]{article}
+
+% ------ font / margins / spacing ------
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{setspace}
+\singlespacing
+% ------ reference support ------
+% The ACS template recommends biblatex with style=chem-acs.
+% This one-file conversion keeps your existing manual bibliography, so natbib
+% is used for ACS-like superscript numeric citations.
+\usepackage[super,sort&compress,numbers]{natbib}
+
+% ------ graphics / floats ------
+\usepackage{graphicx}
+\usepackage{float}
+\newfloat{scheme}{htbp}{los}
+\floatname{scheme}{Scheme}
+\newfloat{chart}{htbp}{loc}
+\floatname{chart}{Chart}
+\newfloat{graph}{htbp}{loh}
+\floatname{graph}{Graph}
+
+% ------ common packages ------
+\usepackage{chemformula}
+\usepackage[version=4]{mhchem}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{enumitem}
+\usepackage{authblk}
+\usepackage{hyperref}
+\usepackage{subcaption}
+
+% ------ package configuration ------
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+% ACS template commonly uses unnumbered sections.
+\setcounter{secnumdepth}{-1}
+
+% -----------------------------------------------------------------------------
+% Colors
+% -----------------------------------------------------------------------------
+\definecolor{InkBlue}{HTML}{16324F}
+\definecolor{DeepBlue}{HTML}{1D3557}
+\definecolor{SoftBlue}{HTML}{DCEEFF}
+\definecolor{Teal}{HTML}{2A9D8F}
+\definecolor{SoftTeal}{HTML}{DDF7F3}
+\definecolor{Orange}{HTML}{F4A261}
+\definecolor{SoftOrange}{HTML}{FFF0DB}
+\definecolor{Purple}{HTML}{7B61FF}
+\definecolor{SoftPurple}{HTML}{EEE9FF}
+\definecolor{DropGray}{HTML}{9CA3AF}
+\definecolor{PanelFill}{HTML}{F8FBFF}
+
+% -----------------------------------------------------------------------------
+% Styles
+% -----------------------------------------------------------------------------
+\tikzset{
+module box/.style={
+  rounded corners=9pt,
+  draw=InkBlue,
+  fill=PanelFill,
+  line width=1.1pt,
+  inner sep=6pt
+},
+pass box/.style={
+  rounded corners=13pt,
+  draw=InkBlue!45,
+  fill=InkBlue!2,
+  line width=0.9pt,
+  densely dashed,
+  inner sep=10pt
+},
+formula box/.style={
+  rounded corners=5pt,
+  draw=InkBlue,
+  fill=SoftPurple,
+  line width=0.9pt,
+  align=center,
+  inner xsep=5pt,
+  inner ysep=5pt,
+  font=\scriptsize
+},
+sample box/.style={
+  rounded corners=7pt,
+  draw=InkBlue,
+  fill=SoftTeal,
+  line width=1.0pt,
+  align=center,
+  inner xsep=7pt,
+  inner ysep=7pt,
+  font=\scriptsize
+},
+title label/.style={
+  font=\footnotesize\bfseries,
+  text=InkBlue,
+  align=center
+},
+sublabel/.style={
+  font=\scriptsize,
+  text=InkBlue!82,
+  align=center
+},
+active neuron/.style={
+  circle,
+  minimum size=6.3pt,
+  inner sep=0pt,
+  draw=InkBlue,
+  fill=Teal!55,
+  line width=0.65pt
+},
+active neuron orange/.style={
+  circle,
+  minimum size=6.3pt,
+  inner sep=0pt,
+  draw=InkBlue,
+  fill=Orange!65,
+  line width=0.65pt
+},
+active neuron purple/.style={
+  circle,
+  minimum size=6.3pt,
+  inner sep=0pt,
+  draw=InkBlue,
+  fill=Purple!45,
+  line width=0.65pt
+},
+dropped neuron/.style={
+  circle,
+  minimum size=6.3pt,
+  inner sep=0pt,
+  draw=DropGray!90,
+  fill=DropGray!22,
+  line width=0.65pt
+},
+edge style/.style={
+  draw=Teal!70!InkBlue,
+  line width=0.55pt,
+  opacity=0.78
+},
+faint edge style/.style={
+  draw=DropGray!65,
+  line width=0.45pt,
+  opacity=0.40
+},
+dropout edge style/.style={
+  draw=DropGray!75,
+  line width=0.5pt,
+  dashed,
+  opacity=0.50
+},
+arrow style/.style={
+  -{Latex[length=2.7mm,width=2.0mm]},
+  draw=InkBlue,
+  line width=1.0pt,
+  rounded corners=3pt
+},
+loop arrow/.style={
+  -{Latex[length=2.5mm,width=1.9mm]},
+  draw=Purple!85!InkBlue,
+  line width=0.95pt,
+  rounded corners=5pt
+},
+cross dropout/.style={
+  draw=DropGray!95,
+  line width=0.9pt,
+  line cap=round
+}
+}
+
+% ----- title and authors ------
+
+
+\title{Active Learning for ADMET Properties}
+
+\author[1]{Viktor Najdovski}
+\author[1]{Jana Hristova}
+\author[2]{Viktorija Vodilovska}
+\author[1]{Ilinka Ivanoska*}
+
+\affil[1]{Faculty of Computer Science and Engineering, Ss. Cyril and Methodius University, Skopje, North Macedonia}
+\affil[2]{Graduate School of Life Sciences, Utrecht University}
+
+\begin{document}
+\date{}
+% viktor.najdovski@students.finki.ukim.mk, jana.hristova@students.finki.ukim.mk,\\ v.vodilovska@studentsuu.nl, ilinka.ivanoska@finki.ukim.mk
+
+% \thanks{Viktorija Vodilovska/Ilinka Ivanoska? is the corresponding author.}
+% \thanks{Viktor Najdovski and Jana Hristova contributed equally.}
+% \thanks{Supported by Faculty of Computer Science and Engineering, Skopje, N. Macedonia.}
+
+
+\maketitle
+
+% ------ abstract ------
+\begin{abstract}
+% ------ abstract ------
+Experimental ADMET profiling is a critical bottleneck in early-stage drug discovery, where assay costs and limited throughput constrain the training data available for predictive models. We present an active-learning framework built on a Bayesian GNN that fuses graph, fingerprint, and ChemBERTa representations with a heteroscedastic head, and evaluate seven batch acquisition strategies under MC Dropout and Deep Ensemble backends on the OpenADMET ExpansionRx benchmark, with Mondrian conformal calibration providing prediction intervals throughout. The main result is not that active learning is uniformly better than random acquisition, but that its value is strongly endpoint-dependent. In the final paired-bootstrap analysis over seven validated endpoints, MC Dropout shows significant RMSE gains over random on 3/7 endpoints and Deep Ensembles on 4/7, while significant degradations remain common. Diversity-aware methods, especially Core-set, are generally more reliable than pure uncertainty ranking, and Deep Ensembles reduce RMSE relative to MC Dropout in 40/49 matched endpoint--method comparisons at approximately $5\times$ the training cost.
+\end{abstract}
+
+\section*{Keywords}
+ADMET prediction; active learning; Bayesian graph neural networks; uncertainty quantification; conformal prediction; molecular property prediction
+
+\section*{Abbreviations}
+ADMET, absorption, distribution, metabolism, excretion, and toxicity; AL, active learning; GNN, graph neural network; MC, Monte Carlo; RMSE, root mean squared error; MAE, mean absolute error; PICP, prediction interval coverage probability; NLL, negative log-likelihood.
+
+% ------ introduction ------
+\section{Introduction}
+\label{sec:intro}
+% ------ introduction ------
+Before a drug candidate can enter clinical trials, it must pass a battery of laboratory tests in order to determine its ADMET (absorption, distribution, metabolism, excretion, toxicity) profile. A typical pharmaceutical library contains millions of candidates, yet a single ADMET assay, requiring a purified compound, specialized cell lines or microsomes, and liquid-handling equipment, can cost tens to hundreds of dollars per molecule and take days to weeks per batch ~\cite{Feinberg2019PotentialNet}. Machine learning models can predict these properties, but reliable generalization requires large, chemically diverse training sets which experimental budgets rarely allow.
+
+Active learning (AL) addresses this by iteratively selecting which molecules to measure. In the pool-based batch setting used here, a model is trained on a small initial labeled set, scores the unlabeled pool, acquires the most informative batch for measurement, and retrains. If the selection criterion is well-calibrated, the model reaches good predictive accuracy with far fewer labeled examples than random sampling would require.
+
+Applying this idea to ADMET prediction is not straightforward. Pure uncertainty sampling tends to select structurally redundant compounds from the same sparse region of chemical space, wasting the experimental budget on near-duplicates. Wet-lab measurements also carry irreducible noise: if aleatoric and epistemic uncertainty are conflated, the model may prioritize inherently noisy assay conditions rather than genuinely undersampled chemical space. Finally, ADMET endpoints have very different marginal distributions so a single modeling and evaluation strategy does not transfer cleanly across tasks.
+
+We address these issues through a Bayesian GNN with a heteroscedastic prediction head that explicitly separates epistemic from aleatoric variance, seven batch acquisition strategies spanning uncertainty-only and diversity-aware methods, Mondrian conformal calibration for coverage-guaranteed prediction intervals, and endpoint-specific variance-stabilizing transforms (identity, Yeo-Johnson, or Box-Cox) with all metrics reported in original experimental units. The benchmark spans eight OpenADMET ExpansionRx regression endpoints covering physicochemical, metabolic, transport, and protein-binding properties; the final paired-bootstrap claims in this paper use seven currently validated endpoints.
+
+% ------ related work ------
+\section{Related Work}
+\label{sec:related}
+% ------ related work ------
+
+\subsection{Molecular Property Prediction}
+ 
+Classical ADMET models paired hand-crafted molecular descriptors (e.g., molecular weight, polar surface area, and count of hydrogen-bond donors) with random forests or support-vector machines. Graph neural networks (GNNs) moved beyond fixed descriptors by learning representations directly from the molecular graph, with PotentialNet~\cite{Feinberg2019PotentialNet} demonstrating large accuracy gains across several ADMET endpoints. Community benchmarks such as MoleculeNet~\cite{Wu2018MoleculeNet} and the Therapeutics Data Commons (TDC)~\cite{Huang2021TDC} subsequently enabled systematic comparisons across dozens of tasks and standardized evaluation protocols. More recently, chemical language models pretrained on millions of SMILES strings, such as ChemBERTa~\cite{Chithrananda2020ChemBERTa} and MolBERT, have produced transferable embeddings that are especially helpful when labeled data is scarce. Most of these models are trained on a fixed, randomly split dataset; how to select which molecules to label in order to build training sets efficiently has received comparatively little attention in the ADMET modeling literature.
+
+\subsection{Uncertainty Quantification}
+ 
+Two practical families dominate current work. \textbf{MC Dropout}~\cite{Gal2016} keeps dropout active at inference time and runs $T$ stochastic forward passes; adding a heteroscedastic output head~\cite{Kendall2017Uncertainties} yields a full epistemic--aleatoric decomposition at the cost of a single stored model. \textbf{Deep Ensembles}~\cite{Lakshminarayanan2017} train $M$ independently initialized networks whose disagreement captures a broader region of parameter space~\cite{Fort2019DeepEnsemblesLoss}, producing better-calibrated intervals under distributional shift~\cite{Ovadia2019CanYouTrust}---a pattern confirmed on molecular property tasks~\cite{Ryu2019DeepHeuristic,Hirschfeld2020Uncertainty}---at the cost of $M\times$ the training and retraining overhead.
+
+\subsection{Conformal Prediction}
+ 
+Mondrian conformal prediction~\cite{Vovk2003Mondrian} stratifies the standard conformal calibration set on a grouping variable---here, binned predicted uncertainty---producing intervals that are narrow where the model is confident and wider where it is not, while preserving the finite-sample coverage guarantee~\cite{Vovk2005AlgorithmicLearning,Angelopoulos2023Gentle}.
+
+\subsection{Active Learning for ADMET}
+
+Pool-based uncertainty sampling ~\cite{Settles2009} is the simplest AL strategy: each round, query the single unlabeled point about which the model is most uncertain. Chen~\emph{et~al.}~\cite{Chen2024FAMEAL} applied this idea to site-of-metabolism prediction, identifying which atom in a drug molecule is modified by liver enzymes, and matched a fully supervised model while labeling only ${\sim}20\%$ of atoms. Masood~\emph{et~al.}~\cite{Masood2025BERTAL} combined a pretrained molecular language model with a Bayesian AL loop for multi-task toxicity prediction, halving the labeling budget needed to reach a target accuracy. Bailey~\emph{et~al.}~\cite{Bailey2024DeepBatch} proposed COVDROP, which builds an epistemic covariance matrix from stochastic prediction samples and greedily maximizes joint batch variance via Cholesky decomposition. On permeability, solubility, and lipophilicity, COVDROP reached within $10\%$ of the full-data RMSE with only a few hundred labeled molecules. Each of these studies targets one or two endpoints and evaluates at most two acquisition strategies. No prior work systematically compares batch-diverse acquisition functions across a broad range of ADMET assay types nor examines how the choice of uncertainty backend (MC dropout vs. deep ensembles) interacts with acquisition strategy.
+
+\subsection{Batch Acquisition Functions}
+
+In practice, assays are run in plates of tens to hundreds of compounds, so selecting one molecule per AL round is unrealistic. Naive top-$k$ uncertainty sampling simply picks the $k$ most uncertain molecules, which often cluster in a narrow region of chemical space and provide redundant information.
+
+Diversity-based methods spread the batch across the feature space. Core-set~\cite{Sener2018CoreSet} selects points that minimize the maximum distance from any unlabeled molecule to its nearest labeled neighbor, ensuring broad coverage. BADGE~\cite{Ash2020BADGE} first computes "gradient embeddings", vectors that capture both the model's uncertainty and the direction of steepest loss, and then applies k-means++ to pick a diverse, high-uncertainty batch. 
+
+Covariance-based methods model the statistical dependencies within a candidate batch. BatchBALD~\cite{Kirsch2019BatchBALD} maximizes the mutual information between the joint labels of the batch and the model parameters, preferring batches whose members are individually uncertain yet complementary. COVDROP~\cite{Bailey2024DeepBatch} constructs an epistemic covariance matrix from a set of stochastic predictions: each entry encodes how correlated two molecules' prediction uncertainties are. A greedy Cholesky decomposition then selects molecules one by one, at each step choosing the candidate that adds the most independent variance to the batch, effectively avoiding redundant selections without an explicit distance computation.
+
+% ------ materials and methods ------
+\section{Materials and Methods}
+\label{sec:materials&methods}
+% ------ materials and methods ------
+
+\subsection{Exploratory Data Analysis}
+ 
+We use the OpenADMET ExpansionRx dataset from Hugging Face~\cite{Openadmet2024}, a curated collection of ADMET measurements for drug-like small molecules. Each endpoint is an independent regression task; molecules with missing labels for a given endpoint are excluded, yielding between 1{,}003 (MBPB) and 5{,}574 (KSOL) examples per task. The eight endpoints span four pharmacological property classes:
+ 
+\begin{itemize}
+    \item \textbf{Physicochemical:} LogD (lipophilicity) and KSOL (kinetic aqueous solubility).
+    \item \textbf{Metabolic stability:} HLM CLint and MLM CLint (intrinsic clearance in human and mouse liver microsomes, respectively).
+    \item \textbf{Intestinal transport:} Caco-2 Papp A$\to$B (apparent permeability through a model intestinal cell layer) and Caco-2 Efflux Ratio (efflux transporter activity).
+    \item \textbf{Murine protein binding:} MPPB and MBPB (fraction of compound unbound in mouse plasma or brain; only the unbound fraction is pharmacologically active).
+\end{itemize}
+ 
+\textbf{Summary statistics} are shown in Table~\ref{tab:summary_stats}. LogD is broadly symmetric ($\text{skew} = -0.30$) and needs no preprocessing. Metabolic clearance spans several orders of magnitude and contains many zero-clearance compounds, reflecting the bimodal nature of hepatic metabolism. The Caco-2 efflux ratio has a median near unity (1.38) but reaches 105.64, indicating that a subset of compounds is actively pumped out by intestinal transporters. Protein binding fractions are concentrated at low unbound values, meaning most compounds are heavily bound to plasma or tissue proteins.
+
+
+\begin{table}[h]
+\centering
+\caption{Summary statistics per endpoint.}
+\label{tab:summary_stats}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Endpoint & $n$ & Min & Median & Max & Units \\
+\midrule
+LogD                & 5{,}318 & $-2.00$ & $2.10$   & $5.20$        & ---             \\
+KSOL                & 5{,}574 & $0.00$  & $131.00$ & $325.00$      & $\mu$M          \\
+HLM CLint           & 4{,}219 & $0.00$  & $16.40$  & $2{,}589.90$  & mL/min/kg       \\
+MLM CLint           & 5{,}035 & $0.00$  & $219.65$ & $10{,}354.80$ & mL/min/kg       \\
+Caco-2 Papp A$\to$B & 2{,}378 & $0.00$  & $9.82$   & $51.41$       & $10^{-6}$\,cm/s \\
+Caco-2 Efflux Ratio & 2{,}382 & $0.26$  & $1.38$   & $105.64$      & ---             \\
+MPPB                & 1{,}550 & $0.00$  & $8.90$   & $87.60$       & \% unbound      \\
+MBPB                & 1{,}003 & $0.00$  & $3.38$   & $99.23$       & \% unbound      \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Target transformations.} Many machine learning models assume approximately normally distributed targets. When raw measurements are heavily skewed, as with clearance and protein binding endpoints, training on untransformed values yields poor tail predictions. We therefore select a variance-stabilizing transform per endpoint based on skewness and kurtosis (Table~\ref{tab:skewness}). LogD, KSOL, and Caco-2 Papp are near-symmetric and require no transformation. The two clearance endpoints and two protein binding endpoints are right-skewed; we apply the Yeo-Johnson transform~\cite{Yeo2000PowerTransform}, a flexible power transform that, unlike Box-Cox, handles zero and negative values. Caco-2 Efflux Ratio is strictly positive and similarly skewed; Box-Cox with a small additive shift is used. All models train on transformed targets; metrics are always reported after inverting the transform, ensuring that error values are directly interpretable by experimentalists.
+
+\begin{table}[h]
+\centering
+\caption{Skewness analysis and target transformations.}
+\label{tab:skewness}
+\begin{tabular}{lccc}
+\toprule
+Endpoint             & Skewness & Kurtosis & Transform    \\
+\midrule
+LogD                 & $-0.30$  & $0.05$   & None         \\
+KSOL                 & $0.00$   & $-1.74$  & None         \\
+HLM CLint            & $6.99$   & $79.72$  & Yeo--Johnson \\
+MLM CLint            & $4.19$   & $25.59$  & Yeo--Johnson \\
+Caco-2 Papp A$\to$B  & $0.85$   & $-0.02$  & None         \\
+Caco-2 Efflux Ratio  & $5.90$   & $43.90$  & Box--Cox     \\
+MPPB                 & $1.78$   & $3.21$   & Yeo--Johnson \\
+MBPB                 & $3.43$   & $15.54$  & Yeo--Johnson \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cluster-based splitting.} A random train/validation/test split is problematic for molecular data: structurally similar molecules (within the same chemotype or scaffold family) may land on both sides of the split, allowing the model to generalize superficially by memorizing local structure-activity relationships rather than learning transferable rules.
+ 
+To enforce a more realistic evaluation, we cluster molecules by structural similarity and assign entire clusters to a single partition. Each molecule is encoded as an ECFP4 circular fingerprint (2{,}048 bits, radius 2), dimensionality is reduced to 64 with truncated SVD, and clustering is performed with MiniBatchKMeans using $k=\lceil\sqrt{n}\rceil$ clusters. The resulting cluster-size distribution has a long tail: a few dominant chemotypes account for most molecules, while many clusters are sparsely populated (Fig.~\ref{fig:clusters}). A UMAP projection confirms this heterogeneity (Fig.~\ref{fig:umap}).
+ 
+We assign whole clusters to train/validation/test in a 68/12/20 ratio. The $20\%$ test set provides stable metric estimation; the $12\%$ validation set supports early stopping and Mondrian conformal calibration; and the remaining $68\%$ forms the training pool, split into an initial labeled set and the unlabeled pool for active learning. This chemotype-level separation is maintained throughout all experiments, ensuring that reported metrics reflect genuine generalization to unseen molecular scaffolds.
+
+
+\begin{figure}[t]
+    \centering
+
+    \begin{subfigure}[t]{0.4\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{umap.png}
+        \caption{UMAP clusters}
+        \label{fig:umap}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.59\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{clusters.png}
+        \caption{Cluster size distribution}
+        \label{fig:clusters}
+    \end{subfigure}
+
+    \caption{UMAP visualization and cluster size distribution.}
+    \label{fig:umap_clusters}
+\end{figure}
+
+\subsection{Model Architecture}
+ 
+Given the heterogeneity of ADMET endpoints described above, we design a model that fuses three complementary molecular representations to capture information at different scales.
+ 
+Each molecule is first converted into a graph where atoms are nodes (featurized by element type, formal charge, hybridization, etc.) and bonds are edges (featurized by bond type, stereochemistry, and ring membership). Four GINEConv message-passing layers ($H=256$ hidden channels) with GraphNorm, virtual-node augmentation, residual connections, and dropout ($p=0.20$) propagate information across the graph, and a global attention pooling layer aggregates the result into a graph-level vector $\mathbf{g}\in\mathbb{R}^{256}$.
+ 
+To complement these learned features, we concatenate ECFP4 fingerprints (2{,}048 bits) with nine physicochemical descriptors from RDKit (e.g., molecular weight, topological polar surface area, number of rotatable bonds), yielding an auxiliary vector $\mathbf{a} \in \mathbb{R}^{2057}$, and extract the \texttt{[CLS]} embedding ($\mathbf{p} \in \mathbb{R}^{768}$) from a frozen ChemBERTa~\cite{Chithrananda2020ChemBERTa} encoder.
+ 
+The three vectors are concatenated into $\mathbf{h} = [\mathbf{g} \,\|\, \mathbf{a} \,\|\, \mathbf{p}]
+\in \mathbb{R}^{3081}$ and fed into two parallel prediction heads. A mean head (Linear$\to$ReLU$\to$Dropout$\to$Linear(1)) produces the point estimate $\hat{\mu}$, and a log-variance head of identical architecture (output clamped to $[-10,\,5]$) predicts the per-molecule aleatoric noise $\widehat{\log\sigma^2}$. The model is trained by minimizing the Gaussian negative log-likelihood (NLL).
+
+
+\subsection{Uncertainty Estimation}
+
+Regardless of backend, we decompose total predictive variance into two components. Let $\hat{\mu}^{(s)}$ denote the mean prediction from the $s$-th stochastic sample (a dropout pass or an ensemble member). Given $S$ such samples,
+ 
+\begin{equation}
+  \sigma^{2}_{\mathrm{total}}
+  = \underbrace{\mathrm{Var}_{s}\!\left[\hat{\mu}^{(s)}\right]}_{\sigma^{2}_{\mathrm{epi}}}
+  + \underbrace{\mathbb{E}_{s}\!\left[\exp\!\left(\widehat{\log\sigma^{2}}^{(s)}\right)\right]}_{\sigma^{2}_{\mathrm{ale}}},
+  \label{eq:var_decomp}
+\end{equation}
+ 
+where $\sigma^{2}_{\mathrm{epi}}$ captures variance arising from limited training data and $\sigma^{2}_{\mathrm{ale}}$ reflects irreducible measurement noise. The predictive mean is $\bar{\mu} = S^{-1}\!\sum_{s}\hat{\mu}^{(s)}$.
+We also track the mutual-information proxy
+$\mathrm{MI} = \tfrac{1}{2}\log\!\bigl(1 +
+\sigma^{2}_{\mathrm{epi}}/\sigma^{2}_{\mathrm{ale}}\bigr)$:
+a high MI flags regions of chemical space where additional labeled data would most reduce model error.
+ 
+The two backends differ in how $S$ is generated and in their cost--quality trade-off.
+
+\subsubsection{MC Dropout}
+\label{subsec:mcdropout}
+ 
+MC dropout~\cite{Gal2016} keeps all dropout layers~\cite{Srivastava2014} active at inference time and performs $T$ stochastic forward passes ($S = T$).
+ 
+Running $T$ passes over a large unlabeled pool at every AL round is expensive, so we adopt a two-stage strategy: a rapid screen with $T_{\mathrm{screen}} = 8$ identifies a shortlist (top $5\!\times\!k$ candidates by epistemic uncertainty), and a refined evaluation with $T_{\mathrm{acq}} = 96$ scores only the shortlist. For calibration and final evaluation we use $T_{\mathrm{val}} = T_{\mathrm{test}} = 128$.
+
+
+
+\subsubsection{Deep Ensembles}
+\label{subsec:ensemble}
+ 
+We train $M = 5$ independently initialized members~\cite{Lakshminarayanan2017}, following the convention in molecular property prediction~\cite{Hirschfeld2020Uncertainty}. At inference every member runs with dropout disabled, yielding $S = M$ samples. No two-stage screening is needed since all acquisition functions operate on full-pool ensemble predictions directly; for covariance-based methods (COVDROP, BatchBALD) we still shortlist by epistemic uncertainty to keep the $N\!\times\!N$ matrix tractable.
+ 
+Both COVDROP and BatchBALD construct their covariance matrices from a generic set of stochastic predictions---whether $T$ dropout passes or $M$ ensemble members---so the Cholesky batch-selection logic is identical in both cases. We exploit this modularity by evaluating every acquisition function under both backends.\\
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,every node/.style={transform shape}]
+
+% -----------------------------------------------------------------------------
+% Main module boxes
+% -----------------------------------------------------------------------------
+\node[module box, minimum width=4cm, minimum height=4cm] (gnnbox) at (3.00,0.00) {};
+\node[module box, minimum width=3.2cm, minimum height=2.75cm, fill=SoftOrange!62] (varbox) at (8.45,1.75) {};
+\node[module box, minimum width=3.2cm, minimum height=2.75cm, fill=SoftBlue!70]   (meanbox) at (8.45,-1.75) {};
+
+% Input and hidden representation
+\node[title label] (xin) at (-0.15,0) {$x$};
+\draw[arrow style] (xin.east) -- (gnnbox.west);
+
+\node[title label] (hi) at (5.850,0) {$h^{(m)}$};
+\draw[arrow style] (gnnbox.east) -- (hi.west);
+
+% Split into two heads
+\coordinate (split) at (6.35,0);
+\draw[draw=InkBlue, line width=1.0pt, rounded corners=3pt] (hi.east) -- (split);
+\draw[arrow style] (split) |- (varbox.west);
+\draw[arrow style] (split) |- (meanbox.west);
+
+% Module labels
+\node[title label] at (3.00,-1.2) {GNN};
+\node[sublabel]    at (3.00,-1.6) {Ensemble member $m$};
+
+\node[title label] at (8.45,2.75) {Log-Variance Head};
+\node[sublabel]    at (8.45,0.75) {Deterministic inference};
+
+\node[title label] at (8.45,-0.75) {Mean Head};
+\node[sublabel]    at (8.45,-2.75) {Deterministic inference};
+
+% -----------------------------------------------------------------------------
+% GNN drawing
+% -----------------------------------------------------------------------------
+\foreach \y/\i in {1.10/1,0.40/2,-0.30/3,-1.00/4} {\coordinate (g1-\i) at (1.60,\y);}
+\foreach \y/\i in {0.78/1,0.08/2,-0.62/3}          {\coordinate (g2-\i) at (2.55,\y);}
+\foreach \y/\i in {0.78/1,0.08/2,-0.62/3}          {\coordinate (g3-\i) at (3.50,\y);}
+\foreach \y/\i in {1.10/1,0.40/2,-0.30/3,-1.00/4} {\coordinate (g4-\i) at (4.45,\y);}
+
+% Faint connectivity
+\foreach \a in {1,...,4}{\foreach \b in {1,...,3}{\draw[edge style] (g1-\a) -- (g2-\b);}}
+\foreach \a in {1,...,3}{\foreach \b in {1,...,3}{\draw[edge style] (g2-\a) -- (g3-\b);}}
+\foreach \a in {1,...,3}{\foreach \b in {1,...,4}{\draw[edge style] (g3-\a) -- (g4-\b);}}
+
+% Emphasized connections
+\draw[edge style] (g1-1) -- (g2-1);
+\draw[edge style] (g1-2) -- (g2-1);
+\draw[edge style] (g1-3) -- (g2-2);
+\draw[edge style] (g1-4) -- (g2-3);
+\draw[edge style] (g1-4) -- (g2-1);
+\draw[edge style] (g1-1) -- (g2-3);
+\draw[edge style] (g1-2) -- (g2-3);
+
+\draw[edge style] (g2-1) -- (g3-1);
+\draw[edge style] (g2-3) -- (g3-2);
+\draw[edge style] (g2-3) -- (g3-1);
+\draw[edge style] (g2-1) -- (g3-2);
+\draw[edge style] (g2-2) -- (g3-3);
+
+\draw[edge style] (g3-1) -- (g4-1);
+\draw[edge style] (g3-1) -- (g4-3);
+\draw[edge style] (g3-1) -- (g4-4);
+\draw[edge style] (g3-2) -- (g4-3);
+\draw[edge style] (g3-2) -- (g4-1);
+\draw[edge style] (g3-2) -- (g4-4);
+\draw[edge style] (g3-3) -- (g4-2);
+
+% GNN neurons
+\node[active neuron]        (g1n1) at (g1-1) {};
+\node[active neuron]        (g1n2) at (g1-2) {};
+\node[active neuron]        (g1n3) at (g1-3) {};
+\node[active neuron]        (g1n4) at (g1-4) {};
+
+\node[active neuron purple] (g2n1) at (g2-1) {};
+\node[active neuron purple] (g2n2) at (g2-2) {};
+\node[active neuron purple] (g2n3) at (g2-3) {};
+
+\node[active neuron orange] (g3n1) at (g3-1) {};
+\node[active neuron orange] (g3n2) at (g3-2) {};
+\node[active neuron orange] (g3n3) at (g3-3) {};
+
+\node[active neuron]        (g4n1) at (g4-1) {};
+\node[active neuron]        (g4n2) at (g4-2) {};
+\node[active neuron]        (g4n3) at (g4-3) {};
+\node[active neuron]        (g4n4) at (g4-4) {};
+
+% -----------------------------------------------------------------------------
+% Log-variance head
+% -----------------------------------------------------------------------------
+\foreach \y/\i in {2.35/1,1.95/2,1.55/3,1.15/4} {\coordinate (v1-\i) at (7.20,\y);}
+\foreach \y/\i in {2.18/1,1.75/2,1.32/3}          {\coordinate (v2-\i) at (8.35,\y);}
+\coordinate (v3-1) at (9.65,1.75);
+
+\foreach \a in {1,...,4}{\foreach \b in {1,...,3}{\draw[edge style] (v1-\a) -- (v2-\b);}}
+\foreach \a in {1,...,3}{\draw[edge style] (v2-\a) -- (v3-1);}
+
+\draw[edge style] (v1-1) -- (v2-1);
+\draw[edge style] (v1-1) -- (v2-2);
+\draw[edge style] (v1-2) -- (v2-2);
+\draw[edge style] (v1-2) -- (v2-1);
+\draw[edge style] (v1-4) -- (v2-2);
+\draw[edge style] (v1-4) -- (v2-1);
+\draw[edge style] (v1-4) -- (v2-3);
+\draw[edge style] (v2-1) -- (v3-1);
+\draw[edge style] (v2-2) -- (v3-1);
+\draw[edge style] (v2-3) -- (v3-1);
+
+\node[active neuron orange] (v1n1) at (v1-1) {};
+\node[active neuron orange] (v1n2) at (v1-2) {};
+\node[active neuron orange] (v1n3) at (v1-3) {};
+\node[active neuron orange] (v1n4) at (v1-4) {};
+
+\node[active neuron purple] (v2n1) at (v2-1) {};
+\node[active neuron purple] (v2n2) at (v2-2) {};
+\node[active neuron purple] (v2n3) at (v2-3) {};
+
+\node[active neuron orange] (v3n1) at (v3-1) {};
+
+% -----------------------------------------------------------------------------
+% Mean head
+% -----------------------------------------------------------------------------
+\foreach \y/\i in {-1.15/1,-1.55/2,-1.95/3,-2.35/4} {\coordinate (m1-\i) at (7.20,\y);}
+\foreach \y/\i in {-1.32/1,-1.75/2,-2.18/3}          {\coordinate (m2-\i) at (8.35,\y);}
+\coordinate (m3-1) at (9.65,-1.75);
+
+\foreach \a in {1,...,4}{\foreach \b in {1,...,3}{\draw[edge style] (m1-\a) -- (m2-\b);}}
+\foreach \a in {1,...,3}{\draw[edge style] (m2-\a) -- (m3-1);}
+
+\draw[edge style] (m1-1) -- (m2-1);
+\draw[edge style] (m1-1) -- (m2-3);
+\draw[edge style] (m1-2) -- (m2-2);
+\draw[edge style] (m1-3) -- (m2-1);
+\draw[edge style] (m1-3) -- (m2-3);
+\draw[edge style] (m1-4) -- (m2-3);
+\draw[edge style] (m1-4) -- (m2-1);
+\draw[edge style] (m2-1) -- (m3-1);
+\draw[edge style] (m2-2) -- (m3-1);
+\draw[edge style] (m2-3) -- (m3-1);
+
+\node[active neuron]        (m1n1) at (m1-1) {};
+\node[active neuron]        (m1n2) at (m1-2) {};
+\node[active neuron]        (m1n3) at (m1-3) {};
+\node[active neuron]        (m1n4) at (m1-4) {};
+
+\node[active neuron purple] (m2n1) at (m2-1) {};
+\node[active neuron purple] (m2n2) at (m2-2) {};
+\node[active neuron purple] (m2n3) at (m2-3) {};
+
+\node[active neuron]        (m3n1) at (m3-1) {};
+
+% -----------------------------------------------------------------------------
+% Outputs from heads
+% -----------------------------------------------------------------------------
+\node[title label] (logout) at (11.5,1.75)
+{$\log\sigma^{2,(m)}$};
+
+\node[title label] (muout) at (11.5,-1.75)
+{$\mu^{(m)}$};
+
+\draw[arrow style] (varbox.east) -- (logout.west);
+\draw[arrow style] (meanbox.east) -- (muout.west);
+
+% -----------------------------------------------------------------------------
+% Deep ensemble region
+% -----------------------------------------------------------------------------
+\begin{pgfonlayer}{background}
+\node[pass box, draw=Purple!18, fill=Purple!3,
+      fit=(gnnbox)(varbox)(meanbox)(logout)(muout),
+      xshift=-0.44cm, yshift=0.44cm] {};
+
+\node[pass box, draw=Purple!25, fill=Purple!5,
+      fit=(gnnbox)(varbox)(meanbox)(logout)(muout),
+      xshift=-0.22cm, yshift=0.22cm] {};
+
+\node[pass box, fit=(gnnbox)(varbox)(meanbox)(logout)(muout)] (passregion) {};
+\end{pgfonlayer}
+
+\node[font=\scriptsize, text=Purple!85!InkBlue]
+  at ($(passregion.north)+(0,0.45)$)
+  {$M$ independently trained models};
+
+% Compact ensemble output collection
+\node[sample box, minimum width=3.8cm, minimum height=1.25cm] (samples) at (14.85,0)
+{$\left\{(\mu^{(m)},\log\sigma^{2,(m)})\right\}_{m=1}^{M}$\\
+\textcolor{InkBlue!78}{ensemble outputs}};
+
+% log sigma -> top side
+\draw[arrow style]
+  (logout.east) -- ++(0.35,0) -| (samples.north);
+
+% mu -> bottom side
+\draw[arrow style]
+  (muout.east) -- ++(0.35,0) -| (samples.south);
+
+% -----------------------------------------------------------------------------
+% Uncertainty decomposition
+% -----------------------------------------------------------------------------
+\node[title label] at (20.45,2.75) {Prediction and uncertainty};
+
+\node[formula box, fill=SoftTeal, minimum width=5.10cm] (pred) at (20.45, 2.00)
+{$\displaystyle \hat{y}=\frac{1}{M}\sum_{m=1}^{M}\mu^{(m)}$};
+
+\node[formula box, fill=SoftPurple, minimum width=5.10cm] (epi) at (20.45, 0.67)
+{$\displaystyle \mathrm{Epistemic}=\operatorname{Var}_{m}\!\left(\mu^{(m)}\right)$};
+
+\node[formula box, fill=SoftOrange, minimum width=5.10cm] (ale) at (20.45,-0.67)
+{$\displaystyle \mathrm{Aleatoric}=\frac{1}{M}\sum_{m=1}^{M}\exp\!\left(\log\sigma^{2,(m)}\right)$};
+
+\node[formula box, fill=SoftBlue, minimum width=5.10cm] (total) at (20.45,-2.00)
+{$\displaystyle \mathrm{Total}=\mathrm{Epistemic}+\mathrm{Aleatoric}$};
+
+\coordinate (decompSplit) at (17.35,0);
+
+\draw[draw=InkBlue, line width=1.0pt, rounded corners=3pt] (samples.east) -- (decompSplit);
+\draw[arrow style] (decompSplit) |- (pred.west);
+\draw[arrow style] (decompSplit) |- (epi.west);
+\draw[arrow style] (decompSplit) |- (ale.west);
+\draw[arrow style] (decompSplit) |- (total.west);
+
+\end{tikzpicture}%
+}
+\caption{Deep ensemble uncertainty estimation architecture. Each ensemble member is trained independently and produces a predictive mean and log-variance. Epistemic uncertainty is estimated from disagreement between ensemble means, while aleatoric uncertainty is estimated from the predicted variances.}
+\label{fig:deep_ensemble_architecture}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,every node/.style={transform shape}]
+
+% -----------------------------------------------------------------------------
+% Main module boxes
+% -----------------------------------------------------------------------------
+\node[module box, minimum width=4cm, minimum height=4cm] (gnnbox) at (3.00,0.00) {};
+\node[module box, minimum width=3.2cm, minimum height=2.75cm, fill=SoftOrange!62] (varbox) at (8.45,1.75) {};
+\node[module box, minimum width=3.2cm, minimum height=2.75cm, fill=SoftBlue!70]   (meanbox) at (8.45,-1.75) {};
+
+% Input and hidden representation
+\node[title label] (xin) at (-0.15,0) {$x$};
+\draw[arrow style] (xin.east) -- (gnnbox.west);
+
+\node[title label] (hi) at (5.850,0) {$h^{(t)}$};
+\draw[arrow style] (gnnbox.east) -- (hi.west);
+
+% Split into two heads
+\coordinate (split) at (6.35,0);
+\draw[draw=InkBlue, line width=1.0pt, rounded corners=3pt] (hi.east) -- (split);
+\draw[arrow style] (split) |- (varbox.west);
+\draw[arrow style] (split) |- (meanbox.west);
+
+% Module labels
+\node[title label] at (3.00,-1.2) {GNN};
+\node[sublabel]    at (3.00,-1.6) {MC Dropout ON};
+
+\node[title label] at (8.45,2.75) {Log-Variance Head};
+\node[sublabel]    at (8.45,0.75) {Dropout ON};
+
+\node[title label] at (8.45,-0.75) {Mean Head};
+\node[sublabel]    at (8.45,-2.75) {Dropout ON};
+
+% -----------------------------------------------------------------------------
+% GNN drawing
+% -----------------------------------------------------------------------------
+\foreach \y/\i in {1.10/1,0.40/2,-0.30/3,-1.00/4} {\coordinate (g1-\i) at (1.60,\y);}
+\foreach \y/\i in {0.78/1,0.08/2,-0.62/3}          {\coordinate (g2-\i) at (2.55,\y);}
+\foreach \y/\i in {0.78/1,0.08/2,-0.62/3}          {\coordinate (g3-\i) at (3.50,\y);}
+\foreach \y/\i in {1.10/1,0.40/2,-0.30/3,-1.00/4} {\coordinate (g4-\i) at (4.45,\y);}
+
+% Faint connectivity
+\foreach \a in {1,...,4}{\foreach \b in {1,...,3}{\draw[faint edge style] (g1-\a) -- (g2-\b);}}
+\foreach \a in {1,...,3}{\foreach \b in {1,...,3}{\draw[faint edge style] (g2-\a) -- (g3-\b);}}
+\foreach \a in {1,...,3}{\foreach \b in {1,...,4}{\draw[faint edge style] (g3-\a) -- (g4-\b);}}
+
+% Emphasized connections
+\draw[edge style] (g1-1) -- (g2-1);
+\draw[edge style] (g1-2) -- (g2-1);
+\draw[dropout edge style] (g1-3) -- (g2-2);
+\draw[edge style] (g1-4) -- (g2-3);
+\draw[edge style] (g1-4) -- (g2-1);
+\draw[edge style] (g1-1) -- (g2-3);
+\draw[edge style] (g1-2) -- (g2-3);
+
+
+\draw[edge style] (g2-1) -- (g3-1);
+\draw[edge style] (g2-3) -- (g3-2);
+\draw[edge style] (g2-3) -- (g3-1);
+\draw[edge style] (g2-1) -- (g3-2);
+\draw[dropout edge style] (g2-2) -- (g3-3);
+
+\draw[edge style] (g3-1) -- (g4-1);
+\draw[edge style] (g3-1) -- (g4-3);
+\draw[edge style] (g3-1) -- (g4-4);
+\draw[edge style] (g3-2) -- (g4-3);
+\draw[edge style] (g3-2) -- (g4-1);
+\draw[edge style] (g3-2) -- (g4-4);
+
+\draw[dropout edge style] (g3-3) -- (g4-2);
+
+% GNN neurons
+\node[active neuron]        (g1n1) at (g1-1) {};
+\node[active neuron]        (g1n2) at (g1-2) {};
+\node[dropped neuron]       (g1n3) at (g1-3) {};
+\node[active neuron]        (g1n4) at (g1-4) {};
+
+\node[active neuron purple] (g2n1) at (g2-1) {};
+\node[dropped neuron]       (g2n2) at (g2-2) {};
+\node[active neuron purple] (g2n3) at (g2-3) {};
+
+\node[active neuron orange] (g3n1) at (g3-1) {};
+\node[active neuron orange] (g3n2) at (g3-2) {};
+\node[dropped neuron]       (g3n3) at (g3-3) {};
+
+\node[active neuron]        (g4n1) at (g4-1) {};
+\node[dropped neuron]       (g4n2) at (g4-2) {};
+\node[active neuron]        (g4n3) at (g4-3) {};
+\node[active neuron]        (g4n4) at (g4-4) {};
+
+% Crosses on dropped neurons
+\foreach \n in {g1n3,g2n2,g3n3,g4n2}{
+  \draw[cross dropout] ($(\n.center)+(-0.055,-0.055)$) -- ($(\n.center)+(0.055,0.055)$);
+  \draw[cross dropout] ($(\n.center)+(-0.055,0.055)$) -- ($(\n.center)+(0.055,-0.055)$);
+}
+
+% -----------------------------------------------------------------------------
+% Log-variance head
+% -----------------------------------------------------------------------------
+\foreach \y/\i in {2.35/1,1.95/2,1.55/3,1.15/4} {\coordinate (v1-\i) at (7.20,\y);}
+\foreach \y/\i in {2.18/1,1.75/2,1.32/3}          {\coordinate (v2-\i) at (8.35,\y);}
+\coordinate (v3-1) at (9.65,1.75);
+
+\foreach \a in {1,...,4}{\foreach \b in {1,...,3}{\draw[faint edge style] (v1-\a) -- (v2-\b);}}
+\foreach \a in {1,...,3}{\draw[faint edge style] (v2-\a) -- (v3-1);}
+
+\draw[edge style] (v1-1) -- (v2-1);
+\draw[edge style] (v1-1) -- (v2-2);
+\draw[edge style] (v1-2) -- (v2-2);
+\draw[edge style] (v1-2) -- (v2-1);
+\draw[edge style] (v1-4) -- (v2-2);
+\draw[edge style] (v1-4) -- (v2-1);
+\draw[dropout edge style] (v1-4) -- (v2-3);
+\draw[edge style] (v2-1) -- (v3-1);
+\draw[edge style] (v2-2) -- (v3-1);
+
+\node[active neuron orange] (v1n1) at (v1-1) {};
+\node[active neuron orange] (v1n2) at (v1-2) {};
+\node[dropped neuron]       (v1n3) at (v1-3) {};
+\node[active neuron orange] (v1n4) at (v1-4) {};
+
+\node[active neuron purple] (v2n1) at (v2-1) {};
+\node[active neuron purple] (v2n2) at (v2-2) {};
+\node[dropped neuron]       (v2n3) at (v2-3) {};
+
+\node[active neuron orange] (v3n1) at (v3-1) {};
+
+\foreach \n in {v1n3,v2n3}{
+  \draw[cross dropout] ($(\n.center)+(-0.055,-0.055)$) -- ($(\n.center)+(0.055,0.055)$);
+  \draw[cross dropout] ($(\n.center)+(-0.055,0.055)$) -- ($(\n.center)+(0.055,-0.055)$);
+}
+
+% -----------------------------------------------------------------------------
+% Mean head
+% -----------------------------------------------------------------------------
+\foreach \y/\i in {-1.15/1,-1.55/2,-1.95/3,-2.35/4} {\coordinate (m1-\i) at (7.20,\y);}
+\foreach \y/\i in {-1.32/1,-1.75/2,-2.18/3}          {\coordinate (m2-\i) at (8.35,\y);}
+\coordinate (m3-1) at (9.65,-1.75);
+
+\foreach \a in {1,...,4}{\foreach \b in {1,...,3}{\draw[faint edge style] (m1-\a) -- (m2-\b);}}
+\foreach \a in {1,...,3}{\draw[faint edge style] (m2-\a) -- (m3-1);}
+
+\draw[edge style] (m1-1) -- (m2-1);
+\draw[edge style] (m1-1) -- (m2-3);
+\draw[dropout edge style] (m1-2) -- (m2-2);
+\draw[edge style] (m1-3) -- (m2-1);
+\draw[edge style] (m1-3) -- (m2-3);
+\draw[edge style] (m1-4) -- (m2-3);
+\draw[edge style] (m1-4) -- (m2-1);
+\draw[edge style] (m2-1) -- (m3-1);
+\draw[edge style] (m2-3) -- (m3-1);
+
+\node[active neuron]        (m1n1) at (m1-1) {};
+\node[dropped neuron]       (m1n2) at (m1-2) {};
+\node[active neuron]        (m1n3) at (m1-3) {};
+\node[active neuron]        (m1n4) at (m1-4) {};
+
+\node[active neuron purple] (m2n1) at (m2-1) {};
+\node[dropped neuron]       (m2n2) at (m2-2) {};
+\node[active neuron purple] (m2n3) at (m2-3) {};
+
+\node[active neuron]        (m3n1) at (m3-1) {};
+
+\foreach \n in {m1n2,m2n2}{
+  \draw[cross dropout] ($(\n.center)+(-0.055,-0.055)$) -- ($(\n.center)+(0.055,0.055)$);
+  \draw[cross dropout] ($(\n.center)+(-0.055,0.055)$) -- ($(\n.center)+(0.055,-0.055)$);
+}
+
+% -----------------------------------------------------------------------------
+% Outputs from heads
+% -----------------------------------------------------------------------------
+\node[title label] (logout) at (11.5,1.75)
+{$\log\sigma^{2,(t)}$};
+
+\node[title label] (muout) at (11.5,-1.75)
+{$\mu^{(t)}$};
+
+\draw[arrow style] (varbox.east) -- (logout.west);
+\draw[arrow style] (meanbox.east) -- (muout.west);
+
+% -----------------------------------------------------------------------------
+% MC sampling region
+% -----------------------------------------------------------------------------
+\begin{pgfonlayer}{background}
+\node[pass box, fit=(gnnbox)(varbox)(meanbox)(logout)(muout)] (passregion) {};
+\end{pgfonlayer}
+
+\draw[loop arrow]
+  ($(passregion.north east)+(-0.20,0.32)$)
+  .. controls ($(passregion.north)+(0.90,0.72)$) and ($(passregion.north)+(-0.90,0.72)$) ..
+  node[above, font=\scriptsize, text=Purple!85!InkBlue]
+  {$T$ stochastic passes}
+  ($(passregion.north west)+(0.20,0.32)$);
+
+% Compact MC output ensemble
+\node[sample box, minimum width=3.80cm, minimum height=1.25cm] (samples) at (14.85,0)
+{$\left\{(\mu^{(t)},\log\sigma^{2,(t)})\right\}_{t=1}^{T}$\\
+\textcolor{InkBlue!78}{MC samples}};
+
+% log sigma -> top side
+\draw[arrow style]
+  (logout.east) -- ++(0.35,0) -| (samples.north);
+
+% mu -> bottom side
+\draw[arrow style]
+  (muout.east) -- ++(0.35,0) -| (samples.south);
+
+% -----------------------------------------------------------------------------
+% Uncertainty decomposition
+% -----------------------------------------------------------------------------
+\node[title label] at (20.45,2.75) {Prediction and uncertainty};
+
+\node[formula box, fill=SoftTeal, minimum width=5.10cm] (pred) at (20.45, 2.00)
+{$\displaystyle \hat{y}=\frac{1}{T}\sum_{t=1}^{T}\mu^{(t)}$};
+
+\node[formula box, fill=SoftPurple, minimum width=5.10cm] (epi) at (20.45, 0.67)
+{$\displaystyle \mathrm{Epistemic}=\operatorname{Var}_{t}\!\left(\mu^{(t)}\right)$};
+
+\node[formula box, fill=SoftOrange, minimum width=5.10cm] (ale) at (20.45,-0.67)
+{$\displaystyle \mathrm{Aleatoric}=\frac{1}{T}\sum_{t=1}^{T}\exp\!\left(\log\sigma^{2,(t)}\right)$};
+
+\node[formula box, fill=SoftBlue, minimum width=5.10cm] (total) at (20.45,-2.00)
+{$\displaystyle \mathrm{Total}=\mathrm{Epistemic}+\mathrm{Aleatoric}$};
+
+\coordinate (decompSplit) at (17.35,0);
+
+\draw[draw=InkBlue, line width=1.0pt, rounded corners=3pt] (samples.east) -- (decompSplit);
+\draw[arrow style] (decompSplit) |- (pred.west);
+\draw[arrow style] (decompSplit) |- (epi.west);
+\draw[arrow style] (decompSplit) |- (ale.west);
+\draw[arrow style] (decompSplit) |- (total.west);
+
+\end{tikzpicture}%
+}
+\caption{MC Dropout uncertainty estimation architecture. Dropout remains active during inference, producing multiple stochastic forward passes through the same trained model. Each pass produces a predictive mean and log-variance. Epistemic uncertainty is estimated from disagreement between stochastic predictions, while aleatoric uncertainty is estimated from the predicted variances.}\label{fig:mcdropout_architecture}
+\end{figure}
+
+\subsection{Training and Fine-Tuning}
+\label{subsec:training}
+
+All models are optimised with AdamW
+($\eta = 3 \!\times\! 10^{-4}$,
+$\lambda = 2 \!\times\! 10^{-4}$), using 12\% linear warmup
+followed by cosine decay.
+Initial training uses early stopping with patience 18 on
+validation NLL; fine-tuning rounds reduce patience to~9.
+Gradient norms are clipped at~1.0.
+
+Under the \textbf{MC dropout backend}, a single model is trained
+on the initial 200-molecule labeled set and \emph{warm-started}
+from the previous round's checkpoint each AL round, with a fresh
+optimiser.
+Under the \textbf{ensemble backend}, each of the $M\!=\!5$
+members is independently initialised with a distinct random seed
+and trained from scratch on the initial labeled set; during AL
+rounds, every member is warm-started from its own checkpoint and
+fine-tuned with a fresh optimiser.
+All hyperparameters are shared across members and across backends.
+
+
+\subsection{Mondrian Conformal Calibration}
+\label{subsec:conformal}
+ 
+We wrap every trained model with Mondrian conformal
+prediction~\cite{Vovk2003Mondrian,Angelopoulos2023Gentle} to
+produce coverage-guaranteed intervals.
+ 
+On the held-out validation set, we compute the conformity score
+$|y_i - \hat{\mu}_i| / \hat{\sigma}_i$ in original units (after
+inverse-transforming prediction and target), where $\hat{\mu}_i$
+and $\hat{\sigma}_i$ come from whichever backend is active.
+Molecules are binned into four groups by predicted total
+uncertainty $\hat{\sigma}$ (at least 12 per bin), and a separate
+quantile threshold is computed per bin.
+A global scaling factor $c$ is found by bisection over
+$[10^{-3}, 32]$ to achieve PICP $\geq 0.95$ on the validation
+set.
+At test time, the interval for prediction $\hat{z}$ with
+uncertainty $\hat{\sigma}$ is
+$f_e^{-1}(\hat{z} \pm c\,\hat{\sigma})$.
+This procedure is identical for both backends and is re-run after
+every AL round as the model improves.
+ 
+\subsection{Batch Acquisition Strategies}
+\label{subsec:acquisition}
+ 
+Each AL round selects a batch of $k = 48$ molecules from the
+unlabeled pool for simulated measurement.
+We run up to 10 rounds from an initial labeled set of 200
+molecules (stratified over 12 regression bins to ensure full
+target-range coverage), repeat every experiment over 10 random
+seeds, and assess significance with paired bootstrap tests
+($B = 10^5$). Below we
+describe the seven acquisition functions, all of which consume
+the epistemic and aleatoric variances from
+Eq.~\eqref{eq:var_decomp} and are agnostic to the uncertainty
+backend.
+ 
+\textbf{1.\ Random.}
+Uniform sampling from the unlabeled pool; the baseline every AL method must beat.
+ 
+\textbf{2.\ Epistemic Top-$k$.}
+Select the $k$ molecules with the highest $\sigma^{2}_{\mathrm{epi}}$.
+Under MC dropout, the two-stage screen (Section~\ref{subsec:mcdropout}) narrows the pool first; under ensembles, the full pool is scored directly.
+ 
+\textbf{3.\ Noise-Aware.}
+Rank by $\sigma^{2}_{\mathrm{epi}} / \sigma^{2}_{\mathrm{ale}}$, down-weighting molecules whose uncertainty is dominated by irreducible assay noise.
+ 
+\textbf{4.\ COVDROP}~\cite{Bailey2024DeepBatch}\textbf{.}
+Builds an epistemic covariance matrix from the $S$ stochastic predictions and applies greedy Cholesky decomposition to select the batch that maximizes joint independent variance.
+ 
+\textbf{5.\ BatchBALD}~\cite{Kirsch2019BatchBALD}\textbf{.}
+Same greedy Cholesky procedure as COVDROP, but on a noise-normalized covariance (epistemic divided by aleatoric) to prevent high-noise molecules from dominating selection.
+ 
+\textbf{6.\ BADGE}~\cite{Ash2020BADGE}\textbf{.}
+Applies $k$-means$++$ to last-layer gradient embeddings scaled by $\sigma_{\mathrm{epi}}$.
+ 
+\textbf{7.\ Core-set $k$-center}~\cite{Sener2018CoreSet}\textbf{.}
+Greedy $k$-center in GNN embedding space $\mathbf{g}$, weighted by epistemic uncertainty.
+
+\section{Results}
+\label{sec:results}
+
+\newcommand{\sig}{\ensuremath{^{\dagger}}}
+
+The central empirical result is that active learning is highly endpoint-dependent in ADMET regression. Non-random acquisition is sometimes clearly useful, but it does not uniformly improve over random sampling even when the model reports calibrated uncertainty. The final paired-bootstrap analysis below uses the seven currently validated endpoints: LogD, KSOL, HLM CLint, MLM CLint, Caco-2 Papp A$\to$B, MPPB, and MBPB.
+
+We report final-round active-learning performance relative to the random acquisition baseline. Negative $\Delta$RMSE means lower RMSE than random under the same backend, endpoint, seed, and labeling budget; positive values mean worse RMSE than random. The $\dagger$ marker denotes a paired-bootstrap 95\% confidence interval excluding zero.
+
+\subsection{Active Learning Is Endpoint-Dependent}
+\label{subsec:endpoint_dependent_results}
+
+Table~\ref{tab:overall_delta_rmse} shows why a single global active-learning claim would be misleading. Across the 42 final-round RMSE comparisons against random for each backend, MC Dropout has 8 significant improvements and 15 significant degradations, while Deep Ensemble has 5 significant improvements and 12 significant degradations. Thus, the dominant pattern is not ``active learning beats random'', but rather that acquisition quality depends strongly on the endpoint and on how uncertainty interacts with molecular diversity.
+
+\begin{table*}[t]
+\centering
+\caption{Final-round $\Delta$RMSE versus random. Negative values indicate lower RMSE than random. $\dagger$ denotes a paired-bootstrap 95\% confidence interval excluding zero. Bold marks the best non-random acquisition for each endpoint and backend.}
+\label{tab:overall_delta_rmse}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Backend & Endpoint & Epistemic & Noise-Aware & COVDROP & BatchBALD & BADGE & Core-set \\
+\midrule
+\multicolumn{8}{l}{\textbf{MC Dropout}} \\
+\midrule
+MC Dropout & LogD                  & +0.02\sig & +0.03\sig & +0.04\sig & +0.06\sig & \textbf{+0.01\sig} & +0.02\sig \\
+MC Dropout & KSOL                  & -1.79\sig & -2.39\sig & \textbf{-4.22\sig} & -3.84\sig & -4.17\sig & -2.21\sig \\
+MC Dropout & HLM CLint             & +2.04\sig & +2.21\sig & +1.28\sig & +2.62\sig & +1.06\sig & \textbf{+0.04} \\
+MC Dropout & MLM CLint             & +10.03\sig & +12.49\sig & +8.31\sig & +5.19 & +4.29 & \textbf{-4.41} \\
+MC Dropout & Caco-2 Papp A$\to$B   & +0.04 & -0.07 & \textbf{-0.11\sig} & +0.05 & +0.06 & +0.02 \\
+MC Dropout & MPPB                  & +0.02 & +0.18 & -0.14 & -0.14 & \textbf{-0.34\sig} & +0.20 \\
+MC Dropout & MBPB                  & +0.18 & \textbf{-0.11} & +0.21\sig & +0.16 & +0.11 & +0.06 \\
+\midrule
+\multicolumn{8}{l}{\textbf{Deep Ensemble}} \\
+\midrule
+Deep Ensemble & LogD                & +0.01\sig & +0.02\sig & +0.01\sig & +0.00 & +0.01\sig & \textbf{-0.01\sig} \\
+Deep Ensemble & KSOL                & -0.09 & -1.00\sig & -0.07 & +1.88\sig & +0.14 & \textbf{-1.32\sig} \\
+Deep Ensemble & HLM CLint           & +1.22\sig & +0.43 & +1.20\sig & +0.68 & +1.17\sig & \textbf{+0.30} \\
+Deep Ensemble & MLM CLint           & -1.24 & -0.94 & +0.98 & +7.14\sig & +1.78 & \textbf{-10.21\sig} \\
+Deep Ensemble & Caco-2 Papp A$\to$B & -0.08 & +0.14\sig & -0.02 & \textbf{-0.13\sig} & -0.03 & +0.07 \\
+Deep Ensemble & MPPB                & \textbf{-0.12} & +0.08 & -0.10 & -0.07 & +0.08 & -0.11 \\
+Deep Ensemble & MBPB                & +0.08 & +0.09\sig & \textbf{-0.02} & +0.13\sig & +0.06 & -0.01 \\
+
+
+
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{When Active Learning Helps}
+\label{subsec:when_al_helps}
+
+KSOL is the clearest positive case. Under MC Dropout, every non-random acquisition significantly improves over random, with the largest gains from COVDROP ($\Delta\mathrm{RMSE}=-4.22$), BADGE ($-4.17$), and BatchBALD ($-3.84$). Under Deep Ensemble, the improvements are narrower but still present for Core-set ($-1.32$) and Noise-Aware acquisition ($-1.00$). This suggests that KSOL contains reducible error that can be exposed by targeted acquisition: the model benefits from selecting molecules that are not merely uncertain, but also informative relative to the already labeled chemical space.
+
+Two additional endpoints show more selective active-learning gains. For Caco-2 Papp A$\to$B, covariance-aware batch selection is useful: COVDROP significantly improves MC Dropout RMSE ($-0.11$), and BatchBALD significantly improves Deep Ensemble RMSE ($-0.13$). For MPPB, the only significant final RMSE gain is BADGE under MC Dropout ($-0.34$), consistent with a setting where gradient-space diversity can identify useful labels that plain uncertainty ranking misses. These endpoint-specific wins are important: active learning can help ADMET prediction, but the useful acquisition signal is not the same for every assay.
+
+\subsection{When Active Learning Does Not Help}
+\label{subsec:when_al_does_not_help}
+
+Several endpoints are difficult to improve beyond random acquisition. LogD is the most direct example. Under MC Dropout, all six non-random methods significantly worsen RMSE relative to random, even though the absolute changes are small. Under Deep Ensemble, Core-set gives a small significant improvement ($-0.01$), but uncertainty-only and covariance-based alternatives mostly degrade or fail to improve. This is the kind of endpoint where the initial labeled set and random batches appear to cover the relevant structure well enough that extra acquisition machinery provides little benefit.
+
+HLM CLint also resists active learning. No acquisition strategy significantly improves final RMSE under either backend, and several significantly worsen performance. MLM CLint is more volatile: Deep Ensemble Core-set gives a large significant improvement ($-10.21$), while BatchBALD significantly worsens performance ($+7.14$), and MC Dropout uncertainty-driven methods often degrade RMSE. MBPB is similarly mixed, with no significant RMSE improvement and several degradations. Together, these endpoints show a failure mode that is especially relevant to ADMET: model uncertainty can point toward difficult, noisy, or tail-region molecules without guaranteeing that labeling those molecules improves broad test-set generalization.
+
+The practical lesson is that active learning is most useful when uncertainty is aligned with reducible model error and when the selected batch adds chemical diversity. It is less useful when random acquisition already covers the endpoint well, when assay noise dominates the uncertainty signal, or when high-uncertainty molecules form redundant pockets of chemical space.
+
+\subsection{Diversity-Aware Acquisition Is More Reliable}
+\label{subsec:diversity_reliability}
+
+The acquisition-family comparison supports the supervisors' main interpretation: diversity-aware methods are generally more reliable than pure uncertainty sampling. Pure Epistemic Top-$k$ has few significant RMSE wins and several significant losses under both uncertainty backends. Noise-Aware acquisition helps on some endpoints, especially KSOL under Deep Ensemble, but it does not consistently avoid degradations.
+
+Core-set is the most stable diversity-aware method in the final analysis. Under Deep Ensemble it has significant RMSE gains on LogD, KSOL, and MLM CLint, and no significant RMSE degradation. Across direct lower-is-better or calibration-error metrics (RMSE, MAE, NLL, and ACE95), Core-set also has the most favorable improve--worsen balance among acquisition functions: 9 improvements versus 3 degradations under MC Dropout, and 10 improvements versus 6 degradations under Deep Ensemble. COVDROP and BADGE are less uniformly stable, but they produce some of the strongest endpoint-specific gains, including COVDROP on KSOL and Caco-2 Papp A$\to$B and BADGE on MPPB.
+
+This pattern suggests that chemical-space coverage is often more valuable than ranking molecules by uncertainty alone. Diversity-aware acquisition can prevent the model from spending an entire batch on near-duplicate high-uncertainty compounds, a failure mode that is especially plausible in clustered molecular libraries.
+
+\subsection{MC Dropout Versus Deep Ensembles}
+\label{subsec:backend_comparison}
+
+The backend comparison is clearer than the acquisition-vs-random comparison. Deep Ensembles provide a stronger predictive backend in the matched final analysis, but they do not make active learning uniformly beneficial.
+
+\begin{table}[t]
+\centering
+\caption{Backend-level summary. ``AL-win endpoints'' counts endpoints where at least one acquisition function significantly improves RMSE over random. ``RMSE wins/losses'' counts significant acquisition-vs-random comparisons across 42 endpoint--method pairs.}
+\label{tab:backend_summary}
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Backend & Analyzed endpoints & AL-win endpoints & RMSE wins/losses & Relative cost \\
+\midrule
+MC Dropout    & 7 & 3/7 & 8/15 & $1\times$ \\
+Deep Ensemble & 7 & 4/7 & 5/12 & ${\sim}5\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Across 49 matched endpoint--method cells, Deep Ensemble has significantly lower RMSE than MC Dropout in 40 cells and is never significantly worse for RMSE. The same pattern appears for MAE (37/49 in favor of Deep Ensemble) and NLL (48/49 in favor of Deep Ensemble). Calibration is less one-sided: ACE95 favors Deep Ensemble in 10/49 cells and MC Dropout in 17/49, so stronger point prediction does not automatically imply uniformly better conformal calibration.
+
+This separation matters for interpreting the study. Deep Ensembles improve the underlying predictive model at approximately $5\times$ the training cost, but the acquisition problem remains endpoint-dependent. Even with the stronger backend, non-random acquisition produces only 5 significant RMSE improvements versus 12 significant degradations relative to random. Better uncertainty estimates help the model, but they do not remove the need to validate active learning separately for each ADMET endpoint.
+
+\subsection{Endpoint-Level Interpretation}
+\label{subsec:endpoint_interpretation}
+
+Table~\ref{tab:endpoint_interpretation} summarizes the endpoint-level pattern. The strongest evidence for active learning comes from KSOL; the strongest evidence against assuming benefit comes from LogD and HLM CLint. The remaining endpoints are conditional cases where one acquisition family helps but others do not.
+
+\begin{table*}[t]
+\centering
+\caption{Endpoint-level interpretation of final active-learning behavior.}
+\label{tab:endpoint_interpretation}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Endpoint & Empirical pattern & Interpretation \\
+\midrule
+LogD & Mostly random-competitive; MC Dropout acquisitions significantly worsen RMSE. & The initial/random batches likely cover the relevant chemistry well; uncertainty ranking adds little. \\
+KSOL & Broadest AL gains, especially under MC Dropout. & Active learning helps when selected molecules expose reducible error and useful chemical-space coverage. \\
+HLM CLint & No significant RMSE improvement; several significant degradations. & High uncertainty does not reliably identify labels that improve held-out generalization. \\
+MLM CLint & Core-set helps under Deep Ensemble; several other methods degrade. & Diversity can help in a difficult endpoint, but pure uncertainty is risky. \\
+Caco-2 Papp A$\to$B & Covariance-aware methods provide the significant gains. & Batch complementarity matters more than independent pointwise uncertainty. \\
+MPPB & BADGE helps under MC Dropout; Deep Ensemble methods are mostly neutral. & Gradient-space diversity can be useful, but the effect is backend- and endpoint-specific. \\
+MBPB & No significant RMSE improvement; random remains competitive. & More elaborate acquisition does not reliably improve over random selection. \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Summary of Main Findings}
+\label{subsec:results_summary}
+
+The strongest conclusion is not that one active-learning strategy universally dominates. Instead, ADMET active learning is endpoint-dependent. Diversity-aware methods, especially Core-set, are generally more reliable than pure uncertainty sampling, but even they should not be treated as automatic improvements over random acquisition. Deep Ensembles substantially improve predictive accuracy over MC Dropout, yet they do not eliminate acquisition failures. For practical ADMET campaigns, this means active learning should be deployed with endpoint-specific validation: it is promising for assays like KSOL, conditional for endpoints such as Caco-2 Papp A$\to$B and MPPB, and not clearly beneficial for several other endpoints under the current protocol.
+\begin{thebibliography}{99}
+
+\bibitem{Settles2009}
+B.~Settles.
+\newblock Active Learning Literature Survey.
+\newblock Technical Report 1648, University of Wisconsin--Madison, 2009.
+
+\bibitem{Gal2016}
+Y.~Gal and Z.~Ghahramani.
+\newblock Dropout as a Bayesian approximation: Representing model uncertainty in deep learning.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine Learning (ICML)}, 2016.
+
+\bibitem{Lakshminarayanan2017}
+B.~Lakshminarayanan, A.~Pritzel, and C.~Blundell.
+\newblock Simple and scalable predictive uncertainty estimation using deep ensembles.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem{Chen2024FAMEAL}
+Y.~Chen, M.~Hochreiter, T.~N. Kokotovic, and G.~Klambauer.
+\newblock Active learning approach for guiding site-of-metabolism measurement and annotation.
+\newblock \emph{Journal of Chemical Information and Modeling}, 64(2):xxx--xxx, 2024.
+
+\bibitem{Bailey2024DeepBatch}
+M.~Bailey, S.~Moayedpour, R.~Li, A.~Corrochano-Navarro, and H.~Matter.
+\newblock Deep batch active learning for drug discovery.
+\newblock \emph{eLife}, 13:e89679, 2024.
+
+\bibitem{Masood2025BERTAL}
+M.~A. Masood, R.~Jiang, R.~Zhao, J.~Zhang, H.~V. Le, and D.~Xie.
+\newblock Molecular property prediction using pretrained BERT and Bayesian active learning: A data‐efficient approach to drug design.
+\newblock \emph{Journal of Cheminformatics}, 17:xx--xx, 2025.
+
+\bibitem{Feinberg2019PotentialNet}
+E.~N. Feinberg, R.~P. Sheridan, E.~Joshi, V.~S. Pande, and A.~C. Cheng.
+\newblock Step change improvement in {ADMET} prediction with {PotentialNet}
+  deep featurization.
+\newblock \emph{arXiv preprint arXiv:1903.11789}, 2019.
+
+\bibitem{Wu2018MoleculeNet}
+Z.~Wu, B.~Ramsundar, E.~N. Feinberg, J.~Gomes, C.~Geniesse, A.~S. Pappu,
+  K.~Leswing, and V.~Pande.
+\newblock {MoleculeNet}: A benchmark for molecular machine learning.
+\newblock \emph{Chemical Science}, 9(2):513--530, 2018.
+
+\bibitem{Huang2021TDC}
+K.~Huang, T.~Fu, W.~Gao, Y.~Zhao, Y.~Roohani, J.~Leskovec, C.~W. Coley,
+  C.~Xiao, J.~Sun, and M.~Zitnik.
+\newblock Therapeutics Data Commons: Machine learning datasets and tasks for
+  therapeutics.
+\newblock In \emph{Proceedings of the Neural Information Processing Systems
+  Track on Datasets and Benchmarks}, 2021.
+
+\bibitem{Chithrananda2020ChemBERTa}
+S.~Chithrananda, G.~Grand, and B.~Ramsundar.
+\newblock {ChemBERTa}: Large-scale self-supervised pretraining for molecular
+  property prediction.
+\newblock \emph{arXiv preprint arXiv:2010.09885}, 2020.
+
+\bibitem{Srivastava2014}
+N.~Srivastava, G.~Hinton, A.~Krizhevsky, I.~Sutskever, and R.~Salakhutdinov.
+\newblock Dropout: A simple way to prevent neural networks from overfitting.
+\newblock \emph{Journal of Machine Learning Research}, 15(1):1929--1958, 2014.
+
+\bibitem{Kendall2017Uncertainties}
+A.~Kendall and Y.~Gal.
+\newblock What uncertainties do we need in {Bayesian} deep learning for
+  computer vision?
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem{Ovadia2019CanYouTrust}
+Y.~Ovadia, E.~Fertig, J.~Ren, Z.~Nado, D.~Sculley, S.~Nowozin,
+  J.~V. Dillon, B.~Lakshminarayanan, and J.~Snoek.
+\newblock Can you trust your model's uncertainty? {Evaluating} predictive
+  uncertainty under dataset shift.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
+
+\bibitem{Fort2019DeepEnsemblesLoss}
+S.~Fort, H.~Hu, and B.~Lakshminarayanan.
+\newblock Deep ensembles: A loss landscape perspective.
+\newblock \emph{arXiv preprint arXiv:1912.02757}, 2019.
+
+\bibitem{Ryu2019DeepHeuristic}
+S.~Ryu, Y.~Kwon, and W.~Y. Kim.
+\newblock A {Bayesian} graph convolutional network for reliable prediction of
+  molecular properties with uncertainty quantification.
+\newblock \emph{Chemical Science}, 10(36):8438--8446, 2019.
+
+\bibitem{Hirschfeld2020Uncertainty}
+L.~Hirschfeld, K.~Swanson, K.~Yang, R.~Barzilay, and C.~W. Coley.
+\newblock Uncertainty quantification using neural networks for molecular
+  property prediction.
+\newblock \emph{Journal of Chemical Information and Modeling},
+  60(8):3770--3780, 2020.
+
+\bibitem{Vovk2005AlgorithmicLearning}
+V.~Vovk, A.~Gammerman, and G.~Shafer.
+\newblock \emph{Algorithmic Learning in a Random World}.
+\newblock Springer, 2005.
+
+\bibitem{Vovk2003Mondrian}
+V.~Vovk, I.~Nouretdinov, and A.~Gammerman.
+\newblock Testing exchangeability on-line.
+\newblock In \emph{Proceedings of the 20th International Conference on Machine
+  Learning (ICML)}, 2003.
+
+\bibitem{Angelopoulos2023Gentle}
+A.~N. Angelopoulos and S.~Bates.
+\newblock A gentle introduction to conformal prediction and
+  distribution-free uncertainty quantification.
+\newblock \emph{Foundations and Trends in Machine Learning}, 16(4):494--591,
+  2023.
+
+\bibitem{Sener2018CoreSet}
+O.~Sener and S.~Savarese.
+\newblock Active learning for convolutional neural networks: A core-set
+  approach.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2018.
+
+\bibitem{Ash2020BADGE}
+J.~T. Ash, C.~Zhang, A.~Krishnamurthy, J.~Langford, and A.~Agarwal.
+\newblock Deep batch active learning by diverse, uncertain gradient lower
+  bounds.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+
+\bibitem{Kirsch2019BatchBALD}
+A.~Kirsch, J.~van~Amersfoort, and Y.~Gal.
+\newblock {BatchBALD}: Efficient and diverse batch acquisition for deep
+  {Bayesian} active learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
+
+\bibitem{Yeo2000PowerTransform}
+I.-K. Yeo and R.~A. Johnson.
+\newblock A new family of power transformations to improve normality or
+  symmetry.
+\newblock \emph{Biometrika}, 87(4):954--959, 2000.
+
+\bibitem{McInnes2018UMAP}
+L.~McInnes, J.~Healy, and J.~Melville.
+\newblock {UMAP}: Uniform manifold approximation and projection for dimension
+  reduction.
+\newblock \emph{arXiv preprint arXiv:1802.03426}, 2018.
+
+\bibitem{Bohacek1996}
+R.~S. Bohacek, C.~McMartin, and W.~C. Guida.
+\newblock The art and practice of structure-based drug design: A molecular
+  modeling perspective.
+\newblock \emph{Medicinal Research Reviews}, 16(1):3--50, 1996.
+
+\bibitem{Openadmet2024}
+OpenADMET Consortium.
+\newblock {OpenADMET ExpansionRx} challenge dataset.
+\newblock \url{https://huggingface.co/openadmet}, 2024.
+\end{thebibliography}
+\end{document}

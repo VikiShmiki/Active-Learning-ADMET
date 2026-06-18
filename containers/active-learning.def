@@ -1,0 +1,41 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime
+
+%post
+    set -e
+
+    apt-get update && apt-get install -y --no-install-recommends \
+        git wget curl ca-certificates build-essential \
+        && rm -rf /var/lib/apt/lists/*
+
+    CONDA=/opt/conda/bin/conda
+    PIP=/opt/conda/bin/pip
+
+    $CONDA install -y -c conda-forge rdkit && $CONDA clean -a -y
+
+    $PIP install --no-cache-dir \
+            numpy pandas matplotlib scikit-learn tqdm \
+            "transformers==4.44.2" "tokenizers==0.19.1" "datasets==2.20.0"
+
+
+    $PIP install --no-cache-dir \
+        pyg-lib torch-scatter torch-sparse torch-cluster torch-spline-conv torch-geometric \
+        -f https://data.pyg.org/whl/torch-2.2.2+cu121.html
+
+%environment
+    export HF_HUB_DISABLE_PROGRESS_BARS=1
+    export TOKENIZERS_PARALLELISM=false
+    export TRANSFORMERS_NO_ADVISORY_WARNINGS=1
+    export PYTHONUNBUFFERED=1
+    export OMP_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+    export NUMEXPR_NUM_THREADS=1
+    export VECLIB_MAXIMUM_THREADS=1
+
+    export HF_HOME=/tmp/hf
+    export HF_DATASETS_CACHE=/tmp/hf_datasets
+    export TRANSFORMERS_CACHE=/tmp/hf_transformers
+
+%runscript
+    exec python "$@"

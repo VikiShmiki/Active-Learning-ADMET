@@ -1,0 +1,61 @@
+# Local editor and assistant state
+.claude/
+.vscode/
+.idea/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Large generated experiment artifacts
+runs*/
+out/
+out*/
+outputs/
+outputs*/
+logs/
+hf_home/
+transformers/
+datasets/
+
+# Generated analysis/report outputs
+analysis/final*/
+analysis/**/paired_analysis/
+analysis/**/compute_report/
+analysis/**/tables/
+analysis/**/figures/
+
+# Model checkpoints and containers
+*.pt
+*.pth
+*.ckpt
+*.sif
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# LaTeX build products
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.pdf
