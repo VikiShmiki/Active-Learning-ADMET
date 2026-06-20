@@ -55,6 +55,8 @@ def _parse_csv_list(raw: str | None) -> list[str]:
 
 
 def parse_seeds(raw: str | None) -> list[int]:
+    """Parse a comma-separated seed list, defaulting to the locked seed range."""
+
     if not raw:
         return list(DEFAULT_SEEDS)
     seeds: list[int] = []
@@ -68,6 +70,8 @@ def _norm_key(value: str) -> str:
 
 
 def endpoint_specs_by_label() -> dict[str, EndpointSpec]:
+    """Map normalized endpoint labels and aliases to EndpointSpec objects."""
+
     out: dict[str, EndpointSpec] = {}
     for spec in ENDPOINT_SPECS:
         out[_norm_key(spec.label)] = spec
@@ -77,6 +81,8 @@ def endpoint_specs_by_label() -> dict[str, EndpointSpec]:
 
 
 def resolve_endpoint_specs(raw: str | None) -> list[EndpointSpec]:
+    """Resolve CLI endpoint text into de-duplicated EndpointSpec objects."""
+
     if not raw or raw.strip().lower() == "all":
         return list(ENDPOINT_SPECS)
     by_label = endpoint_specs_by_label()
@@ -136,6 +142,8 @@ def _git_commit_if_available() -> str | None:
 
 
 def load_openadmet_dataframe():
+    """Load and de-duplicate the OpenADMET train and teaser tables by SMILES."""
+
     deps = _require_generation_deps()
     pd = deps["pd"]
     load_dataset = deps["load_dataset"]
@@ -149,6 +157,8 @@ def load_openadmet_dataframe():
 
 
 def find_endpoint_column(df, spec: EndpointSpec) -> str:
+    """Find the dataset column corresponding to an endpoint specification."""
+
     columns = list(df.columns)
     candidates = [
         spec.label,
@@ -186,6 +196,8 @@ def find_endpoint_column(df, spec: EndpointSpec) -> str:
 
 
 def regression_bins(y, n_bins: int = 10):
+    """Build quantile-style bins for stratified regression splitting."""
+
     deps = _require_generation_deps()
     np = deps["np"]
     y = np.asarray(y, dtype=np.float64)
@@ -199,6 +211,8 @@ def regression_bins(y, n_bins: int = 10):
 
 
 def smiles_to_ecfp_bits(smiles: str):
+    """Return an ECFP bit vector for a SMILES string, or zeros if parsing fails."""
+
     deps = _require_generation_deps()
     np = deps["np"]
     Chem = deps["Chem"]
@@ -215,6 +229,8 @@ def smiles_to_ecfp_bits(smiles: str):
 
 
 def build_cluster_labels_from_fps(fp_bits_matrix):
+    """Cluster ECFP fingerprints for the locked cluster split protocol."""
+
     deps = _require_generation_deps()
     np = deps["np"]
     MiniBatchKMeans = deps["MiniBatchKMeans"]
@@ -234,6 +250,8 @@ def build_cluster_labels_from_fps(fp_bits_matrix):
 
 
 def group_split_indices(groups, n_test_target: int, n_val_target: int, seed: int):
+    """Assign whole fingerprint clusters to train, validation, and test splits."""
+
     deps = _require_generation_deps()
     np = deps["np"]
     groups = np.asarray(groups, dtype=np.int64)
@@ -267,6 +285,8 @@ def group_split_indices(groups, n_test_target: int, n_val_target: int, seed: int
 
 
 def effective_initial_size(spec: EndpointSpec, n_train_pool: int, acq_size: int, max_rounds: int) -> int:
+    """Return the endpoint-specific initial labeled size after pool safeguards."""
+
     deps = _require_generation_deps()
     np = deps["np"]
     n = int(n_train_pool)
@@ -292,6 +312,8 @@ def _artifact_dir(out_root: str | os.PathLike[str], split_mode: str, seed: int, 
 
 
 def split_artifact_paths(out_root: str | os.PathLike[str], split_mode: str, seed: int, endpoint: str) -> dict[str, Path]:
+    """Return the expected split artifact paths for one seed and endpoint."""
+
     base = _artifact_dir(out_root, split_mode, seed, endpoint)
     return {
         "train_pool": base / "train_pool.csv",
@@ -303,6 +325,8 @@ def split_artifact_paths(out_root: str | os.PathLike[str], split_mode: str, seed
 
 
 def artifacts_exist(out_root: str | os.PathLike[str], split_mode: str, seed: int, endpoint: str) -> bool:
+    """Check whether the full immutable split artifact set is present."""
+
     return all(path.exists() for path in split_artifact_paths(out_root, split_mode, seed, endpoint).values())
 
 
@@ -314,6 +338,8 @@ def make_split_tables(
     acq_size: int = DEFAULT_ACQ_SIZE,
     max_rounds: int = DEFAULT_MAX_ROUNDS,
 ):
+    """Construct train-pool, validation, test, initial-label, and metadata tables."""
+
     deps = _require_generation_deps()
     np = deps["np"]
     pd = deps["pd"]
@@ -507,6 +533,8 @@ def write_split_artifacts(
     endpoint: str,
     overwrite: bool = False,
 ) -> dict[str, Path]:
+    """Write a complete split artifact bundle, refusing partial overwrites by default."""
+
     paths = split_artifact_paths(out_root, split_mode, seed, endpoint)
     existing = [path for path in paths.values() if path.exists()]
     if not overwrite and len(existing) == len(paths):
@@ -530,6 +558,8 @@ def write_split_artifacts(
 
 
 def load_split_artifacts(out_root: str | os.PathLike[str], split_mode: str, seed: int, endpoint: str) -> dict:
+    """Load one immutable split bundle and derive the acquisition pool table."""
+
     import pandas as pd
 
     paths = split_artifact_paths(out_root, split_mode, seed, endpoint)
@@ -565,6 +595,8 @@ def materialize_split_artifacts(
     split_mode: str = DEFAULT_SPLIT_MODE,
     overwrite: bool = False,
 ) -> list[dict[str, object]]:
+    """Create or reuse split bundles for every requested endpoint and seed."""
+
     if split_mode not in {"cluster", "random"}:
         raise ValueError(f"Unsupported split_mode '{split_mode}'. Expected cluster or random.")
     df = None
@@ -607,6 +639,8 @@ def materialize_split_artifacts(
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser for split artifact generation."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--endpoints", default="all", help="Comma-separated endpoint labels, aliases, or 'all'.")
     parser.add_argument("--seeds", default=",".join(str(seed) for seed in DEFAULT_SEEDS))
@@ -618,6 +652,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """CLI entrypoint for materializing backend-neutral split artifacts."""
+
     parser = build_arg_parser()
     args = parser.parse_args(argv)
     if args.list_endpoints:

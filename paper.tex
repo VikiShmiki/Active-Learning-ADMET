@@ -207,7 +207,7 @@ cross dropout/.style={
 % ------ abstract ------
 \begin{abstract}
 % ------ abstract ------
-Experimental ADMET profiling is a critical bottleneck in early-stage drug discovery, where assay costs and limited throughput constrain the training data available for predictive models. We present an active-learning framework built on a Bayesian GNN that fuses graph, fingerprint, and ChemBERTa representations with a heteroscedastic head, and evaluate seven batch acquisition strategies under MC Dropout and Deep Ensemble backends on the OpenADMET ExpansionRx benchmark, with Mondrian conformal calibration providing prediction intervals throughout. The main result is not that active learning is uniformly better than random acquisition, but that its value is strongly endpoint-dependent. In the final paired-bootstrap analysis over seven validated endpoints, MC Dropout shows significant RMSE gains over random on 3/7 endpoints and Deep Ensembles on 4/7, while significant degradations remain common. Diversity-aware methods, especially Core-set, are generally more reliable than pure uncertainty ranking, and Deep Ensembles reduce RMSE relative to MC Dropout in 40/49 matched endpoint--method comparisons at approximately $5\times$ the training cost.
+Experimental ADMET profiling is a critical bottleneck in early-stage drug discovery, where assay costs and limited throughput constrain the training data available for predictive models. We present an active-learning framework built on a Bayesian GNN that combines molecular graphs with ECFP4 fingerprints and RDKit physicochemical descriptors through a heteroscedastic head, and evaluate seven batch acquisition strategies under MC Dropout and Deep Ensemble backends on the OpenADMET ExpansionRx benchmark, with Mondrian conformal calibration providing prediction intervals throughout. The main result is not that active learning is uniformly better than random acquisition, but that its value is strongly endpoint-dependent. In the final paired-bootstrap analysis over eight validated endpoints, MC Dropout shows significant RMSE gains over random on 3/8 endpoints and Deep Ensembles on 4/8, while significant degradations remain common. Post-hoc diagnostics reveal an uncertainty--actionability gap: Deep Ensembles have significantly lower RMSE than MC Dropout in 42/56 matched endpoint--method comparisons at approximately $5\times$ the training cost, yet better uncertainty does not automatically translate into more useful acquisitions.
 \end{abstract}
 
 \section*{Keywords}
@@ -226,7 +226,7 @@ Active learning (AL) addresses this by iteratively selecting which molecules to 
 
 Applying this idea to ADMET prediction is not straightforward. Pure uncertainty sampling tends to select structurally redundant compounds from the same sparse region of chemical space, wasting the experimental budget on near-duplicates. Wet-lab measurements also carry irreducible noise: if aleatoric and epistemic uncertainty are conflated, the model may prioritize inherently noisy assay conditions rather than genuinely undersampled chemical space. Finally, ADMET endpoints have very different marginal distributions so a single modeling and evaluation strategy does not transfer cleanly across tasks.
 
-We address these issues through a Bayesian GNN with a heteroscedastic prediction head that explicitly separates epistemic from aleatoric variance, seven batch acquisition strategies spanning uncertainty-only and diversity-aware methods, Mondrian conformal calibration for coverage-guaranteed prediction intervals, and endpoint-specific variance-stabilizing transforms (identity, Yeo-Johnson, or Box-Cox) with all metrics reported in original experimental units. The benchmark spans eight OpenADMET ExpansionRx regression endpoints covering physicochemical, metabolic, transport, and protein-binding properties; the final paired-bootstrap claims in this paper use seven currently validated endpoints.
+We address these issues through a Bayesian GNN with a heteroscedastic prediction head that explicitly separates epistemic from aleatoric variance, seven batch acquisition strategies spanning uncertainty-only and diversity-aware methods, Mondrian conformal calibration for coverage-guaranteed prediction intervals, and endpoint-specific variance-stabilizing transforms (identity, Yeo-Johnson, or Box-Cox) with all metrics reported in original experimental units. The benchmark spans eight OpenADMET ExpansionRx regression endpoints covering physicochemical, metabolic, transport, and protein-binding properties; the final paired-bootstrap claims in this paper use all eight validated endpoints.
 
 % ------ related work ------
 \section{Related Work}
@@ -235,7 +235,7 @@ We address these issues through a Bayesian GNN with a heteroscedastic prediction
 
 \subsection{Molecular Property Prediction}
  
-Classical ADMET models paired hand-crafted molecular descriptors (e.g., molecular weight, polar surface area, and count of hydrogen-bond donors) with random forests or support-vector machines. Graph neural networks (GNNs) moved beyond fixed descriptors by learning representations directly from the molecular graph, with PotentialNet~\cite{Feinberg2019PotentialNet} demonstrating large accuracy gains across several ADMET endpoints. Community benchmarks such as MoleculeNet~\cite{Wu2018MoleculeNet} and the Therapeutics Data Commons (TDC)~\cite{Huang2021TDC} subsequently enabled systematic comparisons across dozens of tasks and standardized evaluation protocols. More recently, chemical language models pretrained on millions of SMILES strings, such as ChemBERTa~\cite{Chithrananda2020ChemBERTa} and MolBERT, have produced transferable embeddings that are especially helpful when labeled data is scarce. Most of these models are trained on a fixed, randomly split dataset; how to select which molecules to label in order to build training sets efficiently has received comparatively little attention in the ADMET modeling literature.
+Classical ADMET models paired hand-crafted molecular descriptors (e.g., molecular weight, polar surface area, and count of hydrogen-bond donors) with random forests or support-vector machines. Graph neural networks (GNNs) moved beyond fixed descriptors by learning representations directly from the molecular graph, with PotentialNet~\cite{Feinberg2019PotentialNet} demonstrating large accuracy gains across several ADMET endpoints. Community benchmarks such as MoleculeNet~\cite{Wu2018MoleculeNet} and the Therapeutics Data Commons (TDC)~\cite{Huang2021TDC} subsequently enabled systematic comparisons across dozens of tasks and standardized evaluation protocols. Most of these models are trained on a fixed, randomly split dataset; how to select which molecules to label in order to build training sets efficiently has received comparatively little attention in the ADMET modeling literature.
 
 \subsection{Uncertainty Quantification}
  
@@ -273,50 +273,31 @@ We use the OpenADMET ExpansionRx dataset from Hugging Face~\cite{Openadmet2024},
     \item \textbf{Murine protein binding:} MPPB and MBPB (fraction of compound unbound in mouse plasma or brain; only the unbound fraction is pharmacologically active).
 \end{itemize}
  
-\textbf{Summary statistics} are shown in Table~\ref{tab:summary_stats}. LogD is broadly symmetric ($\text{skew} = -0.30$) and needs no preprocessing. Metabolic clearance spans several orders of magnitude and contains many zero-clearance compounds, reflecting the bimodal nature of hepatic metabolism. The Caco-2 efflux ratio has a median near unity (1.38) but reaches 105.64, indicating that a subset of compounds is actively pumped out by intestinal transporters. Protein binding fractions are concentrated at low unbound values, meaning most compounds are heavily bound to plasma or tissue proteins.
+\textbf{Summary statistics} and target-transform choices are shown in Table~\ref{tab:endpoint_summary_transforms}. LogD is broadly symmetric ($\text{skew} = -0.30$) and needs no preprocessing. Metabolic clearance spans several orders of magnitude and contains many zero-clearance compounds, reflecting the bimodal nature of hepatic metabolism. The Caco-2 efflux ratio has a median near unity (1.38) but reaches 105.64, indicating that a subset of compounds is actively pumped out by intestinal transporters. Protein binding fractions are concentrated at low unbound values, meaning most compounds are heavily bound to plasma or tissue proteins.
 
-
-\begin{table}[h]
-\centering
-\caption{Summary statistics per endpoint.}
-\label{tab:summary_stats}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lrrrrr}
-\toprule
-Endpoint & $n$ & Min & Median & Max & Units \\
-\midrule
-LogD                & 5{,}318 & $-2.00$ & $2.10$   & $5.20$        & ---             \\
-KSOL                & 5{,}574 & $0.00$  & $131.00$ & $325.00$      & $\mu$M          \\
-HLM CLint           & 4{,}219 & $0.00$  & $16.40$  & $2{,}589.90$  & mL/min/kg       \\
-MLM CLint           & 5{,}035 & $0.00$  & $219.65$ & $10{,}354.80$ & mL/min/kg       \\
-Caco-2 Papp A$\to$B & 2{,}378 & $0.00$  & $9.82$   & $51.41$       & $10^{-6}$\,cm/s \\
-Caco-2 Efflux Ratio & 2{,}382 & $0.26$  & $1.38$   & $105.64$      & ---             \\
-MPPB                & 1{,}550 & $0.00$  & $8.90$   & $87.60$       & \% unbound      \\
-MBPB                & 1{,}003 & $0.00$  & $3.38$   & $99.23$       & \% unbound      \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\textbf{Target transformations.} Many machine learning models assume approximately normally distributed targets. When raw measurements are heavily skewed, as with clearance and protein binding endpoints, training on untransformed values yields poor tail predictions. We therefore select a variance-stabilizing transform per endpoint based on skewness and kurtosis (Table~\ref{tab:skewness}). LogD, KSOL, and Caco-2 Papp are near-symmetric and require no transformation. The two clearance endpoints and two protein binding endpoints are right-skewed; we apply the Yeo-Johnson transform~\cite{Yeo2000PowerTransform}, a flexible power transform that, unlike Box-Cox, handles zero and negative values. Caco-2 Efflux Ratio is strictly positive and similarly skewed; Box-Cox with a small additive shift is used. All models train on transformed targets; metrics are always reported after inverting the transform, ensuring that error values are directly interpretable by experimentalists.
+\textbf{Target transformations.} Many machine learning models assume approximately normally distributed targets. When raw measurements are heavily skewed, as with clearance and protein binding endpoints, training on untransformed values yields poor tail predictions. We therefore select a variance-stabilizing transform per endpoint based on skewness and kurtosis (Table~\ref{tab:endpoint_summary_transforms}). LogD, KSOL, and Caco-2 Papp are near-symmetric and require no transformation. The two clearance endpoints and two protein binding endpoints are right-skewed; we apply the Yeo-Johnson transform~\cite{Yeo2000PowerTransform}, a flexible power transform that, unlike Box-Cox, handles zero and negative values. Caco-2 Efflux Ratio is strictly positive and similarly skewed; Box-Cox with a small additive shift is used. All models train on transformed targets; metrics are always reported after inverting the transform, ensuring that error values are directly interpretable by experimentalists.
 
 \begin{table}[h]
 \centering
-\caption{Skewness analysis and target transformations.}
-\label{tab:skewness}
-\begin{tabular}{lccc}
+\caption{Endpoint summary statistics and target transformations.}
+\label{tab:endpoint_summary_transforms}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrr>{\raggedright\arraybackslash}p{0.10\textwidth}rr>{\raggedright\arraybackslash}p{0.12\textwidth}}
 \toprule
-Endpoint             & Skewness & Kurtosis & Transform    \\
+Endpoint & $n$ & Min & Median & Max & Units & Skew. & Kurt. & Transform \\
 \midrule
-LogD                 & $-0.30$  & $0.05$   & None         \\
-KSOL                 & $0.00$   & $-1.74$  & None         \\
-HLM CLint            & $6.99$   & $79.72$  & Yeo--Johnson \\
-MLM CLint            & $4.19$   & $25.59$  & Yeo--Johnson \\
-Caco-2 Papp A$\to$B  & $0.85$   & $-0.02$  & None         \\
-Caco-2 Efflux Ratio  & $5.90$   & $43.90$  & Box--Cox     \\
-MPPB                 & $1.78$   & $3.21$   & Yeo--Johnson \\
-MBPB                 & $3.43$   & $15.54$  & Yeo--Johnson \\
+LogD                & 5{,}318 & $-2.00$ & $2.10$   & $5.20$        & ---             & $-0.30$ & $0.05$   & None \\
+KSOL                & 5{,}574 & $0.00$  & $131.00$ & $325.00$      & $\mu$M          & $0.00$  & $-1.74$  & None \\
+HLM CLint           & 4{,}219 & $0.00$  & $16.40$  & $2{,}589.90$  & mL/min/kg       & $6.99$  & $79.72$  & Yeo--Johnson \\
+MLM CLint           & 5{,}035 & $0.00$  & $219.65$ & $10{,}354.80$ & mL/min/kg       & $4.19$  & $25.59$  & Yeo--Johnson \\
+Caco-2 Papp A$\to$B & 2{,}378 & $0.00$  & $9.82$   & $51.41$       & $10^{-6}$\,cm/s & $0.85$  & $-0.02$  & None \\
+Caco-2 Efflux Ratio & 2{,}382 & $0.26$  & $1.38$   & $105.64$      & ---             & $5.90$  & $43.90$  & Box--Cox \\
+MPPB                & 1{,}550 & $0.00$  & $8.90$   & $87.60$       & \% unbound      & $1.78$  & $3.21$   & Yeo--Johnson \\
+MBPB                & 1{,}003 & $0.00$  & $3.38$   & $99.23$       & \% unbound      & $3.43$  & $15.54$  & Yeo--Johnson \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \textbf{Cluster-based splitting.} A random train/validation/test split is problematic for molecular data: structurally similar molecules (within the same chemotype or scaffold family) may land on both sides of the split, allowing the model to generalize superficially by memorizing local structure-activity relationships rather than learning transferable rules.
@@ -349,14 +330,14 @@ We assign whole clusters to train/validation/test in a 68/12/20 ratio. The $20\%
 
 \subsection{Model Architecture}
  
-Given the heterogeneity of ADMET endpoints described above, we design a model that fuses three complementary molecular representations to capture information at different scales.
+Given the heterogeneity of ADMET endpoints described above, we design a model that fuses graph, fingerprint, and descriptor features to capture information at different scales.
  
 Each molecule is first converted into a graph where atoms are nodes (featurized by element type, formal charge, hybridization, etc.) and bonds are edges (featurized by bond type, stereochemistry, and ring membership). Four GINEConv message-passing layers ($H=256$ hidden channels) with GraphNorm, virtual-node augmentation, residual connections, and dropout ($p=0.20$) propagate information across the graph, and a global attention pooling layer aggregates the result into a graph-level vector $\mathbf{g}\in\mathbb{R}^{256}$.
  
-To complement these learned features, we concatenate ECFP4 fingerprints (2{,}048 bits) with nine physicochemical descriptors from RDKit (e.g., molecular weight, topological polar surface area, number of rotatable bonds), yielding an auxiliary vector $\mathbf{a} \in \mathbb{R}^{2057}$, and extract the \texttt{[CLS]} embedding ($\mathbf{p} \in \mathbb{R}^{768}$) from a frozen ChemBERTa~\cite{Chithrananda2020ChemBERTa} encoder.
+To complement these learned features, we concatenate ECFP4 fingerprints (2{,}048 bits) with nine physicochemical descriptors from RDKit (e.g., molecular weight, topological polar surface area, number of rotatable bonds), yielding an auxiliary vector $\mathbf{a} \in \mathbb{R}^{2057}$.
  
-The three vectors are concatenated into $\mathbf{h} = [\mathbf{g} \,\|\, \mathbf{a} \,\|\, \mathbf{p}]
-\in \mathbb{R}^{3081}$ and fed into two parallel prediction heads. A mean head (Linear$\to$ReLU$\to$Dropout$\to$Linear(1)) produces the point estimate $\hat{\mu}$, and a log-variance head of identical architecture (output clamped to $[-10,\,5]$) predicts the per-molecule aleatoric noise $\widehat{\log\sigma^2}$. The model is trained by minimizing the Gaussian negative log-likelihood (NLL).
+The graph and auxiliary vectors are concatenated into $\mathbf{h} = [\mathbf{g} \,\|\, \mathbf{a}]
+\in \mathbb{R}^{2313}$ and fed into two parallel prediction heads. A mean head (Linear$\to$ReLU$\to$Dropout$\to$Linear(1)) produces the point estimate $\hat{\mu}$, and a log-variance head of identical architecture (output clamped to $[-10,\,5]$) predicts the per-molecule aleatoric noise $\widehat{\log\sigma^2}$. The model is trained by minimizing the Gaussian negative log-likelihood (NLL).
 
 
 \subsection{Uncertainty Estimation}
@@ -595,19 +576,19 @@ Both COVDROP and BatchBALD construct their covariance matrices from a generic se
 % -----------------------------------------------------------------------------
 % Uncertainty decomposition
 % -----------------------------------------------------------------------------
-\node[title label] at (20.45,2.75) {Prediction and uncertainty};
+\node[title label] at (20,2.75) {Prediction and uncertainty};
 
-\node[formula box, fill=SoftTeal, minimum width=5.10cm] (pred) at (20.45, 2.00)
-{$\displaystyle \hat{y}=\frac{1}{M}\sum_{m=1}^{M}\mu^{(m)}$};
+\node[formula box, fill=SoftTeal, minimum width=3.50cm] (pred) at (20, 2.00)
+{Mean prediction};
 
-\node[formula box, fill=SoftPurple, minimum width=5.10cm] (epi) at (20.45, 0.67)
-{$\displaystyle \mathrm{Epistemic}=\operatorname{Var}_{m}\!\left(\mu^{(m)}\right)$};
+\node[formula box, fill=SoftPurple, minimum width=3.50cm] (epi) at (20, 0.67)
+{Epistemic uncertainty};
 
-\node[formula box, fill=SoftOrange, minimum width=5.10cm] (ale) at (20.45,-0.67)
-{$\displaystyle \mathrm{Aleatoric}=\frac{1}{M}\sum_{m=1}^{M}\exp\!\left(\log\sigma^{2,(m)}\right)$};
+\node[formula box, fill=SoftOrange, minimum width=3.50cm] (ale) at (20,-0.67)
+{Aleatoric uncertainty};
 
-\node[formula box, fill=SoftBlue, minimum width=5.10cm] (total) at (20.45,-2.00)
-{$\displaystyle \mathrm{Total}=\mathrm{Epistemic}+\mathrm{Aleatoric}$};
+\node[formula box, fill=SoftBlue, minimum width=3.50cm] (total) at (20.,-2.00)
+{Total uncertainty};
 
 \coordinate (decompSplit) at (17.35,0);
 
@@ -835,19 +816,19 @@ Both COVDROP and BatchBALD construct their covariance matrices from a generic se
 % -----------------------------------------------------------------------------
 % Uncertainty decomposition
 % -----------------------------------------------------------------------------
-\node[title label] at (20.45,2.75) {Prediction and uncertainty};
+\node[title label] at (20,2.75) {Prediction and uncertainty};
 
-\node[formula box, fill=SoftTeal, minimum width=5.10cm] (pred) at (20.45, 2.00)
-{$\displaystyle \hat{y}=\frac{1}{T}\sum_{t=1}^{T}\mu^{(t)}$};
+\node[formula box, fill=SoftTeal, minimum width=3.50cm] (pred) at (20, 2.00)
+{Mean prediction};
 
-\node[formula box, fill=SoftPurple, minimum width=5.10cm] (epi) at (20.45, 0.67)
-{$\displaystyle \mathrm{Epistemic}=\operatorname{Var}_{t}\!\left(\mu^{(t)}\right)$};
+\node[formula box, fill=SoftPurple, minimum width=3.50cm] (epi) at (20, 0.67)
+{Epistemic uncertainty};
 
-\node[formula box, fill=SoftOrange, minimum width=5.10cm] (ale) at (20.45,-0.67)
-{$\displaystyle \mathrm{Aleatoric}=\frac{1}{T}\sum_{t=1}^{T}\exp\!\left(\log\sigma^{2,(t)}\right)$};
+\node[formula box, fill=SoftOrange, minimum width=3.50cm] (ale) at (20,-0.67)
+{Aleatoric uncertainty};
 
-\node[formula box, fill=SoftBlue, minimum width=5.10cm] (total) at (20.45,-2.00)
-{$\displaystyle \mathrm{Total}=\mathrm{Epistemic}+\mathrm{Aleatoric}$};
+\node[formula box, fill=SoftBlue, minimum width=3.50cm] (total) at (20,-2.00)
+{Total uncertainty};
 
 \coordinate (decompSplit) at (17.35,0);
 
@@ -874,7 +855,9 @@ validation NLL; fine-tuning rounds reduce patience to~9.
 Gradient norms are clipped at~1.0.
 
 Under the \textbf{MC dropout backend}, a single model is trained
-on the initial 200-molecule labeled set and \emph{warm-started}
+on each endpoint's protocol-defined initial labeled set
+(200 molecules for the standard endpoints and 100 molecules for
+Caco-2 Efflux Ratio) and \emph{warm-started}
 from the previous round's checkpoint each AL round, with a fresh
 optimiser.
 Under the \textbf{ensemble backend}, each of the $M\!=\!5$
@@ -905,7 +888,7 @@ set.
 At test time, the interval for prediction $\hat{z}$ with
 uncertainty $\hat{\sigma}$ is
 $f_e^{-1}(\hat{z} \pm c\,\hat{\sigma})$.
-This procedure is identical for both backends and is re-run after
+This procedure is identical for both backends and is recomputed after
 every AL round as the model improves.
  
 \subsection{Batch Acquisition Strategies}
@@ -913,11 +896,12 @@ every AL round as the model improves.
  
 Each AL round selects a batch of $k = 48$ molecules from the
 unlabeled pool for simulated measurement.
-We run up to 10 rounds from an initial labeled set of 200
-molecules (stratified over 12 regression bins to ensure full
-target-range coverage), repeat every experiment over 10 random
-seeds, and assess significance with paired bootstrap tests
-($B = 10^5$). Below we
+For the eight endpoints in the final paired analysis, we run up
+to 10 rounds from each endpoint's protocol-defined initial
+labeled set (stratified over 12 regression bins where applicable
+to ensure full target-range coverage), repeat every experiment
+over 10 random seeds, and assess
+significance with paired bootstrap tests ($B = 10{,}000$). Below we
 describe the seven acquisition functions, all of which consume
 the epistemic and aleatoric variances from
 Eq.~\eqref{eq:var_decomp} and are agnostic to the uncertainty
@@ -950,14 +934,14 @@ Greedy $k$-center in GNN embedding space $\mathbf{g}$, weighted by epistemic unc
 
 \newcommand{\sig}{\ensuremath{^{\dagger}}}
 
-The central empirical result is that active learning is highly endpoint-dependent in ADMET regression. Non-random acquisition is sometimes clearly useful, but it does not uniformly improve over random sampling even when the model reports calibrated uncertainty. The final paired-bootstrap analysis below uses the seven currently validated endpoints: LogD, KSOL, HLM CLint, MLM CLint, Caco-2 Papp A$\to$B, MPPB, and MBPB.
+The central empirical result is that active learning is highly endpoint-dependent in ADMET regression. Non-random acquisition is sometimes clearly useful, but it does not uniformly improve over random sampling even when the model reports calibrated uncertainty. The final paired-bootstrap analysis below uses the eight validated endpoints: LogD, KSOL, HLM CLint, MLM CLint, Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB.
 
 We report final-round active-learning performance relative to the random acquisition baseline. Negative $\Delta$RMSE means lower RMSE than random under the same backend, endpoint, seed, and labeling budget; positive values mean worse RMSE than random. The $\dagger$ marker denotes a paired-bootstrap 95\% confidence interval excluding zero.
 
 \subsection{Active Learning Is Endpoint-Dependent}
 \label{subsec:endpoint_dependent_results}
 
-Table~\ref{tab:overall_delta_rmse} shows why a single global active-learning claim would be misleading. Across the 42 final-round RMSE comparisons against random for each backend, MC Dropout has 8 significant improvements and 15 significant degradations, while Deep Ensemble has 5 significant improvements and 12 significant degradations. Thus, the dominant pattern is not ``active learning beats random'', but rather that acquisition quality depends strongly on the endpoint and on how uncertainty interacts with molecular diversity.
+Table~\ref{tab:overall_delta_rmse} shows why a single global active-learning claim would be misleading. Across the 48 final-round RMSE comparisons against random for each backend, MC Dropout has 8 significant improvements and 16 significant degradations, while Deep Ensemble has 5 significant improvements and 12 significant degradations. Thus, the dominant pattern is not ``active learning beats random'', but rather that acquisition quality depends strongly on the endpoint and on how uncertainty interacts with molecular diversity.
 
 \begin{table*}[t]
 \centering
@@ -976,6 +960,7 @@ MC Dropout & KSOL                  & -1.79\sig & -2.39\sig & \textbf{-4.22\sig} 
 MC Dropout & HLM CLint             & +2.04\sig & +2.21\sig & +1.28\sig & +2.62\sig & +1.06\sig & \textbf{+0.04} \\
 MC Dropout & MLM CLint             & +10.03\sig & +12.49\sig & +8.31\sig & +5.19 & +4.29 & \textbf{-4.41} \\
 MC Dropout & Caco-2 Papp A$\to$B   & +0.04 & -0.07 & \textbf{-0.11\sig} & +0.05 & +0.06 & +0.02 \\
+MC Dropout & Caco-2 Efflux Ratio   & +6.95\sig & +0.04 & \textbf{-0.05} & -0.03 & -0.03 & +0.03 \\
 MC Dropout & MPPB                  & +0.02 & +0.18 & -0.14 & -0.14 & \textbf{-0.34\sig} & +0.20 \\
 MC Dropout & MBPB                  & +0.18 & \textbf{-0.11} & +0.21\sig & +0.16 & +0.11 & +0.06 \\
 \midrule
@@ -986,6 +971,7 @@ Deep Ensemble & KSOL                & -0.09 & -1.00\sig & -0.07 & +1.88\sig & +0
 Deep Ensemble & HLM CLint           & +1.22\sig & +0.43 & +1.20\sig & +0.68 & +1.17\sig & \textbf{+0.30} \\
 Deep Ensemble & MLM CLint           & -1.24 & -0.94 & +0.98 & +7.14\sig & +1.78 & \textbf{-10.21\sig} \\
 Deep Ensemble & Caco-2 Papp A$\to$B & -0.08 & +0.14\sig & -0.02 & \textbf{-0.13\sig} & -0.03 & +0.07 \\
+Deep Ensemble & Caco-2 Efflux Ratio & +0.16 & +0.05 & +0.02 & +0.06 & +0.05 & \textbf{+0.02} \\
 Deep Ensemble & MPPB                & \textbf{-0.12} & +0.08 & -0.10 & -0.07 & +0.08 & -0.11 \\
 Deep Ensemble & MBPB                & +0.08 & +0.09\sig & \textbf{-0.02} & +0.13\sig & +0.06 & -0.01 \\
 
@@ -994,6 +980,8 @@ Deep Ensemble & MBPB                & +0.08 & +0.09\sig & \textbf{-0.02} & +0.13
 \bottomrule
 \end{tabular}}
 \end{table*}
+
+Caco-2 Efflux Ratio requires an additional calibration caveat because its Box--Cox inverse transform can amplify upper-tail interval bounds in original units. Mean conformal coverage remains close to the target for both backends (PICP $\approx 0.972$), but roughly one quarter of Efflux prediction intervals reach the $10^6$ upper cap. We therefore interpret interval-width results for this endpoint only alongside coverage, and use RMSE/MAE-based paired comparisons for the main active-learning claims.
 
 \subsection{When Active Learning Helps}
 \label{subsec:when_al_helps}
@@ -1007,7 +995,7 @@ Two additional endpoints show more selective active-learning gains. For Caco-2 P
 
 Several endpoints are difficult to improve beyond random acquisition. LogD is the most direct example. Under MC Dropout, all six non-random methods significantly worsen RMSE relative to random, even though the absolute changes are small. Under Deep Ensemble, Core-set gives a small significant improvement ($-0.01$), but uncertainty-only and covariance-based alternatives mostly degrade or fail to improve. This is the kind of endpoint where the initial labeled set and random batches appear to cover the relevant structure well enough that extra acquisition machinery provides little benefit.
 
-HLM CLint also resists active learning. No acquisition strategy significantly improves final RMSE under either backend, and several significantly worsen performance. MLM CLint is more volatile: Deep Ensemble Core-set gives a large significant improvement ($-10.21$), while BatchBALD significantly worsens performance ($+7.14$), and MC Dropout uncertainty-driven methods often degrade RMSE. MBPB is similarly mixed, with no significant RMSE improvement and several degradations. Together, these endpoints show a failure mode that is especially relevant to ADMET: model uncertainty can point toward difficult, noisy, or tail-region molecules without guaranteeing that labeling those molecules improves broad test-set generalization.
+HLM CLint also resists active learning. No acquisition strategy significantly improves final RMSE under either backend, and several significantly worsen performance. MLM CLint is more volatile: Deep Ensemble Core-set gives a large significant improvement ($-10.21$), while BatchBALD significantly worsens performance ($+7.14$), and MC Dropout uncertainty-driven methods often degrade RMSE. The second transport endpoint, Caco-2 Efflux Ratio, falls into the same mixed category as MBPB: neither has a significant RMSE improvement over random, and Efflux has one significant degradation from MC Dropout epistemic acquisition. Together, these endpoints show a failure mode that is especially relevant to ADMET: model uncertainty can point toward difficult, noisy, or tail-region molecules without guaranteeing that labeling those molecules improves broad test-set generalization.
 
 The practical lesson is that active learning is most useful when uncertainty is aligned with reducible model error and when the selected batch adds chemical diversity. It is less useful when random acquisition already covers the endpoint well, when assay noise dominates the uncertainty signal, or when high-uncertainty molecules form redundant pockets of chemical space.
 
@@ -1016,7 +1004,7 @@ The practical lesson is that active learning is most useful when uncertainty is 
 
 The acquisition-family comparison supports the supervisors' main interpretation: diversity-aware methods are generally more reliable than pure uncertainty sampling. Pure Epistemic Top-$k$ has few significant RMSE wins and several significant losses under both uncertainty backends. Noise-Aware acquisition helps on some endpoints, especially KSOL under Deep Ensemble, but it does not consistently avoid degradations.
 
-Core-set is the most stable diversity-aware method in the final analysis. Under Deep Ensemble it has significant RMSE gains on LogD, KSOL, and MLM CLint, and no significant RMSE degradation. Across direct lower-is-better or calibration-error metrics (RMSE, MAE, NLL, and ACE95), Core-set also has the most favorable improve--worsen balance among acquisition functions: 9 improvements versus 3 degradations under MC Dropout, and 10 improvements versus 6 degradations under Deep Ensemble. COVDROP and BADGE are less uniformly stable, but they produce some of the strongest endpoint-specific gains, including COVDROP on KSOL and Caco-2 Papp A$\to$B and BADGE on MPPB.
+Core-set is the most stable diversity-aware method in the final analysis. Under Deep Ensemble it has significant RMSE gains on LogD, KSOL, and MLM CLint, and no significant RMSE degradation. Across direct lower-is-better or calibration-error metrics (RMSE, MAE, NLL, and ACE95), Core-set also has the most favorable improve--worsen balance among acquisition functions: 9 improvements versus 3 degradations under MC Dropout, and 11 improvements versus 7 degradations under Deep Ensemble. COVDROP and BADGE are less uniformly stable, but they produce some of the strongest endpoint-specific gains, including COVDROP on KSOL and Caco-2 Papp A$\to$B and BADGE on MPPB.
 
 This pattern suggests that chemical-space coverage is often more valuable than ranking molecules by uncertainty alone. Diversity-aware acquisition can prevent the model from spending an entire batch on near-duplicate high-uncertainty compounds, a failure mode that is especially plausible in clustered molecular libraries.
 
@@ -1027,7 +1015,7 @@ The backend comparison is clearer than the acquisition-vs-random comparison. Dee
 
 \begin{table}[t]
 \centering
-\caption{Backend-level summary. ``AL-win endpoints'' counts endpoints where at least one acquisition function significantly improves RMSE over random. ``RMSE wins/losses'' counts significant acquisition-vs-random comparisons across 42 endpoint--method pairs.}
+\caption{Backend-level summary. ``AL-win endpoints'' counts endpoints where at least one acquisition function significantly improves RMSE over random. ``RMSE wins/losses'' counts significant acquisition-vs-random comparisons across 48 endpoint--method pairs.}
 \label{tab:backend_summary}
 \scriptsize
 \resizebox{\columnwidth}{!}{%
@@ -1035,15 +1023,73 @@ The backend comparison is clearer than the acquisition-vs-random comparison. Dee
 \toprule
 Backend & Analyzed endpoints & AL-win endpoints & RMSE wins/losses & Relative cost \\
 \midrule
-MC Dropout    & 7 & 3/7 & 8/15 & $1\times$ \\
-Deep Ensemble & 7 & 4/7 & 5/12 & ${\sim}5\times$ \\
+MC Dropout    & 8 & 3/8 & 8/16 & $1\times$ \\
+Deep Ensemble & 8 & 4/8 & 5/12 & ${\sim}5\times$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Across 49 matched endpoint--method cells, Deep Ensemble has significantly lower RMSE than MC Dropout in 40 cells and is never significantly worse for RMSE. The same pattern appears for MAE (37/49 in favor of Deep Ensemble) and NLL (48/49 in favor of Deep Ensemble). Calibration is less one-sided: ACE95 favors Deep Ensemble in 10/49 cells and MC Dropout in 17/49, so stronger point prediction does not automatically imply uniformly better conformal calibration.
+Across 56 matched endpoint--method cells, Deep Ensemble has significantly lower RMSE than MC Dropout in 42 cells and is never significantly worse for RMSE. The same pattern appears for MAE (42/56 in favor of Deep Ensemble) and NLL (51/56 in favor of Deep Ensemble, 3/56 in favor of MC Dropout). Calibration is less one-sided: ACE95 favors Deep Ensemble in 11/56 cells and MC Dropout in 18/56, so stronger point prediction does not automatically imply uniformly better conformal calibration.
 
 This separation matters for interpreting the study. Deep Ensembles improve the underlying predictive model at approximately $5\times$ the training cost, but the acquisition problem remains endpoint-dependent. Even with the stronger backend, non-random acquisition produces only 5 significant RMSE improvements versus 12 significant degradations relative to random. Better uncertainty estimates help the model, but they do not remove the need to validate active learning separately for each ADMET endpoint.
+
+\subsection{Uncertainty Quality Does Not Guarantee Acquisition Usefulness}
+\label{subsec:uncertainty_actionability}
+
+To make the acquisition failures more interpretable, we ran a post-hoc ``uncertainty actionability'' analysis over the existing final artifacts. This analysis uses test-set prediction errors only after the experiments are complete; test data was never used for acquisition, calibration, tuning, model selection, or run filtering. The goal is to separate two questions that are often conflated: whether uncertainty ranks molecules with high prediction error, and whether labeling the molecules selected by that uncertainty improves the next model.
+
+The diagnostics support an uncertainty--actionability gap. Across non-random acquisition batches, the median pre-acquisition Spearman correlation between epistemic uncertainty and absolute test error is only 0.074. The top 10\% most epistemically uncertain test molecules have only 1.13$\times$ the mean absolute error of the remaining molecules, and the overlap between the top uncertainty decile and top error decile is 0.111, only slightly above the 0.10 expected by chance. Thus, the uncertainty signal is real but weak. More importantly, even this signal does not automatically translate into useful labels: the median next-round $\Delta$RMSE versus random is +0.0027, and the median final-round $\Delta$RMSE versus random is +0.013. Positive values mean worse RMSE than random.
+
+The backend comparison makes this decoupling especially clear. At the final round, Deep Ensembles rank high-error molecules better than MC Dropout by epistemic uncertainty (Spearman 0.132 versus 0.113), consistent with their stronger predictive performance, although top-decile error enrichment is similar (1.27 versus 1.28). Yet Deep Ensemble acquisitions are still not uniformly useful: their median next-round and final-round $\Delta$RMSE values versus random remain slightly positive (+0.0038 and +0.014). Better uncertainty therefore improves the predictive model, but acquisition success additionally requires that the selected molecules be chemically diverse and learnable.
+
+Batch composition helps explain why random remains difficult to beat. Compared with the random batch selected under the same backend, endpoint, seed, and round, non-random batches cover fewer train-pool clusters in median ($\Delta$ cluster coverage ratio $=-0.125$), show slightly higher tail-label enrichment ($+0.0208$), and have higher aleatoric-fraction enrichment ($+0.0346$). A coverage loss of 0.125 corresponds to roughly six fewer unique clusters in a 48-molecule batch. Random sampling is therefore not a trivial baseline in clustered molecular pools: it provides broad stochastic chemical diversity. Diversity-aware methods are more reliable partly because they prevent a whole batch from collapsing into a narrow high-uncertainty region.
+
+The method-level diagnostics in Table~\ref{tab:method_actionability_diagnostics} sharpen this interpretation. The uncertainty--error correlations are similar across acquisition functions, but the outcomes are not. Noise-Aware acquisition has one of the highest median uncertainty--error correlations (0.076) yet the worst median final $\Delta$RMSE (+0.056), while Core-set has comparable uncertainty quality (0.075) but the best median next-round and final outcomes ($-0.0025$ and $-0.011$). BADGE and Core-set also lose less cluster coverage relative to random than the pointwise uncertainty and covariance-ranking methods. This is the practical actionability lesson: ranking uncertain molecules is not enough; the acquisition function must convert uncertainty into a batch that expands useful chemical coverage.
+
+\begin{table*}[t]
+\centering
+\caption{Post-hoc method-level actionability diagnostics. Values are medians over matched backend, endpoint, seed, and round cells. RMSE deltas and batch-composition deltas are normalized to the corresponding random batch; negative RMSE deltas are better than random.}
+\label{tab:method_actionability_diagnostics}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & $\rho_{\mathrm{epi}, |e|}$ & Next $\Delta$RMSE & Final $\Delta$RMSE & $\Delta$Cluster cov. & $\Delta$Tail & $\Delta$Aleatoric \\
+\midrule
+Epistemic Top-$k$ & 0.072 & +0.002 & +0.024 & -0.167 & +0.021 & +0.033 \\
+Noise-Aware       & 0.080 & +0.001 & +0.035 & -0.167 & +0.000 & +0.035 \\
+COVDROP           & 0.071 & +0.004 & -0.012 & -0.146 & +0.021 & +0.034 \\
+BatchBALD         & 0.071 & +0.008 & +0.037 & -0.167 & +0.000 & +0.034 \\
+BADGE             & 0.073 & +0.003 & -0.002 & -0.042 & +0.021 & +0.058 \\
+Core-set          & 0.076 & -0.002 & -0.007 & -0.062 & +0.021 & +0.063 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The endpoint-level diagnostics show where uncertainty becomes actionable. KSOL is the clearest case: its aggregate uncertainty--error correlation is 0.175, its median next-round $\Delta$RMSE versus random is $-0.120$, and it has 8 significant final RMSE wins versus 1 loss across the two backends. Its selected batches are also not more tail-enriched than random and have slightly lower aleatoric-fraction enrichment, suggesting that the model is finding reducible error rather than merely noisy extremes. Caco-2 Papp A$\to$B is a weaker but still positive case, with the highest aggregate uncertainty--error correlation (0.214), 2 significant final wins versus 1 loss, and significant gains from covariance-aware methods.
+
+The negative and mixed endpoints are equally informative. LogD and HLM CLint have weak aggregate uncertainty--error ranking (0.036 and 0.031), reduced cluster coverage relative to random, and many more significant degradations than improvements (1/10 and 0/8 wins/losses). MLM CLint is volatile: Deep Ensemble Core-set gives a large final gain, but the aggregate next-round response is poor (+0.431) and most significant comparisons are degradations. Caco-2 Efflux Ratio has modest uncertainty--error ranking (0.071) and near-neutral next-round response (+0.001), but no significant RMSE win and one significant loss. MPPB has one backend-specific BADGE win despite near-zero global uncertainty--error correlation, while MBPB shows no significant RMSE improvement even though its uncertainty ranking is not the weakest. These descriptive labels are not new statistical claims; they identify plausible mechanisms behind the paired-bootstrap results and reinforce that endpoint-specific validation is necessary.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{analysis/final_paper_ready/actionability/figures/uncertainty_quality_vs_acquisition_gain.png}
+    \caption{Uncertainty quality versus final acquisition gain.}
+    \label{fig:uncertainty_quality_vs_gain}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{analysis/final_paper_ready/actionability/figures/batch_diversity_vs_next_gain.png}
+    \caption{Batch diversity versus next-round response.}
+    \label{fig:batch_diversity_vs_next_gain}
+\end{subfigure}
+\caption{Post-hoc actionability diagnostics. Panel (a) compares pre-acquisition uncertainty--error ranking with final $\Delta$RMSE versus random. Panel (b) compares selected-batch cluster coverage against next-round $\Delta$RMSE versus random. Negative $\Delta$RMSE means the acquisition improved more than random.}
+\label{fig:actionability_diagnostics}
+\end{figure*}
 
 \subsection{Endpoint-Level Interpretation}
 \label{subsec:endpoint_interpretation}
@@ -1054,9 +1100,10 @@ Table~\ref{tab:endpoint_interpretation} summarizes the endpoint-level pattern. T
 \centering
 \caption{Endpoint-level interpretation of final active-learning behavior.}
 \label{tab:endpoint_interpretation}
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lll}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 Endpoint & Empirical pattern & Interpretation \\
 \midrule
@@ -1065,16 +1112,17 @@ KSOL & Broadest AL gains, especially under MC Dropout. & Active learning helps w
 HLM CLint & No significant RMSE improvement; several significant degradations. & High uncertainty does not reliably identify labels that improve held-out generalization. \\
 MLM CLint & Core-set helps under Deep Ensemble; several other methods degrade. & Diversity can help in a difficult endpoint, but pure uncertainty is risky. \\
 Caco-2 Papp A$\to$B & Covariance-aware methods provide the significant gains. & Batch complementarity matters more than independent pointwise uncertainty. \\
+Caco-2 Efflux Ratio & No significant RMSE improvement; MC Dropout epistemic acquisition significantly worsens RMSE. & Coverage remains near target, but the skewed transformed target makes interval width and uncertainty ranking hard to convert into useful labels. \\
 MPPB & BADGE helps under MC Dropout; Deep Ensemble methods are mostly neutral. & Gradient-space diversity can be useful, but the effect is backend- and endpoint-specific. \\
 MBPB & No significant RMSE improvement; random remains competitive. & More elaborate acquisition does not reliably improve over random selection. \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table*}
 
 \subsection{Summary of Main Findings}
 \label{subsec:results_summary}
 
-The strongest conclusion is not that one active-learning strategy universally dominates. Instead, ADMET active learning is endpoint-dependent. Diversity-aware methods, especially Core-set, are generally more reliable than pure uncertainty sampling, but even they should not be treated as automatic improvements over random acquisition. Deep Ensembles substantially improve predictive accuracy over MC Dropout, yet they do not eliminate acquisition failures. For practical ADMET campaigns, this means active learning should be deployed with endpoint-specific validation: it is promising for assays like KSOL, conditional for endpoints such as Caco-2 Papp A$\to$B and MPPB, and not clearly beneficial for several other endpoints under the current protocol.
+The strongest conclusion is not that one active-learning strategy universally dominates. Instead, ADMET active learning is endpoint-dependent. The actionability diagnostics sharpen this conclusion: uncertainty quality and acquisition usefulness are related but not equivalent. A model can rank current errors better without selecting a chemically diverse, learnable batch that improves the next round. Diversity-aware methods, especially Core-set, are generally more reliable than pure uncertainty sampling, but even they should not be treated as automatic improvements over random acquisition. Deep Ensembles substantially improve predictive accuracy over MC Dropout, yet they do not eliminate acquisition failures. For practical ADMET campaigns, this means active learning should be deployed with endpoint-specific validation: it is promising for assays like KSOL, conditional for endpoints such as Caco-2 Papp A$\to$B and MPPB, and not clearly beneficial for Efflux, LogD, HLM CLint, MBPB, or several acquisition choices under the current protocol.
 \begin{thebibliography}{99}
 
 \bibitem{Settles2009}
@@ -1126,12 +1174,6 @@ K.~Huang, T.~Fu, W.~Gao, Y.~Zhao, Y.~Roohani, J.~Leskovec, C.~W. Coley,
   therapeutics.
 \newblock In \emph{Proceedings of the Neural Information Processing Systems
   Track on Datasets and Benchmarks}, 2021.
-
-\bibitem{Chithrananda2020ChemBERTa}
-S.~Chithrananda, G.~Grand, and B.~Ramsundar.
-\newblock {ChemBERTa}: Large-scale self-supervised pretraining for molecular
-  property prediction.
-\newblock \emph{arXiv preprint arXiv:2010.09885}, 2020.
 
 \bibitem{Srivastava2014}
 N.~Srivastava, G.~Hinton, A.~Krizhevsky, I.~Sutskever, and R.~Salakhutdinov.

@@ -13,17 +13,21 @@ The locked protocol, active task status, and non-negotiable invariants live in `
 
 ```text
 code/
-  shared/        Backend-neutral protocol, split, validation, analysis, and report helpers
-  mc_dropout/    Unified MC-Dropout active-learning entrypoint and prediction utilities
-  ensemble/      Deep Ensemble active-learning entrypoint and ensemble utilities
+  shared/        Backend-neutral protocol, split, validation, analysis, and report helpers.
+  mc_dropout/    Unified MC-Dropout backend and CLI entrypoint.
+  ensemble/      Deep Ensemble backend and CLI entrypoint.
   run_final_commands.sh
+                 Sourceable SLURM helper functions for final runs.
 
 containers/      Singularity definition files
-slurm/           Small submitted-job templates and repair run scripts
-paper.tex        Manuscript draft
+paper.tex        Main manuscript draft
+supplementary.tex
+                 Standalone supplementary manuscript
 ```
 
 Generated outputs, logs, split artifacts, container images, and model checkpoints are intentionally ignored by git. They remain local unless explicitly archived elsewhere.
+
+`code/run_final_commands.sh` is a helper library, not a standalone launcher. Source it from a shell and call the function you need, for example `submit_final_chunk 0` or `validate_final_roots`. It has no hard-coded email recipient; set `MAIL_USER` only when SLURM notifications are desired.
 
 ## Lightweight Checks
 

@@ -727,6 +727,8 @@ def _parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Parse CLI arguments and run the unified MC-Dropout active-learning loop."""
+
     t0 = time.time()
     args = _parse_args()
     device = resolve_device(args.device)

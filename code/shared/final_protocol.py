@@ -146,6 +146,8 @@ MAIN_ACQ_METHODS = (
 
 @dataclass(frozen=True)
 class EndpointSpec:
+    """One endpoint's locked protocol settings and dataset aliases."""
+
     label: str
     script: str
     aliases: tuple[str, ...] = ()
@@ -193,6 +195,8 @@ ENDPOINT_SPECS: tuple[EndpointSpec, ...] = (
 
 @dataclass(frozen=True)
 class AdaptiveConformalConfig:
+    """Shared conformal calibration limits used by both backends."""
+
     target_coverage: float = DEFAULT_TARGET_COVERAGE
     max_bins: int = MAX_CONFORMAL_BINS
     min_bin_size: int = MIN_CONFORMAL_BIN_SIZE
@@ -201,6 +205,8 @@ class AdaptiveConformalConfig:
 
 @dataclass(frozen=True)
 class FinalProtocolConfig:
+    """Complete backend-neutral final benchmark configuration."""
+
     dataset: str = DATASET_NAME
     task_type: str = TASK_TYPE
     split_mode: str = DEFAULT_SPLIT_MODE
@@ -230,10 +236,14 @@ FINAL_PROTOCOL = FinalProtocolConfig()
 
 
 def endpoint_labels() -> tuple[str, ...]:
+    """Return endpoint labels in the locked protocol order."""
+
     return tuple(spec.label for spec in ENDPOINT_SPECS)
 
 
 def final_output_root(backend: str) -> str:
+    """Return the canonical final output root for a backend key."""
+
     key = str(backend).strip().lower().replace("-", "_")
     if key not in BACKEND_OUTPUT_ROOTS:
         valid = ", ".join(sorted(BACKEND_OUTPUT_ROOTS))
@@ -242,6 +252,8 @@ def final_output_root(backend: str) -> str:
 
 
 def backend_protocol_defaults(backend: str) -> dict[str, Any]:
+    """Return metadata defaults that distinguish MC-Dropout from ensembles."""
+
     key = str(backend).strip().lower().replace("-", "_")
     common: dict[str, Any] = {
         "dataset": DATASET_NAME,
@@ -305,6 +317,8 @@ def backend_protocol_defaults(backend: str) -> dict[str, Any]:
 
 
 def final_protocol_dict() -> dict[str, Any]:
+    """Serialize the locked final protocol to plain Python containers."""
+
     protocol = asdict(FINAL_PROTOCOL)
     protocol["endpoints"] = [asdict(spec) for spec in ENDPOINT_SPECS]
     protocol["backend_output_roots"] = dict(BACKEND_OUTPUT_ROOTS)

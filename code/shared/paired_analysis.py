@@ -94,6 +94,8 @@ def _round_file(run_root: str, split_mode: str, seed: int,
 
 
 def discover_seeds(run_root: str, split_mode: str, endpoint: str):
+    """Discover seeds with prediction folders for an endpoint."""
+
     root = _pred_root(run_root, split_mode)
     if not os.path.isdir(root):
         return []
@@ -109,6 +111,8 @@ def discover_seeds(run_root: str, split_mode: str, endpoint: str):
 
 
 def discover_methods(run_root: str, split_mode: str, seed: int, endpoint: str):
+    """Discover acquisition methods available for one seed and endpoint."""
+
     sdir = os.path.join(_pred_root(run_root, split_mode), f"seed{int(seed)}", endpoint)
     if not os.path.isdir(sdir):
         return []
@@ -117,6 +121,8 @@ def discover_methods(run_root: str, split_mode: str, seed: int, endpoint: str):
 
 def discover_rounds(run_root: str, split_mode: str, seed: int,
                     endpoint: str, method: str):
+    """Discover prediction rounds available for a run key."""
+
     mdir = os.path.join(_pred_root(run_root, split_mode), f"seed{int(seed)}",
                         endpoint, method)
     if not os.path.isdir(mdir):
@@ -168,6 +174,8 @@ _REQUIRED_COLS = [
 
 
 def read_prediction_csv(path: str) -> pd.DataFrame:
+    """Read a prediction CSV and verify required paired-analysis columns."""
+
     df = pd.read_csv(path)
     miss = [c for c in _REQUIRED_COLS if c not in df.columns]
     if miss:
@@ -176,6 +184,8 @@ def read_prediction_csv(path: str) -> pd.DataFrame:
 
 
 def align_pair(df_base: pd.DataFrame, df_cmp: pd.DataFrame) -> pd.DataFrame:
+    """Align two prediction tables by molecule and verify matching true labels."""
+
     key_cols = (["test_idx", "smiles"]
                 if "test_idx" in df_base.columns and "test_idx" in df_cmp.columns
                 else ["smiles"])
@@ -195,6 +205,8 @@ def align_pair(df_base: pd.DataFrame, df_cmp: pd.DataFrame) -> pd.DataFrame:
 
 
 def make_side_arrays(merged: pd.DataFrame, suffix: str) -> dict:
+    """Extract numeric arrays for one side of an aligned comparison."""
+
     y_true = merged[f"y_true_{suffix}"].to_numpy(dtype=np.float64)
     y_true_t = merged[f"y_true_t_{suffix}"].to_numpy(dtype=np.float64)
     pred_mean_t = merged[f"pred_mean_t_{suffix}"].to_numpy(dtype=np.float64)
@@ -220,6 +232,8 @@ def make_side_arrays(merged: pd.DataFrame, suffix: str) -> dict:
 
 
 def metric_from_arrays(side: dict) -> dict:
+    """Compute all paired-analysis metrics from precomputed side arrays."""
+
     n = len(side["sq_err"])
     if n == 0:
         return {m: float("nan") for m in METRICS}
@@ -625,6 +639,8 @@ def _save_boot_samples(boot_samples: dict, out_dir: str, tag: str,
 # ---------------------------------------------------------------------------
 
 def parse_args():
+    """Parse CLI arguments for paired bootstrap analysis."""
+
     ap = argparse.ArgumentParser(
         description=(
             "Paired bootstrap analysis: "
@@ -665,6 +681,8 @@ def parse_args():
 
 
 def main():
+    """CLI entrypoint for within-backend and cross-backend paired analyses."""
+
     args = parse_args()
 
     if not args.root_a and not args.root_b:

@@ -1,0 +1,238 @@
+\documentclass[letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=0.7in}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape-nometadata}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[figure]{skip=4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{8pt}
+\AtBeginEnvironment{longtable}{\setlength{\tabcolsep}{2pt}\RaggedRight}
+\sloppy
+\emergencystretch=2em
+
+\newcommand{\SuppInput}[1]{%
+  \IfFileExists{supplementary/tex/#1}{%
+    \input{supplementary/tex/#1}%
+  }{%
+    \input{analysis/final_paper_ready/supplementary/tex/#1}%
+  }%
+}
+\newcommand{\SuppFig}[2][]{%
+  \IfFileExists{supplementary/figures/#2}{%
+    \includegraphics[#1]{supplementary/figures/#2}%
+  }{%
+    \includegraphics[#1]{analysis/final_paper_ready/supplementary/figures/#2}%
+  }%
+}
+\newcommand{\SuppCurveFig}[1]{%
+  \SuppFig[width=\textwidth,height=0.78\textheight,keepaspectratio]{#1}%
+}
+\newcommand{\SuppPanelFig}[1]{%
+  \SuppFig[width=\linewidth,height=0.27\textheight,keepaspectratio]{#1}%
+}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\setcounter{secnumdepth}{0}
+
+\title{Supplementary Materials for\\When Does Active Learning Improve ADMET Prediction?}
+\author{Viktor Najdovski, Jana Hristova, Viktorija Vodilovska, Ilinka Ivanoska}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+
+This supplement reports the eight-endpoint, protocol-matched benchmark comparing MC Dropout with Deep Ensemble active learning. The analysis uses the locked splits and final model outputs; no training, acquisition, split, or calibration inputs were changed to generate these materials.
+
+Learning curves were recomputed from per-round predictions. Uncertainty bands were computed across seeds from the final matched results, not from copied job-level summaries.
+
+\section{Locked Protocol}
+
+Table~\ref{tab:supp_protocol} lists the locked protocol values. Table~\ref{tab:supp_endpoint_protocol} gives endpoint settings, aliases, transforms, calibration modes, and inclusion status. MGMB is retained only for auditability and is excluded from claims because its split sizes are too small.
+
+\SuppInput{protocol_table.tex}
+\SuppInput{endpoint_protocol_table.tex}
+
+\section{Splits and Completeness}
+
+All comparisons use backend-neutral cluster splits. For each matched seed and endpoint, both backends share the train pool, validation set, test set, initial labeled set, target transform, and validation-only conformal calibration. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering.
+
+Table~\ref{tab:supp_split_sizes} reports per-seed split sizes. Tables~\ref{tab:supp_completeness} and~\ref{tab:supp_missing_rounds} audit output completeness. The only missing matched outputs are MBPB round 10 for seeds 0, 5, and 6 across all seven acquisition methods and both backends. Analyses therefore use the final common round for each matched comparison.
+
+\SuppInput{split_sizes_table.tex}
+\SuppInput{completeness_audit_table.tex}
+\SuppInput{missing_rounds_table.tex}
+
+\section{Learning Curves}
+
+Figures~\ref{fig:supp_learning_rmse_1}--\ref{fig:supp_learning_width_2} show per-round learning curves. Lines are seed means; shaded bands are one standard deviation across seeds for non-random methods. The x-axis is the mean labeled set size. For MBPB, round 10 has seven seeds because seeds 0, 5, and 6 stop at round 9 in both backends.
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_RMSE_part1.png}
+\caption{RMSE learning curves: LogD, KSOL, HLM CLint, and MLM CLint.}
+\label{fig:supp_learning_rmse_1}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_RMSE_part2.png}
+\caption{RMSE learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB.}
+\label{fig:supp_learning_rmse_2}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_MAE_part1.png}
+\caption{MAE learning curves: LogD, KSOL, HLM CLint, and MLM CLint.}
+\label{fig:supp_learning_mae_1}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_MAE_part2.png}
+\caption{MAE learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB.}
+\label{fig:supp_learning_mae_2}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_PICP95_part1.png}
+\caption{PICP95 learning curves: LogD, KSOL, HLM CLint, and MLM CLint. The dashed line marks 0.95 target coverage.}
+\label{fig:supp_learning_picp_1}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_PICP95_part2.png}
+\caption{PICP95 learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. The dashed line marks 0.95 target coverage.}
+\label{fig:supp_learning_picp_2}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_ACE95_part1.png}
+\caption{ACE95 learning curves: LogD, KSOL, HLM CLint, and MLM CLint. Lower values are closer to 0.95 coverage.}
+\label{fig:supp_learning_ace_1}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_ACE95_part2.png}
+\caption{ACE95 learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. Lower values are closer to 0.95 coverage.}
+\label{fig:supp_learning_ace_2}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_AvgIntWidth_part1.png}
+\caption{Average interval width learning curves: LogD, KSOL, HLM CLint, and MLM CLint.}
+\label{fig:supp_learning_width_1}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\SuppCurveFig{learning_curves_AvgIntWidth_part2.png}
+\caption{Average interval width learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. Interpret Efflux widths with coverage because the Box-Cox inverse can amplify upper-tail bounds.}
+\label{fig:supp_learning_width_2}
+\end{figure}
+
+\FloatBarrier
+
+\section{Paired Bootstrap Results}
+
+Paired bootstrap inference uses 10{,}000 replicates over matched seed-level results. Within-backend deltas compare each acquisition method with random for the same backend, endpoint, seed, and final common round. Cross-backend deltas are Deep Ensemble minus MC Dropout for the same endpoint, method, seed, and round. Negative deltas favor the comparator for RMSE, MAE, NLL, interval width, and ACE95; PICP95 is judged by distance from 0.95.
+
+Tables~\ref{tab:supp_within_significance_summary} and~\ref{tab:supp_cross_significance_summary} summarize significant effects. Tables~\ref{tab:supp_within_mc_dropout_full}--\ref{tab:supp_cross_backend_full} report the full paired-bootstrap estimates supporting the claims.
+
+\SuppInput{within_significance_summary_table.tex}
+\SuppInput{cross_significance_summary_table.tex}
+\SuppInput{within_mc_dropout_full_bootstrap.tex}
+\SuppInput{within_deep_ensemble_full_bootstrap.tex}
+\SuppInput{cross_backend_full_bootstrap.tex}
+
+\section{Uncertainty and Actionability Diagnostics}
+
+The uncertainty-actionability analysis is post-hoc and descriptive. It uses test-set errors only after all active-learning runs were complete; test data were never used for acquisition, calibration, tuning, model selection, early stopping, or run filtering. The goal is to explain when uncertainty and batch composition made active learning actionable.
+
+Figure~\ref{fig:supp_actionability_four_panel} shows the actionability diagnostics. Tables~\ref{tab:supp_endpoint_actionability} and~\ref{tab:supp_method_actionability} summarize endpoint- and method-level patterns. Random batches provide the empirical diversity and coverage baseline because uncertainty for all unselected molecules was not stored.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \SuppPanelFig{uncertainty_quality_vs_acquisition_gain.png}
+    \caption{Uncertainty quality versus final acquisition gain.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \SuppPanelFig{batch_diversity_vs_next_gain.png}
+    \caption{Batch diversity versus next-round response.}
+\end{subfigure}
+
+\begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \SuppPanelFig{endpoint_actionability_quadrants.png}
+    \caption{Endpoint-level actionability quadrants.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \SuppPanelFig{method_diagnostic_heatmap.png}
+    \caption{Method diagnostic heatmap.}
+\end{subfigure}
+\caption{Post-hoc uncertainty-actionability diagnostics.}
+\label{fig:supp_actionability_four_panel}
+\end{figure}
+
+\SuppInput{endpoint_actionability_table.tex}
+\SuppInput{method_actionability_summary_table.tex}
+
+\section{Compute-Aware Reporting}
+
+The backend comparison is protocol-matched, not compute-matched. MC Dropout trains one stochastic model per method, seed, endpoint, and round and uses stochastic inference. Deep Ensemble trains five deterministic members with dropout disabled. Tables~\ref{tab:supp_compute_by_method} and~\ref{tab:supp_compute_endpoint_method} summarize aggregate and endpoint-by-method compute.
+
+\SuppInput{compute_by_method_table.tex}
+\SuppInput{compute_endpoint_method_table.tex}
+
+\section{Validation Index}
+
+Table~\ref{tab:supp_artifact_index} lists the evidence sources and validation checks used for this supplement.
+
+\SuppInput{artifact_index_table.tex}
+
+\end{document}

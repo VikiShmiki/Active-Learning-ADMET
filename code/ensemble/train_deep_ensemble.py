@@ -79,6 +79,8 @@ def set_member_seeds(seed: int) -> None:
 # ---------------------------------------------------------------------------
 
 class AtomEncoder(nn.Module):
+    """Embedding block for categorical atom features from torch-geometric."""
+
     def __init__(self, sizes: list[int], dim: int = 16) -> None:
         super().__init__()
         self.embs = nn.ModuleList([nn.Embedding(s, dim) for s in sizes])
@@ -89,6 +91,8 @@ class AtomEncoder(nn.Module):
 
 
 class BondEncoder(nn.Module):
+    """Embedding block for categorical bond features from torch-geometric."""
+
     def __init__(
         self, sizes: list[int], dims: tuple[int, ...] = (16, 8, 2)
     ) -> None:
@@ -254,6 +258,8 @@ class EnsembleGNN(nn.Module):
 def gaussian_nll(
     mu: torch.Tensor, log_var: torch.Tensor, y: torch.Tensor
 ) -> torch.Tensor:
+    """Return per-example Gaussian negative log likelihood in transformed space."""
+
     inv_var = torch.exp(-log_var)
     return 0.5 * (inv_var * (y - mu) ** 2 + log_var)
 
@@ -264,6 +270,8 @@ def make_scheduler(
     warmup_frac: float = 0.12,
     min_lr: float = 8e-6,
 ) -> Any:
+    """Build the warmup-plus-cosine learning-rate schedule used by each member."""
+
     from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
 
     warm = max(1, int(num_epochs * warmup_frac))
@@ -286,6 +294,8 @@ def make_loader(
     workers: int = 0,
     generator: torch.Generator | None = None,
 ) -> DataLoader:
+    """Create a deterministic torch-geometric DataLoader for member training."""
+
     workers = int(workers)
     kw: dict[str, Any] = dict(
         batch_size=int(batch_size),

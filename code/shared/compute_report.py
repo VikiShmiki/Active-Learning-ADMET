@@ -331,6 +331,8 @@ def run_report(
 
 
 def main() -> None:
+    """CLI entrypoint for writing compute-aware benchmark summaries."""
+
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root_a", required=True, help="First backend output root.")

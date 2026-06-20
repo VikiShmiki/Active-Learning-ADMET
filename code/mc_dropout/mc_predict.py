@@ -83,6 +83,8 @@ def _safe_arr(
 
 
 def set_all_seeds(seed: int) -> int:
+    """Seed Python, NumPy, PyTorch CPU, and CUDA for one reproducible run."""
+
     seed = int(seed)
     random.seed(seed)
     np.random.seed(seed)
@@ -99,6 +101,8 @@ def _seed_worker(worker_id: int) -> None:
 
 
 def resolve_device(dev: str) -> str:
+    """Resolve a requested device string to an available torch device name."""
+
     d = str(dev).strip().lower()
     if d == "cpu":
         return "cpu"
@@ -113,6 +117,8 @@ def resolve_device(dev: str) -> str:
 # ---------------------------------------------------------------------------
 
 class IdentityTransformer:
+    """No-op target transformer for endpoints trained in original target space."""
+
     def fit(self, y: Any) -> "IdentityTransformer":
         return self
 
@@ -289,6 +295,8 @@ def make_transformer(target_transform: str) -> Any:
 # ---------------------------------------------------------------------------
 
 def smiles_to_ecfp_bits(smi: str, nBits: int = FP_DIM, radius: int = 2) -> np.ndarray:
+    """Return an ECFP fingerprint vector for one molecule."""
+
     mol = Chem.MolFromSmiles(smi)
     if mol is None:
         return np.zeros(nBits, dtype=np.float32)
@@ -300,6 +308,8 @@ def smiles_to_ecfp_bits(smi: str, nBits: int = FP_DIM, radius: int = 2) -> np.nd
 
 
 def basic_rdkit_desc(smi: str) -> np.ndarray:
+    """Compute the fixed RDKit descriptor block used in auxiliary features."""
+
     mol = Chem.MolFromSmiles(smi)
     if mol is None:
         return np.zeros(len(_RD_DESC_FUNCS), dtype=np.float32)
@@ -356,6 +366,8 @@ def compute_aux_stats(
 # ---------------------------------------------------------------------------
 
 class AtomEncoder(nn.Module):
+    """Embedding block for categorical atom features from torch-geometric."""
+
     def __init__(self, sizes: list[int], dim: int = 16) -> None:
         super().__init__()
         self.embs = nn.ModuleList([nn.Embedding(s, dim) for s in sizes])
@@ -366,6 +378,8 @@ class AtomEncoder(nn.Module):
 
 
 class BondEncoder(nn.Module):
+    """Embedding block for categorical bond features from torch-geometric."""
+
     def __init__(self, sizes: list[int], dims: tuple[int, ...] = (16, 8, 2)) -> None:
         super().__init__()
         self.embs = nn.ModuleList([nn.Embedding(s, d) for s, d in zip(sizes, dims)])
@@ -376,6 +390,8 @@ class BondEncoder(nn.Module):
 
 
 class BayesianGNN(nn.Module):
+    """GINE-based heteroscedastic regressor used with dropout-active inference."""
+
     def __init__(
         self,
         hidden_dim: int = 256,
@@ -509,6 +525,8 @@ class BayesianGNN(nn.Module):
 def gaussian_nll(
     mu: torch.Tensor, log_var: torch.Tensor | None, y: torch.Tensor
 ) -> torch.Tensor:
+    """Return per-example Gaussian NLL, falling back to squared error if needed."""
+
     if log_var is None:
         return F.mse_loss(mu, y, reduction="none")
     inv_var = torch.exp(-log_var)
@@ -518,6 +536,8 @@ def gaussian_nll(
 def make_scheduler(
     optimizer: Any, num_epochs: int, warmup_frac: float = 0.12, min_lr: float = 8e-6
 ) -> Any:
+    """Build the warmup-plus-cosine learning-rate schedule used by training."""
+
     warm = max(1, int(num_epochs * warmup_frac))
     cosine = max(1, num_epochs - warm)
     from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
@@ -539,6 +559,8 @@ def make_loader(
     workers: int = 0,
     generator: torch.Generator | None = None,
 ) -> DataLoader:
+    """Create the torch-geometric DataLoader with deterministic worker seeding."""
+
     workers = int(workers)
     kw: dict = dict(
         batch_size=int(batch_size),
@@ -566,6 +588,8 @@ def train_model(
     grad_clip: float = 1.0,
     scaler: Any = None,
 ) -> BayesianGNN:
+    """Train or fine-tune the MC-Dropout model and restore the best validation state."""
+
     best_val, best_state, wait = float("inf"), None, 0
     sched = make_scheduler(optimizer, num_epochs=num_epochs, warmup_frac=0.12)
     for _ in _tqdm(range(1, num_epochs + 1), desc=f"{desc} (epochs)", leave=False):
@@ -758,6 +782,8 @@ def get_graph_embeddings(
     device: str,
     kind: str = "g_x",
 ) -> np.ndarray:
+    """Extract deterministic graph or concatenated embeddings for acquisition."""
+
     model.eval()
     embs: list[np.ndarray] = []
     for batch in data_loader:
@@ -827,6 +853,8 @@ def fit_calibrator_original_mondrian(
     c_lo: float = 1e-3,
     c_hi: float = 32.0,
 ) -> dict:
+    """Fit original-unit Mondrian conformal scale factors by validation uncertainty."""
+
     std_t = np.maximum(std_t, 1e-12)
     edges = np.array(
         np.quantile(std_t, np.linspace(0, 1, int(bins) + 1)), dtype=np.float64
@@ -868,6 +896,8 @@ def fit_calibrator_original_global(
     c_lo: float,
     c_hi: float,
 ) -> dict:
+    """Fit a single original-unit conformal scale factor on validation data."""
+
     c = _solve_c_bisect(y_raw, mean_t, std_t, transformer, target, c_lo, c_hi)
     return {"mode": "global_c", "c": c}
 
@@ -975,6 +1005,8 @@ def fit_calibrator_ctau_global(
     target: float,
     cfg: dict,
 ) -> dict:
+    """Fit global CT-tau calibration for skewed transformed-target intervals."""
+
     y_raw = np.asarray(y_raw, dtype=np.float64).reshape(-1)
     std_t = np.maximum(np.asarray(std_t, dtype=np.float64).reshape(-1), 1e-12)
     y_t = transformer.transform(y_raw)
@@ -1007,6 +1039,8 @@ def fit_calibrator_ctau_mondrian(
     bins: int = 4,
     min_bin: int = 12,
 ) -> dict:
+    """Fit Mondrian CT-tau calibration, falling back to global CT-tau when sparse."""
+
     y_raw = np.asarray(y_raw, dtype=np.float64).reshape(-1)
     std_t = np.maximum(np.asarray(std_t, dtype=np.float64).reshape(-1), 1e-12)
     y_t = transformer.transform(y_raw)
