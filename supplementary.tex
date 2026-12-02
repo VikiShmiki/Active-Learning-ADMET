@@ -7,8 +7,10 @@
 \usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{multirow}
 \usepackage{array}
-\usepackage{pdflscape-nometadata}
+\usepackage{tabularx}
+\usepackage{xltabular}
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage{hyperref}
@@ -45,19 +47,13 @@
     \includegraphics[#1]{analysis/final_paper_ready/supplementary/figures/#2}%
   }%
 }
-\newcommand{\SuppCurveFig}[1]{%
-  \SuppFig[width=\textwidth,height=0.78\textheight,keepaspectratio]{#1}%
-}
-\newcommand{\SuppPanelFig}[1]{%
-  \SuppFig[width=\linewidth,height=0.27\textheight,keepaspectratio]{#1}%
-}
 
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 \setcounter{secnumdepth}{0}
 
-\title{Supplementary Materials for\\When Does Active Learning Improve ADMET Prediction?}
+\title{Supplementary Materials\\[0.3em]\large When Does Active Learning Improve ADMET Prediction?\\[0.2em]\large A Stress Test under Strict Chemotype-Cluster Extrapolation}
 \author{Viktor Najdovski, Jana Hristova, Viktorija Vodilovska, Ilinka Ivanoska}
 \date{}
 
@@ -66,173 +62,277 @@
 
 \section{Overview}
 
-This supplement reports the eight-endpoint, protocol-matched benchmark comparing MC Dropout with Deep Ensemble active learning. The analysis uses the locked splits and final model outputs; no training, acquisition, split, or calibration inputs were changed to generate these materials.
+This concise supplement documents a controlled stress test under strict chemotype-cluster extrapolation. Whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. It contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, representative learning curves, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report for the eight-endpoint, protocol-matched benchmark. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
 
-Learning curves were recomputed from per-round predictions. Uncertainty bands were computed across seeds from the final matched results, not from copied job-level summaries.
+All results use the final validated paper-ready roots. No training, acquisition, split, calibration, or result-filtering inputs were changed to prepare these materials. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters here, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
 
 \section{Locked Protocol}
 
-Table~\ref{tab:supp_protocol} lists the locked protocol values. Table~\ref{tab:supp_endpoint_protocol} gives endpoint settings, aliases, transforms, calibration modes, and inclusion status. MGMB is retained only for auditability and is excluded from claims because its split sizes are too small.
+\begin{table}[H]
+\centering
+\caption{Locked benchmark protocol. The Efflux Ratio endpoint uses the validated 200-molecule rerun.}
+\label{tab:supp_protocol}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.38\linewidth}p{0.32\linewidth}@{}}
+\toprule
+Item & Value & Note \\
+\midrule
+Dataset & OpenADMET ExpansionRx & Independent regression per endpoint \\
+Paper endpoints & Eight validated endpoints & MGMB retained for audit only \\
+Split mode & Cluster & Shared immutable splits \\
+Seeds & 0--9 & Matched across backends \\
+Acquisition methods & Random plus six non-random methods & Batch size 48 \\
+Initial labeled size & 200 molecules & Target-informed 12-bin stratification within train pool \\
+Maximum rounds & 10 & MBPB seeds 0, 5, and 6 stop at round 9 \\
+Target coverage & 0.95 & Validation-only conformal calibration \\
+Conformal bins & 4; minimum size 12 & Recomputed each round \\
+Clustering & MiniBatchKMeans, $k=\lfloor\sqrt{n}\rfloor$ clipped to $[10,200]$ & $n$ is the endpoint-specific featurizable unique-SMILES population (Table~\ref{tab:supp_split_summary}) \\
+MC Dropout & $T_{\mathrm{screen}}=8$ screening; $T_{\mathrm{acq}}=96$ acquisition; $T_{\mathrm{val}}=T_{\mathrm{test}}=128$ evaluation passes & Dropout active at inference \\
+Deep Ensemble & 5 deterministic members & Dropout disabled at inference \\
+Shortlist multiplier & 10 & Expensive acquisition scoring \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\SuppInput{protocol_table.tex}
-\SuppInput{endpoint_protocol_table.tex}
+Table~\ref{tab:supp_endpoint_protocol} lists the per-endpoint settings. The initial labeled size is 200 molecules for every paper endpoint, including Caco-2 Efflux Ratio, whose earlier 100-molecule outputs were superseded by the validated 200-molecule rerun. Within each training pool, these molecules are selected using the train-pool target labels through seeded stratification over 12 quantile-style regression bins. This target-informed retrospective construction reduces target-range imbalance; validation and test labels are never used. It is not directly realizable in a prospective campaign with a genuinely unlabeled pool, may provide an unusually informative starting set, and may help explain why subsequent random acquisition is competitive. Uniform-random and label-free ECFP diversity initializations are therefore reserved for the planned initialization ablation. MGMB is retained only for split and protocol audits; its split is too small to support paper-level claims and it uses a 64-molecule initial set.
+
+\begin{table}[H]
+\centering
+\caption{Endpoint settings and inclusion status. Initial $n$ is the \emph{effective} initial labeled-set size realized in the locked split artifacts, and equals the requested 200 molecules for all eight paper endpoints. MGMB requests 200 but resolves to 64 under the reserved-pool rule for very small splits, which is one reason it is excluded from paper-level claims.}
+\label{tab:supp_endpoint_protocol}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{0.15\linewidth}p{0.21\linewidth}p{0.10\linewidth}r p{0.11\linewidth}p{0.17\linewidth}p{0.09\linewidth}@{}}
+\toprule
+Endpoint & Aliases & Units & Initial $n$ & Target transform & Calibration & Status \\
+\midrule
+LogD & --- & --- & 200 & identity & picp\_original\_mondrian & included \\
+KSOL & --- & $\mu$M & 200 & identity & picp\_original\_mondrian & included \\
+HLM CLint & --- & mL/min/kg & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+MLM CLint & --- & mL/min/kg & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+Caco-2 Papp A$\to$B & Caco-2 Papp A\textgreater{}B; Caco-2 Permeability Papp A\textgreater{}B & $10^{-6}$\,cm/s & 200 & identity & picp\_original\_mondrian & included \\
+Caco-2 Efflux Ratio & Caco-2 Permeability Efflux; Caco-2 Permeability Efflux Ratio & --- & 200 & boxcox\_shift & ctau\_mondrian & included \\
+MPPB & --- & \% unbound & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+MBPB & --- & \% unbound & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+\midrule
+MGMB & --- & \% unbound & 64 & yeo\_johnson & picp\_original\_mondrian & excluded (audit only) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Splits and Completeness}
 
-All comparisons use backend-neutral cluster splits. For each matched seed and endpoint, both backends share the train pool, validation set, test set, initial labeled set, target transform, and validation-only conformal calibration. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering.
+Clustering and splitting were performed independently for each endpoint. Whole clusters are assigned to exactly one partition, so test chemotypes are absent from both the training and acquisition pools. This stringent separation makes the benchmark a controlled extrapolation stress test and limits its conclusions to that regime. The split audit below reports mean (range) across the ten matched seeds; full per-seed records are retained in the accompanying CSV artifact. Cluster counts are fixed across seeds for a given endpoint, while partition sizes vary because whole clusters are assigned to partitions.
 
-Table~\ref{tab:supp_split_sizes} reports per-seed split sizes. Tables~\ref{tab:supp_completeness} and~\ref{tab:supp_missing_rounds} audit output completeness. The only missing matched outputs are MBPB round 10 for seeds 0, 5, and 6 across all seven acquisition methods and both backends. Analyses therefore use the final common round for each matched comparison.
+Table~\ref{tab:supp_split_summary} reports the deduplicated, featurizable population $n$ that clustering actually operates on, so that the locked rule $k=\lfloor\sqrt{n}\rfloor$ (clipped to $[10,200]$) is directly checkable per endpoint. This population is smaller than the raw labeled-row count in Table~1 of the manuscript because the dataset is de-duplicated on SMILES before splitting and because molecules whose fingerprints or descriptors cannot be computed are dropped. It is constant across seeds --- only the partition assignment changes with the seed --- and it is exactly the sum of the train-pool, validation, and test partitions. Reported cluster counts equal $\lfloor\sqrt{n}\rfloor$ for all eight endpoints with no exceptions.
 
-\SuppInput{split_sizes_table.tex}
+\begin{table}[H]
+\centering
+\caption{Compact split audit. Partition sizes are mean (minimum--maximum) across the ten seeds. Unique $n$ is the deduplicated featurizable population used for clustering; it is seed-invariant, and $\lfloor\sqrt{n}\rfloor$ reproduces the reported cluster count for every endpoint.}
+\label{tab:supp_split_summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Endpoint & Unique $n$ & Train pool & Validation & Test & Initial & Clusters & $\lfloor\sqrt{n}\rfloor$ \\
+\midrule
+LogD & 5039 & 3349 (3276--3406) & 637 (606--690) & 1054 (1022--1125) & 200 & 70 & 70 \\
+KSOL & 5128 & 3386 (3238--3451) & 664 (640--748) & 1078 (1030--1217) & 200 & 71 & 71 \\
+HLM CLint & 3759 & 2478 (2371--2516) & 494 (462--577) & 787 (761--888) & 200 & 61 & 61 \\
+MLM CLint & 4522 & 2971 (2819--3047) & 577 (543--657) & 974 (906--1056) & 200 & 67 & 67 \\
+Caco-2 Papp A$\to$B & 2157 & 1416 (1380--1441) & 284 (271--296) & 457 (435--506) & 200 & 46 & 46 \\
+Caco-2 Efflux Ratio & 2161 & 1412 (1335--1457) & 289 (262--331) & 460 (442--512) & 200 & 46 & 46 \\
+MPPB & 1302 & 848 (811--874) & 172 (160--180) & 283 (261--315) & 200 & 36 & 36 \\
+MBPB & 975 & 632 (600--647) & 131 (122--142) & 212 (196--242) & 200 & 31 & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \SuppInput{completeness_audit_table.tex}
 \SuppInput{missing_rounds_table.tex}
 
-\section{Learning Curves}
+The only missing matched outputs are MBPB round 10 for seeds 0, 5, and 6 across all seven methods and both backends. Paired analyses therefore use the final common round for those matched cases. This limitation is disclosed in the manuscript.
 
-Figures~\ref{fig:supp_learning_rmse_1}--\ref{fig:supp_learning_width_2} show per-round learning curves. Lines are seed means; shaded bands are one standard deviation across seeds for non-random methods. The x-axis is the mean labeled set size. For MBPB, round 10 has seven seeds because seeds 0, 5, and 6 stop at round 9 in both backends.
+\section{Representative Learning Curves}
 
-\begin{figure}[p]
+Rather than reproduce the full set of near-duplicate metric panels, Figures~\ref{fig:supp_learning_rmse_part1} and~\ref{fig:supp_learning_rmse_part2} give the complete RMSE learning curves for all eight paper endpoints under both backends, split across two pages for legibility. The corresponding MAE, PICP95, ACE95, and interval-width curves are retained in the machine-readable supplementary artifact set; Efflux interval widths should always be interpreted together with coverage because the Box--Cox inverse transform can amplify upper-tail bounds.
+
+\begin{figure}[H]
 \centering
-\SuppCurveFig{learning_curves_RMSE_part1.png}
-\caption{RMSE learning curves: LogD, KSOL, HLM CLint, and MLM CLint.}
-\label{fig:supp_learning_rmse_1}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_RMSE_part2.png}
-\caption{RMSE learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB.}
-\label{fig:supp_learning_rmse_2}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_MAE_part1.png}
-\caption{MAE learning curves: LogD, KSOL, HLM CLint, and MLM CLint.}
-\label{fig:supp_learning_mae_1}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_MAE_part2.png}
-\caption{MAE learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB.}
-\label{fig:supp_learning_mae_2}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_PICP95_part1.png}
-\caption{PICP95 learning curves: LogD, KSOL, HLM CLint, and MLM CLint. The dashed line marks 0.95 target coverage.}
-\label{fig:supp_learning_picp_1}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_PICP95_part2.png}
-\caption{PICP95 learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. The dashed line marks 0.95 target coverage.}
-\label{fig:supp_learning_picp_2}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_ACE95_part1.png}
-\caption{ACE95 learning curves: LogD, KSOL, HLM CLint, and MLM CLint. Lower values are closer to 0.95 coverage.}
-\label{fig:supp_learning_ace_1}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_ACE95_part2.png}
-\caption{ACE95 learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. Lower values are closer to 0.95 coverage.}
-\label{fig:supp_learning_ace_2}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_AvgIntWidth_part1.png}
-\caption{Average interval width learning curves: LogD, KSOL, HLM CLint, and MLM CLint.}
-\label{fig:supp_learning_width_1}
-\end{figure}
-\clearpage
-
-\begin{figure}[p]
-\centering
-\SuppCurveFig{learning_curves_AvgIntWidth_part2.png}
-\caption{Average interval width learning curves: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. Interpret Efflux widths with coverage because the Box-Cox inverse can amplify upper-tail bounds.}
-\label{fig:supp_learning_width_2}
+\SuppFig[width=\textwidth,height=0.80\textheight,keepaspectratio]{learning_curves_RMSE_part1.png}
+\caption{RMSE learning curves, part 1 of 2: LogD, KSOL, HLM CLint, and MLM CLint. Columns are the two uncertainty backends. Lines show seed means; shaded bands show one standard deviation for non-random methods.}
+\label{fig:supp_learning_rmse_part1}
 \end{figure}
 
-\FloatBarrier
+\begin{figure}[H]
+\centering
+\SuppFig[width=\textwidth,height=0.80\textheight,keepaspectratio]{learning_curves_RMSE_part2.png}
+\caption{RMSE learning curves, part 2 of 2: Caco-2 Papp A$\to$B, Caco-2 Efflux Ratio, MPPB, and MBPB. Columns are the two uncertainty backends. Lines show seed means; shaded bands show one standard deviation for non-random methods. MBPB has seven seeds at round 10 because seeds 0, 5, and 6 stop at round 9.}
+\label{fig:supp_learning_rmse_part2}
+\end{figure}
 
-\section{Paired Bootstrap Results}
+\section{Paired Seed-Level Inference}
 
-Paired bootstrap inference uses 10{,}000 replicates over matched seed-level results. Within-backend deltas compare each acquisition method with random for the same backend, endpoint, seed, and final common round. Cross-backend deltas are Deep Ensemble minus MC Dropout for the same endpoint, method, seed, and round. Negative deltas favor the comparator for RMSE, MAE, NLL, interval width, and ACE95; PICP95 is judged by distance from 0.95.
+The mean of the ten paired seed-level metric differences is the primary estimand. Bootstrap resampling estimates uncertainty over ten paired seed-level differences; $B=10{,}000$ controls Monte Carlo precision and does not increase the effective number of experimental replicates. Raw p-values are exact two-sided paired sign-flip tests. Benjamini--Hochberg (BH) correction is applied to prespecified families: 48 acquisition-versus-random RMSE tests separately per backend, a pooled 96-test RMSE sensitivity family, 48 tests separately per backend for each secondary metric, and 56 cross-backend tests per metric. Exact sign tests are retained as a sensitivity analysis in the machine-readable aggregate files. MBPB uses the final common round: seven seeds contribute round 10 and seeds 0, 5, and 6 contribute round 9.
 
-Tables~\ref{tab:supp_within_significance_summary} and~\ref{tab:supp_cross_significance_summary} summarize significant effects. Tables~\ref{tab:supp_within_mc_dropout_full}--\ref{tab:supp_cross_backend_full} report the full paired-bootstrap estimates supporting the claims.
+\begin{table}[H]
+\centering
+\caption{Primary within-backend final-RMSE results. Effect directions count negative (better than random) and positive (worse than random) mean paired-seed deltas descriptively. Raw and BH columns count exact sign-flip $p<0.05$ and within-family $q<0.05$ decisions.}
+\label{tab:supp_rmse_counts}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Backend & Family size & Negative & Positive & Raw rejects & BH rejects \\
+\midrule
+MC Dropout & 48 & 14 & 34 & 5 & 0 \\
+Deep Ensemble & 48 & 19 & 29 & 2 & 0 \\
+Pooled sensitivity & 96 & 33 & 63 & 7 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\SuppInput{within_significance_summary_table.tex}
-\SuppInput{cross_significance_summary_table.tex}
-\SuppInput{within_mc_dropout_full_bootstrap.tex}
-\SuppInput{within_deep_ensemble_full_bootstrap.tex}
-\SuppInput{cross_backend_full_bootstrap.tex}
+The seven raw within-backend RMSE rejections all have positive deltas. Under MC Dropout these are HLM CLint NN-Cov ($\Delta=+2.619$, 95\% seed CI $[+1.438,+3.900]$, $p=0.0039$, $q=0.0938$), HLM CLint Epistemic ($+2.037$ $[+1.074,+3.082]$, $p=0.0039$, $q=0.0938$), HLM CLint Noise-Aware ($+2.211$ $[+0.772,+3.891]$, $p=0.0176$, $q=0.2109$), LogD NN-Cov ($+0.061$ $[+0.029,+0.090]$, $p=0.0098$, $q=0.1563$), and LogD COVDROP ($+0.039$ $[+0.013,+0.064]$, $p=0.0234$, $q=0.2250$). Under Deep Ensemble they are LogD Noise-Aware ($+0.016$ $[+0.006,+0.026]$, $p=0.0234$, $q=0.5625$) and MBPB NN-Cov ($+0.128$ $[+0.047,+0.214]$, $p=0.0176$, $q=0.5625$). Thus, no acquisition-versus-random RMSE result remains significant after adjustment. The secondary within-backend MAE, NLL, ACE95, PICP95, and interval-width families likewise have zero BH discoveries. PICP95 is interpreted by distance from 0.95 through ACE95, not as larger-is-better; interval-width inference is conditional on adequate coverage.
+
+\begin{table}[H]
+\centering
+\caption{Cross-backend final-round results by metric. Negative effects favor Deep Ensemble for the lower-is-better metrics. Raw and adjusted columns count exact sign-flip and within-metric BH decisions. Interval-width results are conditional on adequate empirical coverage.}
+\label{tab:supp_cross_rmse}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Metric & Family size & Negative & Positive & Raw rejects & BH rejects \\
+\midrule
+RMSE & 56 & 45 & 11 & 15 & 7 \\
+MAE & 56 & 52 & 4 & 15 & 5 \\
+NLL & 56 & 54 & 2 & 38 & 29 \\
+ACE95 & 56 & 28 & 28 & 1 & 0 \\
+PICP95 & 56 & 25 & 31 & 3 & 0 \\
+AvgIntWidth & 56 & 46 & 10 & 9 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For RMSE, the seven BH discoveries all favor Deep Ensemble: KSOL under Random, Epistemic, Noise-Aware, COVDROP, BADGE, and Core-set, plus NN-Cov on Caco-2 Papp A$\to$B. KSOL effects range from $-6.085$ to $-10.397$; their 95\% seed-bootstrap intervals exclude zero and their BH q-values are 0.0182, except COVDROP ($q=0.0469$). Papp NN-Cov has $\Delta=-0.447$, 95\% CI $[-0.770,-0.208]$, exact $p=0.0020$, and $q=0.0182$. These cross-backend findings concern predictor performance; they do not imply that non-random acquisition beats random.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+  \SuppFig[width=\linewidth]{paired_seed_rmse_distributions_mc_dropout.png}
+  \caption{MC Dropout.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+  \SuppFig[width=\linewidth]{paired_seed_rmse_distributions_deep_ensemble.png}
+  \caption{Deep Ensemble.}
+\end{subfigure}
+\caption{Paired final-RMSE seed differences for every acquisition-versus-random comparison. Points are the ten experimental seeds; boxes summarize those seed-level differences. Negative values favor acquisition. These distributions, rather than the number of test molecules, determine inferential uncertainty.}
+\label{fig:supp_paired_seed_distributions}
+\end{figure}
+
+Full per-cell records report the effect size, seed-bootstrap interval, exact sign-flip p-value, BH q-value, raw and adjusted decisions, exact sign-test sensitivity result, seed identifiers and differences, family size, $B$, and actual round range. They are regenerated in the accompanying machine-readable supplementary artifact set.
+
+\section{Fixed-Data Random Forest Baseline}
+
+For each endpoint and seed, a classical Random Forest was fit to the exact final labeled set reconstructed from the random-acquisition trajectory. It uses a chiral 2{,}048-bit ECFP4 fingerprint (radius 2), nine RDKit descriptors, training-only median imputation, and prespecified hyperparameters (500 trees, bootstrap sampling, square-root feature sampling, and minimum leaf size one). Validation metrics are diagnostic only; no validation- or test-driven tuning is performed. Test molecules and labels are aligned one-to-one with each GNN random-baseline artifact. This comparison evaluates predictor competitiveness at fixed acquired data and must not be interpreted as a Random-Forest uncertainty-backend or active-learning comparison.
+
+The effect is Random Forest minus GNN, so negative RMSE or MAE favors the Random Forest. In the prespecified 16-test family per metric, adjusted RMSE results favor the Random Forest in 5 comparisons and a GNN in 6, with 5 null; adjusted MAE favors the Random Forest in 1 and a GNN in 13, with 2 null. Table~\ref{tab:supp_rf_fixed_data} gives all endpoint-level effects and q-values. The accompanying CSVs retain all 80 endpoint--seed fits, 320 paired metric rows, seed-bootstrap intervals, exact sign-flip p-values, and multiplicity-adjusted endpoint summaries.
+
+\SuppInput{fixed_data_rf_comparison_table.tex}
+
+The mixed RMSE pattern and the stronger GNN MAE pattern do not support a universal architecture ranking. They also do not alter the active-learning comparison, because every Random Forest uses data selected by the existing random trajectory rather than selecting its own molecules.
 
 \section{Uncertainty and Actionability Diagnostics}
 
-The uncertainty-actionability analysis is post-hoc and descriptive. It uses test-set errors only after all active-learning runs were complete; test data were never used for acquisition, calibration, tuning, model selection, early stopping, or run filtering. The goal is to explain when uncertainty and batch composition made active learning actionable.
+The actionability analysis is post-hoc and descriptive. It uses test-set errors only after all active-learning runs were complete. Random batches provide the empirical diversity baseline because uncertainty for all unselected molecules was not stored.
 
-Figure~\ref{fig:supp_actionability_four_panel} shows the actionability diagnostics. Tables~\ref{tab:supp_endpoint_actionability} and~\ref{tab:supp_method_actionability} summarize endpoint- and method-level patterns. Random batches provide the empirical diversity and coverage baseline because uncertainty for all unselected molecules was not stored.
-
-\begin{figure}[p]
+\begin{figure}[H]
 \centering
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \SuppPanelFig{uncertainty_quality_vs_acquisition_gain.png}
-    \caption{Uncertainty quality versus final acquisition gain.}
+    \SuppFig[width=\linewidth]{uncertainty_quality_vs_acquisition_gain.png}
+    \caption{Uncertainty quality versus final gain.}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \SuppPanelFig{batch_diversity_vs_next_gain.png}
+    \SuppFig[width=\linewidth]{batch_diversity_vs_next_gain.png}
     \caption{Batch diversity versus next-round response.}
 \end{subfigure}
-
-\begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \SuppPanelFig{endpoint_actionability_quadrants.png}
-    \caption{Endpoint-level actionability quadrants.}
-\end{subfigure}
-\hfill
-\begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \SuppPanelFig{method_diagnostic_heatmap.png}
-    \caption{Method diagnostic heatmap.}
-\end{subfigure}
-\caption{Post-hoc uncertainty-actionability diagnostics.}
-\label{fig:supp_actionability_four_panel}
+\caption{Representative uncertainty--actionability diagnostics. Negative RMSE deltas favor active learning over matched random acquisition.}
+\label{fig:supp_actionability}
 \end{figure}
 
-\SuppInput{endpoint_actionability_table.tex}
-\SuppInput{method_actionability_summary_table.tex}
+Table~\ref{tab:supp_backend_actionability} is the backend-split companion to Table~5 of the manuscript, which pools the two backends. It uses identical column definitions and the identical set of matched cells, split by backend, so that the backend-specific figures quoted in the Discussion are directly checkable. Deep Ensemble ranks high-error molecules better than MC Dropout on every uncertainty-quality column, yet its median acquisition outcome versus random is still slightly positive; this post-hoc association is consistent with, but does not causally establish, an uncertainty--actionability gap. Batch-composition losses are backend-invariant: both backends give up the same median cluster coverage ($-0.125$, about six of 48 molecules) and show the same tail enrichment ($+0.021$). The one column that differs sharply is aleatoric-fraction enrichment, which reflects the different epistemic-to-aleatoric variance scales of the two backends rather than a difference in what the acquisition functions select; it should not be compared across backends.
+
+\begin{table}[H]
+\centering
+\caption{Backend-split post-hoc actionability diagnostics: the backend-level companion to manuscript Table~5. Medians over matched endpoint, seed, and round cells for the six non-random acquisition methods (4{,}782 cells per backend, 9{,}564 pooled). $\rho_{\mathrm{epi},|e|}$ is the pre-acquisition Spearman correlation between epistemic uncertainty and absolute test error; Enrich.\ is the top-decile error-enrichment ratio; Overlap is the top-uncertainty/top-error decile overlap (0.10 expected by chance). RMSE and batch-composition deltas are relative to the matched random batch; negative RMSE deltas are better than random.}
+\label{tab:supp_backend_actionability}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Backend & Method & $\rho_{\mathrm{epi},|e|}$ & Enrich. & Overlap & Next $\Delta$RMSE & Final $\Delta$RMSE & $\Delta$Cluster cov. & $\Delta$Tail & $\Delta$Aleatoric \\
+\midrule
+\multirow{7}{*}{Deep Ensemble}
+ & Epistemic Top-$k$ & 0.087 & 1.164 & 0.123 & $+0.0007$ & $+0.006$ & $-0.167$ & $+0.021$ & $+0.803$ \\
+ & Noise-Aware       & 0.092 & 1.155 & 0.117 & $+0.0031$ & $+0.035$ & $-0.167$ & $+0.000$ & $+0.795$ \\
+ & COVDROP           & 0.092 & 1.144 & 0.115 & $+0.0052$ & $+0.013$ & $-0.167$ & $+0.021$ & $+0.805$ \\
+ & NN-Cov         & 0.092 & 1.139 & 0.115 & $+0.0062$ & $+0.017$ & $-0.146$ & $+0.021$ & $+0.806$ \\
+ & BADGE             & 0.091 & 1.153 & 0.111 & $+0.0039$ & $+0.038$ & $-0.062$ & $+0.021$ & $+0.846$ \\
+ & Core-set          & 0.097 & 1.158 & 0.115 & $+0.0002$ & $-0.011$ & $-0.062$ & $+0.000$ & $+0.899$ \\
+ & \textbf{All six pooled} & \textbf{0.092} & \textbf{1.154} & \textbf{0.115} & $\mathbf{+0.0033}$ & $\mathbf{+0.017}$ & $\mathbf{-0.125}$ & $\mathbf{+0.021}$ & $\mathbf{+0.824}$ \\
+\midrule
+\multirow{7}{*}{MC Dropout}
+ & Epistemic Top-$k$ & 0.051 & 1.111 & 0.109 & $+0.0033$ & $+0.033$ & $-0.167$ & $+0.021$ & $-0.030$ \\
+ & Noise-Aware       & 0.068 & 1.134 & 0.111 & $+0.0010$ & $+0.056$ & $-0.167$ & $+0.000$ & $-0.031$ \\
+ & COVDROP           & 0.056 & 1.110 & 0.109 & $+0.0000$ & $-0.081$ & $-0.146$ & $+0.021$ & $-0.025$ \\
+ & NN-Cov         & 0.064 & 1.136 & 0.111 & $+0.0140$ & $+0.072$ & $-0.167$ & $+0.000$ & $-0.042$ \\
+ & BADGE             & 0.059 & 1.117 & 0.109 & $+0.0039$ & $-0.031$ & $-0.021$ & $+0.021$ & $-0.035$ \\
+ & Core-set          & 0.055 & 1.098 & 0.109 & $-0.0038$ & $+0.001$ & $-0.062$ & $+0.021$ & $-0.054$ \\
+ & \textbf{All six pooled} & \textbf{0.059} & \textbf{1.118} & \textbf{0.109} & $\mathbf{+0.0035}$ & $\mathbf{+0.021}$ & $\mathbf{-0.125}$ & $\mathbf{+0.021}$ & $\mathbf{-0.037}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Endpoint-level actionability summaries and the remaining method-by-endpoint diagnostics are retained in the machine-readable artifact set; the main manuscript reports the aggregate patterns needed for interpretation.
 
 \section{Compute-Aware Reporting}
 
-The backend comparison is protocol-matched, not compute-matched. MC Dropout trains one stochastic model per method, seed, endpoint, and round and uses stochastic inference. Deep Ensemble trains five deterministic members with dropout disabled. Tables~\ref{tab:supp_compute_by_method} and~\ref{tab:supp_compute_endpoint_method} summarize aggregate and endpoint-by-method compute.
+The comparison is protocol-matched, not compute-matched. MC Dropout trains one stochastic model per method, seed, endpoint, and round; Deep Ensemble trains five deterministic members. Deep Ensembles therefore train exactly five times as many models, but wall-clock cost does not follow that ratio, because MC Dropout performs many more stochastic inference passes per trained model. The MC Dropout range straddles the Deep Ensemble range rather than sitting above or below it: MC Dropout spans 10.10--14.71 h across the seven acquisition methods against Deep Ensemble's much narrower 11.19--12.22 h. The cheapest MC Dropout methods (BADGE 10.10 h, Core-set 10.81 h) are faster than any Deep Ensemble configuration, while the most expensive (Epistemic Top-$k$ 14.71 h, Noise-Aware 14.42 h, NN-Cov 14.31 h) run about 20\% longer than Deep Ensemble's slowest. Under MC Dropout, wall-clock cost is therefore governed more by the acquisition function than by the backend choice, and no single-direction comparison between backends is supportable.
 
-\SuppInput{compute_by_method_table.tex}
-\SuppInput{compute_endpoint_method_table.tex}
+\begin{table}[H]
+\centering
+\caption{Aggregate compute summary across the eight paper endpoints. Each figure is a per-acquisition-method total, pooled over eight endpoints, ten seeds, and all rounds; the wall-clock and per-round columns are the minimum--maximum across the seven acquisition methods. See the definitional notes below for exactly what each unit counts.}
+\label{tab:supp_compute_summary}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Backend & Trained models & Eval passes & Acquisition passes & Wall h range & Mean s/round \\
+\midrule
+MC Dropout & 877 & 112{,}256 & 84{,}192\textsuperscript{\ddag} & 10.10--14.71 & 41.4--60.3 \\
+Deep Ensemble & 4{,}385 & 4{,}385 & 3{,}985 / 7{,}970\textsuperscript{\S} & 11.19--12.22 & 45.9--50.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Definition of a trained model.} One \emph{trained model} is one model fitted in one training event, where a training event is a single (endpoint, seed, method, round) cell. Each active-learning trajectory contains 11 training events: the initial fit on the 200-molecule labeled set plus one refit after each of the 10 acquisition rounds. Eight endpoints $\times$ 10 seeds $\times$ 11 events gives 880 nominal events per acquisition method, less the three missing MBPB round-10 cells (seeds 0, 5, and 6), i.e.\ 877. MC Dropout trains one model per event, so its total is 877; Deep Ensemble trains $M=5$ members per event, so its total is $877\times 5 = 4{,}385$. The $5\times$ ratio is therefore exact by construction, not an empirical measurement.
+
+\noindent\textbf{Evaluation passes.} MC Dropout requires $T_{\mathrm{test}}=128$ stochastic forward passes per trained model, giving $877\times 128=112{,}256$. Deep Ensemble requires one deterministic pass per member, so its evaluation-pass count coincides with its trained-model count at 4{,}385.
+
+\noindent\textbf{Acquisition passes, and why only Deep Ensemble spans two values.} Acquisition occurs in 10 of the 11 events per trajectory (the final round is evaluated but never acquires from), giving 797 acquisition events per method. Deep Ensemble scores the pool with its five members once per acquisition event, i.e.\ $797\times 5=3{,}985$ passes, for Epistemic Top-$k$, Noise-Aware, COVDROP, and NN-Cov. BADGE and Core-set require a second full pass per event to extract last-layer gradient embeddings and GNN embeddings respectively, so they cost $797\times 5\times 2=7{,}970$. The Deep Ensemble entry is thus two discrete values, not a continuous range: 3{,}985 for four methods and 7{,}970 for two. All six non-random MC Dropout methods instead share one $T_{\mathrm{acq}}=96$ shortlist-scoring budget and are recorded identically, which is why that entry is a single point value.
+
+\noindent\textsuperscript{\ddag}The MC Dropout acquisition figure is an upper bound. MC Dropout run metadata does not record a per-round acquisition-pass count, so the compute report applies the $T_{\mathrm{acq}}=96$ budget to every recorded event, including the final evaluation-only event. On the same 797-event basis used for Deep Ensemble the figure is $797\times 96=76{,}512$ shortlist passes, plus $797\times T_{\mathrm{screen}}=6{,}376$ cheap full-pool screening passes. Note also that the 96 refined passes score only the shortlist of $10\times k=480$ candidates, whereas each Deep Ensemble pass scores the full pool, so pass counts are not directly comparable in floating-point cost between backends.
+
+\noindent\textsuperscript{\S}3{,}985 for Epistemic Top-$k$, Noise-Aware, COVDROP, and NN-Cov; 7{,}970 for BADGE and Core-set.
 
 \section{Validation Index}
 
-Table~\ref{tab:supp_artifact_index} lists the evidence sources and validation checks used for this supplement.
-
-\SuppInput{artifact_index_table.tex}
+Both backend roots passed schema validation and the joint backend validator. Shared split artifacts, paired bootstrap outputs, actionability diagnostics, compute summaries, and learning-curve data were regenerated from the validated paper-ready outputs. The full per-seed split audit, prediction/acquisition schemas, paired confidence intervals, learning-curve summaries, endpoint-by-method actionability diagnostics, and endpoint-by-method compute records are available in the accompanying analysis output directory. This separation keeps the print supplement within the requested length while preserving reproducibility.
 
 \end{document}

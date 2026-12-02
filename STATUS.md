@@ -1,0 +1,410 @@
+# STATUS.md
+
+## Current Objective
+
+Revise the ADMET active-learning manuscript in response to the mentor's major-review concerns. Work through the ordered task queue below **one task at a time**. Do not begin a later task until the active task is completed, validated, and recorded here, or is explicitly marked blocked.
+
+The locked benchmark protocol and scientific invariants remain defined in `AGENTS.md`. The new sensitivity studies are protocol extensions and must use separate split/output/analysis roots; they must not overwrite or silently modify the validated benchmark artifacts.
+
+## User-Directed Manuscript Revision — Completed 2026-09-18
+
+The user's explicit manuscript-edit request takes precedence over the queued experimental work for this revision; Task 9 remains blocked pending recovery authorization.
+
+- Restored the pre-stress-test question title, “When Does Active Learning Improve ADMET Prediction?”, as documented in Task 6's history.
+- Simplified the abstract and balanced the Introduction, Results, endpoint interpretation, and Conclusion around endpoint-specific acquisition patterns, backend comparisons, and predictor strengths.
+- Replaced the custom extrapolation label with “Strict Chemotype Cluster Split”; removed stress-test framing while retaining the held-out-cluster design and scope qualifications.
+- Retained statistical Methods and numerical result tables; consolidated repeated discussion of correction-related limitations into a brief Limitations paragraph. Moved the detailed Efflux interval caveat alongside interval interpretation.
+- Updated the included overview figure (`toc.tex`) to match the terminology and narrative. Scientific outputs, protocol, and supplementary source were not changed.
+- Validation: wording audit, exact comparison of all four numerical result-table bodies against the pre-edit manuscript, bibliography check, and targeted `git diff --check` passed. Tectonic compilation succeeded (21 pages); targeted visual inspection of the title/abstract and overview figure found no clipping or layout issues. One minor overfull box (2.93 pt) and bibliography underfull warnings remain. Generated validation files are isolated under `/tmp/manu_tone_check/`.
+
+## Mentor-Version Follow-up — Completed 2026-09-18
+
+After the user replaced `paper.tex` with the mentor's version, reviewed that file afresh against the six editorial notes. This follow-up supersedes the earlier manuscript revision above wherever the mentor's text differs.
+
+- Already addressed: the mentor removed the stress-test title and added “A Multi-Endpoint Benchmark”; the Introduction now has three explicit research questions and a shorter benchmark explanation. Preserved that title, research questions, Introduction structure, and editorial comments.
+- Remaining items fixed: simplified the technical abstract; balanced the Results and Conclusion; removed repeated correction caveats from the opening narrative; added a brief statistical-resolution limitation; standardized the rendered split name to “Strict Chemotype Cluster Split”; removed residual rendered stress-test framing.
+- Preserved the statistical Methods and all four numerical result-table bodies. Kept the mentor's commented-out earlier prose as non-rendering editing history. Corrected a missing verb and a typographic apostrophe that the TeX font could not render.
+- Only `paper.tex` and this status record changed during the follow-up. No scientific artifacts, protocol, or supplementary source changed; the existing updated `toc.tex` remains compatible.
+- Validation: checks confirmed the mentor's title and research questions are preserved, numerical tables and bibliography are unchanged, and the remaining editorial requirements are satisfied in rendered prose. Tectonic compilation and rendered-PDF wording checks passed; title/abstract visual inspection found no clipping. Only the minor 2.93 pt overfull box and bibliography underfull warnings remain. Validation artifacts are isolated in `/tmp/manu_mentor_followup_check/`. Task 9 remains blocked pending recovery authorization.
+
+## Final Manuscript Pass — Completed 2026-09-18
+
+User requested a final error check of the current manuscript; Task 9 remains blocked pending recovery authorization.
+
+- Corrected grammar, an ambiguous initialization pronoun, and an unnumbered-section reference. Preserved the mentor's title, research questions, and Introduction structure.
+- Checked calibration against `mc_dropout/mc_predict.py`, `ensemble/ensemble_calibration.py`, and the locked endpoint/config definitions. Corrected the Methods to distinguish bin-specific bisection scales from Efflux's transformed-scale c--tau calibration (including its 1.10 safety multiplier), and disclosed sparse-bin fallback behavior. Removed the incorrect claim that Efflux's c is bounded by 32 and the unsupported “super-exponential” characterization. This is a documentation correction; no calibration code or scientific protocol changed.
+- Corrected metric-scale reporting: RMSE/MAE/width in original units, NLL on the transformed target scale. Corrected actionability captions to define raw differences, next-round differences of changes, and final-round differences separately; noted that pooled medians span heterogeneous endpoint units.
+- Removed the claims that all acquisition functions consume uncertainty, that high mutual information guarantees error reduction, and that model count directly implies the wall-clock overhead. Removed unsupported target-normality/bimodality assertions and distinguished chemical clusters from scaffold partitions.
+- All 96 main RMSE table entries match the canonical paired CSVs to displayed precision. Recomputed headline within-backend, cross-backend, and RF comparison counts; all match. All four numerical table bodies are unchanged. Citation keys and reference targets resolve with no duplicate labels.
+- Tectonic compile and full-document contact-sheet inspection passed (22 pages). No missing figures, malformed layout, or broken references were found. Validation artifacts are isolated under `/tmp/manu_final_pass/`; no generated outputs were added to git. Only manuscript text and this status record changed.
+
+## Current Scientific State
+
+Paper-ready benchmark roots:
+
+```text
+out_mc_dropout_paper_ready/
+out_ensemble_paper_ready/
+outputs_splits_final/
+analysis/final_paper_ready/
+```
+
+These roots contain the eight paper endpoints under the matched final configuration (`initial_labeled_size=200`, `dropout=0.20`). Schema validation and joint-backend validation passed through the final common round. MBPB seeds 0, 5, and 6 lack round-10 artifacts for every method in both backends, so the existing analysis uses the final common available round for those matched cases.
+
+The model outputs remain valid, but the manuscript's inferential claims are now **provisional**. `code/shared/paired_analysis.py` currently bootstraps test molecules within each seed and then averages the bootstrap draws across the observed seeds. It does not resample the ten seed-level differences. Therefore, the current confidence intervals condition on the observed seeds and do not fully represent split/run variability.
+
+A preliminary, non-authoritative exact sign-flip check using the existing final RMSE seed-level differences found:
+
+```text
+                         Existing CI-significant   Raw sign-flip p<0.05   BH q<0.05/48
+MC Dropout                         26                       5                  0
+Deep Ensemble                     19                       2                  0
+```
+
+This diagnostic must not be quoted as a final result. It establishes that Tasks 1--3 are mandatory before the abstract, tables, or significance counts can be treated as paper-ready.
+
+## Submission Assets
+
+Current manuscript sources and staged assets:
+
+```text
+paper.tex
+supplementary.tex
+toc.tex
+supplementary/
+uncertainty_quality_vs_acquisition_gain.png
+batch_diversity_vs_next_gain.png
+overleaf_upload_2026-07-29.zip
+```
+
+`umap.png` and `clusters.png` are still absent from this repository and must be retained from the existing Overleaf project or recovered from their original source. The upload ZIP predates the statistical revision and must be rebuilt after Tasks 1--7. A TeX-enabled compile and visual proof remain required after manuscript regeneration.
+
+## Ordered Task Queue
+
+### Task 1 — Correct inference at the seed level (**COMPLETED 2026-07-29**)
+
+Revise `code/shared/paired_analysis.py` so uncertainty over method comparisons includes the paired seed-level differences rather than conditioning on the ten observed seeds.
+
+Required behavior:
+
+- Preserve molecule alignment and per-seed metric calculation.
+- Make the mean paired seed-level difference the primary estimand.
+- Add a seed-resampling confidence interval (10,000 resamples by default).
+- Add an exact two-sided paired sign-flip/randomization test over seed-level differences.
+- Add an exact sign test or exact Wilcoxon test as a sensitivity analysis.
+- Retain per-seed differences in machine-readable output.
+- Treat MBPB's final-common-round rule explicitly and report the actual round range.
+- Clearly distinguish the number of seeds from the number of bootstrap replicates.
+- Do not overwrite `analysis/final_paper_ready/` during development; use a temporary analysis root.
+
+Validation:
+
+```bash
+python3 -m py_compile code/shared/*.py code/ensemble/*.py code/mc_dropout/*.py
+python3 - <<'PY'
+import sys; sys.path.insert(0, "code")
+import shared; print("shared import OK")
+PY
+```
+
+Add focused synthetic checks where the seed-resampling and exact-test answers are known. Run the corrected analysis against the existing paper-ready outputs only after those checks pass. Record output shapes and key differences here, then activate Task 2.
+
+Completion evidence:
+
+- `code/shared/paired_analysis.py` now uses the mean of molecule-aligned, paired per-seed metric differences as the estimand. Aggregate uncertainty resamples seeds (`B=10,000`), and aggregate rows include exact two-sided sign-flip p-values, exact sign-test sensitivity p-values, seed IDs/differences, and explicit seed/resample counts.
+- Final-round aggregation records `round_selection_rule=per_seed_final_common_round`, actual rounds, round counts, and the minimum/maximum. MBPB correctly reports rounds 9--10 with 3 seeds at round 9 and 7 at round 10 in both within-backend and cross-backend outputs.
+- Four focused synthetic tests passed, including known exact-test values and a degenerate seed-bootstrap CI. The required Python compile and shared-import gates passed.
+- The corrected analysis was run against the paper-ready roots in the noncanonical temporary root `analysis/task1_seed_level_tmp/`; it did not overwrite `analysis/final_paper_ready/`. Shapes were 2,880 per-seed rows and 288 aggregate rows for each within-backend analysis, 3,360 per-seed and 336 aggregate cross-backend rows, and 9,120 combined per-seed rows.
+- For the 48 within-backend final-RMSE comparisons, old molecule-only CIs excluded zero in 26 MC-Dropout and 19 Deep Ensemble cases. Corrected seed-resampling CIs exclude zero in 10 and 4 cases, respectively. Exact sign-flip `p<0.05` occurs in 5 and 2 cases; exact sign-test `p<0.05` occurs in 5 and 0. These are unadjusted Task 1 diagnostics, not final manuscript results.
+
+### Task 2 — Add raw p-values and multiple-testing correction (**COMPLETED 2026-07-29**)
+
+Extend the corrected analysis with raw p-values and Benjamini--Hochberg FDR-adjusted q-values. Define hypothesis families before inspecting adjusted outcomes:
+
+1. primary within-backend RMSE family: 48 acquisition-vs-random tests per backend;
+2. sensitivity family: all 96 within-backend RMSE tests together;
+3. secondary within-backend families: 48 tests per backend and metric;
+4. cross-backend families: 56 tests per metric.
+
+Requirements:
+
+- Store family name, family size, raw p-value, BH q-value, and raw/adjusted decision in every aggregate row.
+- Keep ACE95 as the calibration-error comparison; do not interpret larger PICP95 as automatically better.
+- Mark interval-width inference as conditional on adequate coverage.
+- Report unadjusted and adjusted results side by side.
+- Do not describe bootstrap tail proportions as formal p-values unless their construction is justified and named precisely.
+
+Validate BH calculations against a small known example and independently recompute each family from the output CSV. Record the final primary RMSE counts here, then activate Task 3.
+
+Completion evidence:
+
+- Aggregate rows now report the prespecified family name and size, exact sign-flip raw p-value and named test method, BH q-value, decision threshold, and unadjusted/adjusted decisions side by side. Within-backend RMSE rows additionally report the pooled 96-test sensitivity-family q-value and decision.
+- Families have the prespecified realized sizes: 48 tests for each backend/metric within-backend family and 56 tests for each metric's cross-backend family. The pooled RMSE sensitivity family has 96 tests.
+- ACE95 remains the calibration-error comparison, PICP95 remains marked as closer-to-0.95 rather than larger-is-better, and AvgIntWidth rows now carry `inference_condition=conditional_on_adequate_coverage`.
+- Bootstrap tail summaries remain explicitly named seed-resample fractions; formal raw p-values are identified as exact two-sided paired sign-flip p-values.
+- Six synthetic tests passed, including the known BH example `p=[0.01,0.04,0.03,0.002] -> q=[0.02,0.04,0.04,0.008]`. Required compile and import gates passed.
+- The complete corrected analysis was regenerated in `analysis/task2_multiplicity_tmp/` (912 aggregate rows across 18 primary/secondary/cross families). An independent CSV-level implementation recomputed every family and the pooled sensitivity family and matched all stored q-values to absolute tolerance `1e-14`.
+- In the primary final-RMSE families, exact sign-flip raw `p<0.05` counts are 5/48 for MC-Dropout and 2/48 for Deep Ensemble. BH `q<0.05` counts are 0/48 for both backends; the pooled 96-test sensitivity correction also yields zero discoveries for both. These outputs remain temporary pending Task 3 archival and manuscript regeneration.
+
+### Task 3 — Regenerate statistical artifacts and rewrite result claims (**COMPLETED 2026-08-13**)
+
+Archive the current inferential outputs, regenerate the paired analysis and supplementary artifacts from the validated paper-ready roots, and update every affected number in `paper.tex`, `supplementary.tex`, `toc.tex`, tables, captions, and figures.
+
+Requirements:
+
+- Report effect sizes, seed-level uncertainty, raw p-values, and BH q-values.
+- Include paired seed-level distributions in the supplement.
+- Remove or rewrite claims that depend on the old molecule-only confidence intervals.
+- Distinguish descriptive improve/worsen counts from multiplicity-adjusted discoveries.
+- Add: “Bootstrap resampling estimates uncertainty over ten paired seed-level differences; B=10,000 controls Monte Carlo precision and does not increase the effective number of experimental replicates.”
+- Reassess all claims about Core-set, significant wins/losses, and backend superiority.
+- Rebuild generated supplementary inputs and the Overleaf upload archive.
+
+Run all structural TeX checks available locally. Compile and visually inspect both documents in a TeX-enabled environment before marking the task complete.
+
+Implementation and validation evidence (2026-08-13):
+
+- Archived the superseded inferential/actionability/supplementary outputs under `analysis/archive_pre_seed_inference_2026-08-13/`, then regenerated canonical paired analysis, actionability diagnostics, and supplementary artifacts under `analysis/final_paper_ready/` from the validated paper-ready model roots.
+- Revised `paper.tex`, `supplementary.tex`, and `toc.tex` to report paired-seed effect sizes and CIs, exact raw p-values, BH q-values, and raw/adjusted decisions. Removed the molecule-only significance claims, the old Core-set reliability claim, and all dagger markers from the main RMSE table.
+- Added the required statement that `B=10,000` controls Monte Carlo precision without increasing the ten experimental replicates. Added machine-readable paired seed differences and two supplementary paired-seed distribution figures.
+- Independently recomputed manuscript headline counts from the canonical CSVs: within-backend RMSE descriptive negative/positive counts are 14/34 (MC Dropout) and 19/29 (Deep Ensemble), raw rejections are 5/48 and 2/48, and BH discoveries are 0/48 and 0/48. The pooled 96-test sensitivity family has zero discoveries. Cross-backend BH discoveries are RMSE 7/56, MAE 5/56, NLL 29/56, ACE95 0/56, PICP95 0/56, and conditional AvgIntWidth 3/56.
+- Regenerated staged supplementary tables/figures and rebuilt `overleaf_upload_2026-07-29.zip` (51 files; ZIP integrity check passed). `umap.png` and `clusters.png` remain unavailable locally and were not present in the prior ZIP.
+- Python compile/import gates and all six focused statistical tests passed. TeX brace/environment-stack checks, stale-claim assertions, CSV-to-manuscript count checks, and `git diff --check` passed.
+- Installed user-local Tectonic 0.17.0 at `~/.local/bin/tectonic` on 2026-08-13. `supplementary.tex` compiles successfully to a seven-page PDF; its contact-sheet visual inspection found no clipping or malformed pages (only three underfull-box warnings). A 20-page structural paper compile also succeeds when temporary clearly labeled placeholders are supplied for the absent `umap.png` and `clusters.png`; visual inspection found no other layout failure (two minor overfull-box warnings).
+- The real `umap.png` and `clusters.png` were restored on 2026-08-13. The unmodified `paper.tex` then compiled successfully with Tectonic to a 20-page PDF. Full contact-sheet visual inspection found no clipping, missing figures, malformed tables, or page-layout failure; the log contains only two minor overfull boxes (2.93 pt and 1.11 pt) and two bibliography underfull boxes. The seven-page supplement was also compiled and visually inspected successfully.
+- Rebuilt `overleaf_upload_2026-07-29.zip` with both restored figures and all revised manuscript/supplementary assets; ZIP integrity validation passed. Task 3 is complete.
+
+### Task 4 — Rename the covariance variant in presentation (**COMPLETED 2026-08-13**)
+
+Rename the manuscript-facing method from “BatchBALD” to **Noise-Normalized Covariance Acquisition (NN-Cov)**, while preserving the canonical artifact key `batchbald` for reproducibility.
+
+Requirements:
+
+- Update manuscript prose, headings, tables, captions, diagrams, supplementary material, README documentation, and generated display-label mappings.
+- State once that NN-Cov is inspired by BatchBALD's information-gain motivation but is not the original joint-mutual-information algorithm.
+- State that released artifacts retain the legacy identifier `batchbald`.
+- Do not rename existing output directories or rewrite old result files.
+- No model rerun is required.
+
+Completion evidence:
+
+- Renamed the manuscript-facing method to **Noise-Normalized Covariance Acquisition (NN-Cov)** throughout `paper.tex`, `supplementary.tex`, `toc.tex`, staged/generated supplementary TeX tables and figures, and `README.md`.
+- Added one explicit Methods disclosure that NN-Cov is inspired by BatchBALD's information-gain motivation but is not the original joint-mutual-information algorithm, and that released directories and machine-readable artifacts retain the legacy key `batchbald` for reproducibility.
+- Preserved all canonical code/CLI/artifact identifiers and existing output directories as `batchbald`; no result files or model outputs were renamed or rewritten. Added display-label mappings only in `make_supplementary_artifacts.py` and the actionability heatmap.
+- Regenerated the actionability figure set and all supplementary artifacts from the canonical analysis roots, then refreshed staged supplementary assets. A display-label audit confirmed that `supplementary.tex` and `toc.tex` contain no manuscript-facing `BatchBALD` label; remaining occurrences in `paper.tex` refer only to the original algorithm/citation or the disclosed legacy identifier.
+- Required Python compile/import gates and all six statistical tests passed. `paper.tex` (20 pages) and `supplementary.tex` (7 pages) compiled successfully with Tectonic and were visually inspected via full contact sheets; no clipping, missing content, or malformed layout was found. Only the previously recorded minor box warnings remain.
+- Rebuilt `overleaf_upload_2026-07-29.zip`; integrity validation passed.
+
+### Task 5 — Disclose and justify target-informed initialization (**COMPLETED 2026-08-14**)
+
+Revise Methods, Discussion, Limitations, and the supplement to state explicitly that the initial 200 molecules are selected using train-pool target labels through 12-bin regression stratification.
+
+Required points:
+
+- No validation/test labels are used in initialization.
+- The construction reduces target-range imbalance in this retrospective benchmark.
+- It is not directly realizable in a prospective unlabeled campaign.
+- It may provide an unusually informative starting set and help explain why random acquisition is competitive.
+- Do not describe it merely as ensuring target-range coverage without this qualification.
+
+No model rerun is part of this task; the ablation is Task 9.
+
+Completion evidence:
+
+- Revised the main Methods split and acquisition descriptions to state explicitly that each 200-molecule initial set is selected using train-pool target labels through seeded stratification over 12 quantile-style regression bins. The text states that no validation or test labels enter initialization.
+- Revised the Discussion to identify the target-informed initial set as potentially unusually informative and as one reason subsequent random acquisition may be competitive.
+- Revised Limitations to state that this construction reduces target-range imbalance but is not directly realizable in a prospective genuinely unlabeled campaign; it points to the uniform-random and label-free diversity ablation in Task 9.
+- Added the same full disclosure to the supplement and updated the generated locked-protocol table. Regenerated and restaged all supplementary artifacts without changing model outputs or split artifacts.
+- A focused wording audit confirmed all required points in both manuscript and supplement. Python compile/import gates and all six statistical tests passed. `paper.tex` and `supplementary.tex` compiled successfully with Tectonic; targeted visual inspection of the revised Methods and supplement pages found no clipping or layout failure. Only previously documented minor box warnings remain.
+- Rebuilt `overleaf_upload_2026-07-29.zip`; integrity validation passed. No model rerun was performed.
+
+### Task 6 — Narrow the headline to strict chemotype extrapolation (**COMPLETED 2026-08-14**)
+
+Audit the title, abstract, introduction, Results, Discussion, Conclusion, and cover-letter language so the claim is specific to the evaluation regime.
+
+Preferred scope:
+
+> Under strict chemotype-cluster extrapolation, where held-out test chemotypes are absent from the acquisition pool, uncertainty-guided acquisition does not consistently outperform matched random acquisition.
+
+Requirements:
+
+- Do not generalize the result to all ADMET active learning.
+- Explain that no acquisition method can select molecules from the held-out test chemotype clusters.
+- Present this as a controlled stress test at the difficult end of the distribution-shift spectrum.
+- Preserve the current cautious title unless a demonstrably better scoped title is needed.
+- Frame the negative/mixed result as a contribution rather than an experimental failure.
+
+No model rerun is required; the split-shift sensitivity study is Task 10.
+
+Completion evidence:
+
+- Retained the cautious question title and added the scope-defining subtitle “A Stress Test under Strict Chemotype-Cluster Extrapolation” in the manuscript and supplement.
+- Revised the abstract, Introduction, Methods split description, Results framing, Discussion, Practical Implications, Limitations, Conclusion, README, and overview diagram to define the benchmark as a controlled stress test at the difficult end of the distribution-shift spectrum.
+- Stated explicitly that whole held-out test chemotypes are absent from the train/acquisition pools and that no acquisition method can select molecules from the chemistry on which it is ultimately scored.
+- Replaced broad ADMET active-learning conclusions with the scoped headline: under strict chemotype-cluster extrapolation, uncertainty-guided acquisition does not consistently outperform matched random acquisition. The text presents the negative/mixed result as a useful boundary condition on when acquisition complexity is not justified, not as an experimental failure or universal verdict.
+- Audited the repository for cover-letter language; no cover-letter source is present, so no cover letter could be revised in this task.
+- Scope assertions passed across the manuscript, supplement, README, and diagram. Python compile/import gates and all six statistical tests passed. `paper.tex` (20 pages) and `supplementary.tex` (7 pages) compiled successfully with Tectonic; visual inspection confirmed the revised title/abstract and corrected a too-long supplementary title before final validation. No new layout failures were introduced.
+- Rebuilt `overleaf_upload_2026-07-29.zip`; integrity validation passed. No model rerun was performed.
+
+### Task 7 — Audit conformal and causal language (**COMPLETED 2026-08-14**)
+
+Make the manuscript epistemically consistent.
+
+Requirements:
+
+- Use “empirically calibrated intervals” for the reported test intervals.
+- Distinguish formal conformal guarantees under exchangeability from empirical coverage under chemotype shift.
+- State that validation and test occupy different held-out chemotype clusters, so standard exchangeability guarantees need not apply.
+- Replace “We trace this shortfall to” with wording such as “Our post-hoc analyses associate this pattern with.”
+- Avoid causal verbs for the post-hoc uncertainty--actionability analysis.
+- Soften “the binding constraint ... is which molecules carry labels” to “a major practical constraint ... is which molecules carry reliable labels, in addition to model expressiveness.”
+- Emphasize in submission language that the contribution is a controlled benchmark identifying when sophisticated acquisition does not justify its complexity.
+
+After Tasks 1--7, perform a complete manuscript consistency audit and TeX compile before beginning new sensitivity experiments.
+
+Completion evidence:
+
+- Standardized the reported test-interval terminology to “empirically calibrated intervals” and “observed test coverage.” The Introduction, conformal Methods, Results, and supplement now distinguish formal conformal guarantees under exchangeability from empirical coverage under the benchmark's chemotype shift.
+- Stated explicitly that validation and test occupy different held-out chemotype clusters, so exchangeability need not hold and the reported test intervals carry no unqualified finite-sample coverage guarantee.
+- Audited the post-hoc uncertainty--actionability discussion for causal language. Replaced explanatory/causal formulations with associations and hypotheses, including the required “Our post-hoc analyses associate ...” wording; stated that the diagnostics do not establish a causal pathway or that broader coverage causes improved generalization.
+- Preserved and verified the revised label-constraint wording: reliable labels are a major practical constraint in addition to model expressiveness. Updated the overview diagram to say “Empirical intervals / validation-calibrated.”
+- Emphasized in README/submission-facing framing that the contribution is a controlled benchmark identifying a boundary condition where sophisticated acquisition does not justify its added complexity over matched random acquisition. No cover-letter source exists locally.
+- Performed the required complete post-Tasks-1--7 manuscript consistency audit: required epistemic statements were present; prohibited causal/stale phrases and pre-seed inferential claims were absent; canonical CSV headline counts were independently rechecked; TeX environment structure and `git diff --check` passed.
+- Python compile/import gates and all six statistical tests passed. `paper.tex` (22 pages after the added disclosures) and `supplementary.tex` (7 pages) compiled successfully with Tectonic. Full-document contact-sheet inspection found no clipping, missing content, malformed tables, or page-layout failures; only one minor overfull box and bibliography/supplement underfull boxes remain.
+- Rebuilt `overleaf_upload_2026-07-29.zip`; integrity validation passed. Tasks 1--7 and the required consistency audit are complete.
+
+### Task 8 — Add a fixed-data classical ADMET baseline (**COMPLETED 2026-08-14**)
+
+Implement an ECFP4 + RDKit-descriptor Random Forest baseline on the exact round-10 random-trajectory labeled set for each endpoint and seed. Compare it with the existing GNN random-baseline predictions at the same label budget and split.
+
+Design requirements before execution:
+
+- Use separate code and output roots; do not modify the locked AL outputs.
+- Fit preprocessing only on the labeled training data where applicable.
+- Use validation data only for model selection; test data only for final evaluation.
+- Prespecify RF hyperparameters or a small validation-only tuning rule.
+- Report RMSE and MAE at minimum, paired by endpoint and seed.
+- Treat this as a predictor-competitiveness check, not an uncertainty-backend comparison.
+
+Expected compute: approximately 1--4 CPU hours for 80 fits, plus implementation and validation. Stop and report if the run will be long in the current environment.
+
+Completion evidence:
+
+- Added the separate entrypoint `code/classical_baseline/run_fixed_data_rf.py` and pinned runtime requirements in `code/classical_baseline/requirements.txt`. No locked AL code, split artifact, or paper-ready model output was modified.
+- The baseline uses chiral ECFP4 (radius 2, 2,048 bits) plus the same nine RDKit descriptors as the GNN auxiliary feature block. It fits a prespecified `RandomForestRegressor` (`n_estimators=500`, `max_features=sqrt`, `min_samples_leaf=1`, bootstrap enabled); there is no test- or validation-driven tuning. Median imputation is fit only on the labeled training set; validation metrics are diagnostic only.
+- For every endpoint/seed, the script reconstructs the exact random-trajectory labeled set from the locked initial-set flag plus the selected `pool_idx` artifacts through the final available prediction round. It verifies the reconstructed labeled count against the GNN prediction artifact and aligns test molecules/labels one-to-one. MBPB seeds 0, 5, and 6 explicitly use their documented final common round 9; all other cells use round 10.
+- A one-seed LogD smoke completed successfully. The full 80-fit CPU run then completed locally in 3 minutes 39 seconds (maximum RSS 392 MiB) under a separately installed temporary compatible Python dependency target; the existing active-learning container's RDKit build is incompatible with NumPy 2 and was not altered.
+- Results are isolated under ignored root `out_classical_rf_fixed_data/`: 80 prediction CSVs, 80 metadata JSONs, `rf_metrics_by_endpoint_seed.csv` (80 rows), `rf_vs_gnn_paired.csv` (320 paired backend/metric rows), and `rf_vs_gnn_endpoint_summary.csv` (32 endpoint/backend/metric rows). All numeric metrics are finite and every endpoint has ten seeds.
+- Mean RF test RMSE/MAE by endpoint: LogD 0.890/0.696; KSOL 99.525/86.630; HLM CLint 121.583/48.839; MLM CLint 844.228/473.926; Papp 8.589/6.729; Efflux 7.924/3.366; MPPB 13.983/9.764; MBPB 10.542/6.269.
+- Comparisons are explicitly predictor-competitiveness checks on matched random-trajectory data, not uncertainty-backend comparisons. RF-minus-GNN endpoint effects use ten paired seeds, 10,000 seed-bootstrap resamples, exact sign-flip p-values, and BH correction over the prespecified 16 endpoint/backend tests per metric. Adjusted RMSE results favor RF in 5 cells and a GNN in 6; adjusted MAE results favor RF in 1 cell and a GNN in 13. This mixed metric/endpoint pattern does not support a universal architecture ranking.
+- Added four focused RF tests (metric calculation, exact sign flip, known BH example, and exact trajectory reconstruction). All ten focused statistical/RF tests pass with the pinned dependencies. Python compile/import gates, independent BH recomputation, output-shape checks, metadata leakage assertions, budget/alignment checks, and `git diff --check` pass.
+- Manuscript integration completed 2026-09-04 at the user's request: added the fixed-data design to Methods, a main Results subsection and adjusted-count table, endpoint-level supplement table, machine-readable RF CSVs, abstract/conclusion/limitations context, and generator support in `make_supplementary_artifacts.py`. The text explicitly treats this as predictor competitiveness rather than an uncertainty-backend or RF active-learning comparison. Independent counts match the source CSV (RMSE RF/GNN/null = 5/6/5; MAE = 1/13/2). Main paper (22 pages) and supplement (8 pages) compile; targeted visual inspection of both new result pages found no clipping or malformed layout. The Overleaf ZIP was rebuilt and passed integrity validation.
+
+### Task 9 — Run the initialization ablation (**ACTIVE — LONG RUN SUBMITTED 2026-08-15**)
+
+Compare the existing target-stratified initial set against:
+
+1. uniform random initialization;
+2. label-free ECFP/Tanimoto diversity initialization (preferably k-center).
+
+Minimum planned scope:
+
+```text
+endpoints: KSOL, HLM CLint, Caco-2 Permeability Efflux
+methods: random, epistemic, coreset
+backends: mc_dropout, deep_ensemble
+seeds: 0-9
+rounds: 0-10
+```
+
+Requirements:
+
+- Reuse the same train/validation/test partitions and target transforms.
+- Generate separately namespaced initial-set artifacts and output roots.
+- Validate that random acquisition remains backend-independent.
+- Compare AL-minus-random effects across initialization regimes using the corrected seed-level analysis.
+- Do not alter `outputs_splits_final/` or either paper-ready output root.
+
+Estimated minimum compute is 40--50 GPU-hours; all seven methods would be about 100 GPU-hours. Prepare and validate scripts first, then wait for explicit user authorization before submitting any SLURM job. Record job IDs, roots, and logs here if authorized.
+
+Run status (2026-08-15; user authorized Task 9 execution after the SLURM plan was stated):
+
+- Added `code/shared/make_initialization_ablation_splits.py`. Uniform initialization uses seeded sampling without replacement; diversity initialization uses a seeded first center followed by exact greedy farthest-first ECFP4/Tanimoto k-center selection. Neither selector receives target values.
+- Materialized and validated 60 separately namespaced bundles under ignored root `outputs_splits_initialization_ablation/{uniform_random,ecfp_kcenter}/`. Each has 200 unique initial molecules. Train-pool identities/labels are unchanged, and every validation/test CSV is byte-identical to its corresponding locked `outputs_splits_final/` artifact. Metadata records the label-free algorithm, initialization seed, source root, and source SHA-256 hashes.
+- Added the prespecified corrected analysis entrypoint `code/shared/initialization_ablation_analysis.py`. It computes endpoint/seed RMSE and MAE, paired AL-minus-random effects, paired differences of those effects across all initialization-regime pairs, 10,000-resample seed-bootstrap CIs, exact two-sided seed sign-flip p-values, and BH q-values in separately defined metric/comparison families.
+- Added `slurm/initialization_ablation/run_chunk.sbatch`. Full jobs use paper mode, the locked architecture/transforms/calibration/acquisition schedule, methods `random,epistemic,coreset`, ensemble size 5, and separate roots under `out_initialization_ablation/<regime>/<backend>/<seed-chunk>/`.
+- Added the plain-language guides `TASK9_INITIALIZATION_ABLATION.md` and `TASKS_1_TO_9_SIMPLE_SUMMARY.md`. The latter summarizes the motivation, implementation, validation, and main findings or current status for every reviewer task from 1 through 9.
+- One-seed/one-endpoint/one-round fast smokes passed for both backends using uniform initialization. Output schemas passed, the joint validator passed, and all 32 random acquisitions were identical across backends. The smoke used CPU because no GPU was visible in the interactive environment; it does not replace the submitted CUDA runs.
+- Five focused initialization/inference tests and the six existing paired-analysis tests pass. Python compile/import gates, shell syntax, split provenance/partition checks, and `git diff --check` pass.
+- The first eight-job plan (`23230`--`23237`) incorrectly placed five seeds and all three endpoints in each 24-hour job. At 19:25, job 23230 had completed only seeds 0--1 and part of seed 2. On the user's instruction, all eight jobs were cancelled before timeout. The partial root was isolated under ignored `out_initialization_ablation_cancelled/job23230/` and will not enter analysis.
+- Rechunked each backend/regime into a 30-task SLURM array: one seed/endpoint cell per task, each retaining the 24-hour cap. Array throttle `%1` and a strict `afterok` chain preserve the one-active-job account rule and prevent overlapping writes. The analysis path resolver was updated for the cell-level roots.
+
+```text
+wave  array_job  regime         backend         tasks   dependency
+1     23264      uniform_random mc_dropout      30      none
+2     23265      uniform_random deep_ensemble   30      afterok:23264
+3     23266      ecfp_kcenter   mc_dropout      30      afterok:23265
+4     23267      ecfp_kcenter   deep_ensemble   30      afterok:23266
+```
+
+- Shell syntax, Python compile/import gates, focused tests (`6 passed, 5 dependency-skipped`), dependency state, and array throttles were checked before/after submission. Full history and current roots are in `runs/task9_job_manifest.tsv`.
+- Status audit on 2026-09-04 found that array 23264 stopped on 2026-08-15: 29/30 uniform-random MC-Dropout cells completed. Task 24 (seed 8, KSOL) was interrupted near epistemic round 10, automatically retried, and then failed safely because the script refuses a non-empty output root. Consequently, dependent arrays 23265--23267 did not run. No Task 9 jobs are currently queued or running. The incomplete cell remains excluded from analysis; recovery requires isolating that cell and explicitly authorizing a replacement submission/chain.
+
+Task 9 remains active but blocked pending recovery authorization. After all jobs complete: validate both regimes jointly, independently confirm random-acquisition identity for every matched round, run `initialization_ablation_analysis.py`, update manuscript/supplement if warranted, and only then mark Task 9 complete.
+
+### Task 10 — Run a distribution-shift sensitivity study
+
+Test whether acquisition effectiveness changes across:
+
+```text
+random split -> Bemis--Murcko scaffold split -> strict cluster split
+```
+
+Minimum planned scope matches Task 9: KSOL, HLM CLint, Efflux; random, Epistemic Top-k, and Core-set; both backends; ten seeds; ten rounds.
+
+Requirements:
+
+- Specify split algorithms and chemical-overlap diagnostics before running.
+- Avoid confounding split type with unintended target-informed partitioning.
+- Keep label budgets, transforms, architecture, calibration, and acquisition definitions fixed.
+- Use separate split and output roots.
+- Analyze trends descriptively and with corrected seed-level inference; do not assume monotonicity.
+
+Estimated minimum compute is 40--50 GPU-hours plus split implementation and validation. Prepare scripts first and wait for explicit SLURM authorization.
+
+### Task 11 — Add an alternative-architecture AL sensitivity study
+
+After reviewing Tasks 8--10, select one feasible alternative predictor for a targeted three-endpoint AL study. Preferred options, in increasing cost, are:
+
+1. an independently seeded RF/LightGBM ensemble on ECFP + descriptors;
+2. Chemprop/D-MPNN with a matched ensemble uncertainty backend.
+
+Prespecify the architecture, uncertainty definition, acquisition subset, endpoints, seeds, and analysis before training. At minimum include random, uncertainty ranking, and a diversity-aware method. Do not claim exact method equivalence where the alternative architecture cannot reproduce the original acquisition score.
+
+Start with a one-seed/one-endpoint smoke test. Estimate full runtime from the smoke test and obtain explicit user approval before any long or SLURM run. Keep all outputs separate from the locked benchmark.
+
+## Global Execution Rules
+
+1. Work only on the task marked **ACTIVE**.
+2. After completing or blocking it, update this file with validation evidence and mark exactly one next task active.
+3. Never overwrite the validated paper-ready model roots or shared split artifacts.
+4. Archive generated analysis before replacing it.
+5. Do not submit SLURM jobs without explicit user authorization.
+6. Stop after preparing a long-run script or after submitting an authorized long run; do not continue to later tasks while it is running.
+7. Recompute manuscript numbers from machine-readable outputs; never transcribe significance counts by hand without an independent check.
+8. Keep generated outputs out of git unless explicitly requested.
+
+## Known Non-Statistical Risks
+
+- `umap.png` and `clusters.png` are not present locally.
+- A TeX-enabled compile and visual proof are still required after regenerated manuscript changes.
+- Efflux original-unit interval widths can be dominated by the Box--Cox inverse-transform upper tail and must be interpreted only alongside coverage.
+- Superseded Efflux/dropout backup roots remain on disk; retain them until the revised PDFs and analyses are validated.
+- `compute_report.py` over-counts MC-Dropout acquisition passes by one final evaluation-only round; this is currently disclosed rather than silently changed. Address only if a future task explicitly reopens compute reporting.
+
+## Condensed Completed History
+
+- MC-Dropout and Deep Ensemble paper-ready roots were protocol-matched, schema-validated, and jointly validated for eight endpoints.
+- Efflux was rerun at `initial_labeled_size=200` and MC-Dropout `dropout=0.20`; downstream analyses and manuscript values were regenerated.
+- The manuscript and supplement were structurally checked, submission assets staged, and actionability/compute/supplementary artifacts generated.
+- The remaining work is now governed by the ordered reviewer-response queue above; older day-by-day implementation notes were removed as stale operational detail.

@@ -77,7 +77,7 @@ METHOD_LABELS = {
     "epistemic": "Epistemic Top-k",
     "noiseaware": "Noise-Aware",
     "covdrop": "COVDROP",
-    "batchbald": "BatchBALD",
+    "batchbald": "NN-Cov",
     "badge": "BADGE",
     "coreset": "Core-set",
 }
@@ -547,24 +547,19 @@ def build_completeness_tables(roots: dict[str, Path]) -> tuple[pd.DataFrame, pd.
 
 
 def significance_label(row: pd.Series) -> str:
-    """Classify a bootstrap confidence interval as improves, worsens, or neutral."""
+    """Classify an FDR-adjusted paired comparison by effect direction."""
 
-    ci_low = float(row["ci_low"])
-    ci_high = float(row["ci_high"])
-    better_if_negative = bool(row["better_if_negative_delta"])
-    if ci_low <= 0 <= ci_high:
+    if not bool(row["bh_significant"]):
         return "not significant"
-    negative = ci_high < 0
-    positive = ci_low > 0
-    if (negative and better_if_negative) or (positive and not better_if_negative):
+    delta = float(row["mean_observed_delta"])
+    better_if_negative = bool(row["better_if_negative_delta"])
+    if (delta < 0 and better_if_negative) or (delta > 0 and not better_if_negative):
         return "improves"
-    if negative or positive:
-        return "worsens"
-    return "not significant"
+    return "worsens"
 
 
 def build_significance_summaries(paired_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Summarize significant paired-bootstrap wins and losses."""
+    """Summarize BH-adjusted paired wins and losses."""
 
     within_frames = []
     for path in [
@@ -759,8 +754,8 @@ def make_protocol_tables(dirs: dict[str, Path]) -> None:
         ["Paper endpoints", list_join(PAPER_ENDPOINTS), "MGMB excluded from paper-level claims"],
         ["Split mode", "cluster", "Shared immutable splits"],
         ["Seeds", list_join(DEFAULT_SEEDS), "Matched across backends"],
-        ["Acquisition methods", list_join(METHODS), "Random plus six non-random methods"],
-        ["Initial labeled size", "200 standard endpoints; 100 Efflux", "Loaded from locked splits"],
+        ["Acquisition methods", list_join([METHOD_LABELS[m] for m in METHODS]), "Random plus six non-random methods"],
+        ["Initial labeled size", "200 for every paper endpoint", "Target-informed 12-bin train-pool label stratification; MGMB audit endpoint uses 64"],
         ["Acquisition size", DEFAULT_ACQ_SIZE, "Per AL round"],
         ["Maximum rounds", DEFAULT_MAX_ROUNDS, "MBPB seeds 0, 5, and 6 stop at round 9"],
         ["Target coverage", DEFAULT_TARGET_COVERAGE, "Validation-only conformal calibration"],
@@ -905,13 +900,57 @@ def bootstrap_table_rows(df: pd.DataFrame, method_col: str) -> list[list[object]
                 r["metric"],
                 fmt_float(r["mean_observed_delta"], signed=True),
                 f"[{fmt_float(r['ci_low'], signed=True)}, {fmt_float(r['ci_high'], signed=True)}]",
-                fmt_float(r["prob_mean_delta_le_0"], digits=4),
-                fmt_float(r["prob_mean_delta_ge_0"], digits=4),
-                int(r["n_seeds"]),
+                fmt_float(r["raw_p_value"], digits=4),
+                fmt_float(r["bh_q_value"], digits=4),
+                str(r["raw_decision"]),
+                str(r["bh_decision"]),
+                f"{int(r['n_seeds'])}/{int(r['n_seed_resamples'])}",
                 f"{int(r['min_round'])}-{int(r['max_round'])}",
             ]
         )
     return rows
+
+
+def plot_paired_seed_rmse_distributions(
+    paired_seed: pd.DataFrame, fig_dir: Path
+) -> list[Path]:
+    """Plot all paired final-RMSE seed differences by endpoint and backend."""
+
+    paths = []
+    method_order = NON_RANDOM_METHODS
+    for backend, backend_label, _ in BACKENDS:
+        data = paired_seed[
+            (paired_seed["comparison_type"] == "within")
+            & (paired_seed["backend"] == backend)
+            & (paired_seed["metric"] == "RMSE")
+            & (paired_seed["round_label"] == "final")
+        ].copy()
+        fig, axes = plt.subplots(2, 4, figsize=(14, 6.5), constrained_layout=True)
+        for ax, endpoint in zip(axes.flat, PAPER_ENDPOINTS):
+            sub = data[data["endpoint"] == endpoint]
+            values = [
+                sub.loc[sub["compare_method"] == method, "observed_delta"].to_numpy()
+                for method in method_order
+            ]
+            ax.axhline(0.0, color="#555555", linewidth=0.8, linestyle="--")
+            ax.boxplot(values, positions=np.arange(len(method_order)), widths=0.55,
+                       showfliers=False, medianprops={"color": "black"})
+            for i, (method, vals) in enumerate(zip(method_order, values)):
+                jitter = np.linspace(-0.16, 0.16, len(vals)) if len(vals) else []
+                ax.scatter(i + jitter, vals, s=10, alpha=0.7,
+                           color=METHOD_COLORS[method], zorder=3)
+            ax.set_title(endpoint, fontsize=9)
+            ax.set_xticks(np.arange(len(method_order)))
+            ax.set_xticklabels([METHOD_LABELS[m] for m in method_order], rotation=45,
+                               ha="right", fontsize=7)
+            ax.tick_params(axis="y", labelsize=7)
+            ax.set_ylabel(r"Paired seed $\Delta$RMSE", fontsize=8)
+        fig.suptitle(f"{backend_label}: paired final-RMSE seed differences vs random", fontsize=12)
+        path = fig_dir / f"paired_seed_rmse_distributions_{backend}.png"
+        fig.savefig(path, dpi=220, bbox_inches="tight")
+        plt.close(fig)
+        paths.append(path)
+    return paths
 
 
 def make_paired_tables(dirs: dict[str, Path], paired_dir: Path) -> None:
@@ -940,7 +979,7 @@ def make_paired_tables(dirs: dict[str, Path], paired_dir: Path) -> None:
             "method",
         ),
     ]
-    headers = ["Endpoint", "Method", "Metric", "Delta", "95 percent CI", "P(delta<=0)", "P(delta>=0)", "n seeds", "Rounds"]
+    headers = ["Endpoint", "Method", "Metric", "Delta", "95 percent seed CI", "Raw p", "BH q", "Raw decision", "BH decision", "Seeds/B", "Rounds"]
     for csv_name, tex_name, caption, label, method_col in paired_specs:
         df = pd.read_csv(paired_dir / csv_name)
         write_longtable(
@@ -949,7 +988,7 @@ def make_paired_tables(dirs: dict[str, Path], paired_dir: Path) -> None:
             label,
             headers,
             bootstrap_table_rows(df, method_col),
-            "p{0.14\\linewidth}p{0.11\\linewidth}p{0.06\\linewidth}p{0.09\\linewidth}p{0.17\\linewidth}p{0.11\\linewidth}p{0.11\\linewidth}p{0.05\\linewidth}p{0.07\\linewidth}",
+            "p{0.12\\linewidth}p{0.10\\linewidth}p{0.05\\linewidth}p{0.07\\linewidth}p{0.14\\linewidth}p{0.06\\linewidth}p{0.06\\linewidth}p{0.09\\linewidth}p{0.09\\linewidth}p{0.07\\linewidth}p{0.06\\linewidth}",
             landscape=True,
             fontsize=r"\tiny",
         )
@@ -969,7 +1008,7 @@ def make_paired_tables(dirs: dict[str, Path], paired_dir: Path) -> None:
         )
     write_longtable(
         dirs["tex"] / "within_significance_summary_table.tex",
-        "Within-backend significant improve/worsen counts by method and metric.",
+        "Within-backend BH-adjusted improve/worsen counts by method and metric.",
         "tab:supp_within_significance_summary",
         ["Backend", "Method", "Metric", "Improves", "Worsens", "Not significant"],
         within_rows,
@@ -989,7 +1028,7 @@ def make_paired_tables(dirs: dict[str, Path], paired_dir: Path) -> None:
         )
     write_longtable(
         dirs["tex"] / "cross_significance_summary_table.tex",
-        "Cross-backend significant counts by method and metric. Improves favors Deep Ensemble.",
+        "Cross-backend BH-adjusted counts by method and metric. Improves favors Deep Ensemble.",
         "tab:supp_cross_significance_summary",
         ["Method", "Metric", "Deep Ensemble better", "MC Dropout better", "Not significant"],
         cross_rows,
@@ -1126,9 +1165,10 @@ def make_artifact_index(dirs: dict[str, Path]) -> None:
         ["MC Dropout results", "Final composite output set", "Predictions, acquisitions, and metadata"],
         ["Deep Ensemble results", "Final composite output set", "Predictions, acquisitions, and metadata"],
         ["Shared splits", "Locked cluster splits", "Backend-neutral matching"],
-        ["Paired analysis", "10,000 bootstrap replicates", "Inference for result claims"],
+        ["Paired analysis", "10 paired seeds; 10,000 seed-bootstrap resamples", "Exact sign-flip p-values and BH-adjusted q-values"],
         ["Actionability diagnostics", "Post-hoc diagnostic outputs", "Descriptive endpoint and method patterns"],
         ["Compute diagnostics", "Run metadata summaries", "Protocol-matched compute reporting"],
+        ["Fixed-data Random Forest", "80 matched endpoint--seed fits", "Predictor-competitiveness check on random trajectories"],
         ["Supplementary figures", "Regenerated figure set", "Learning curves and diagnostics"],
         ["Supplementary tables", "Regenerated table set", "Split, completeness, bootstrap, and compute tables"],
         ["Schema validation", "Both backend schemas passed", "Rerun for this supplement"],
@@ -1141,6 +1181,71 @@ def make_artifact_index(dirs: dict[str, Path]) -> None:
         ["Record", "Evidence/check", "Purpose/status"],
         rows,
         "p{0.24\\linewidth}p{0.34\\linewidth}p{0.34\\linewidth}",
+    )
+
+
+def load_fixed_data_rf_tables(baseline_root: Path) -> dict[str, pd.DataFrame]:
+    """Load the fixed-data RF comparison and retain its machine-readable tables."""
+
+    names = [
+        "rf_metrics_by_endpoint_seed",
+        "rf_vs_gnn_paired",
+        "rf_vs_gnn_endpoint_summary",
+    ]
+    tables = {}
+    for name in names:
+        path = baseline_root / f"{name}.csv"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing fixed-data RF artifact: {path}")
+        tables[name] = pd.read_csv(path)
+    return tables
+
+
+def make_fixed_data_rf_table(dirs: dict[str, Path], summary: pd.DataFrame) -> None:
+    """Write the compact endpoint-level RF-minus-GNN comparison table."""
+
+    by_key = {
+        (row.endpoint, row.gnn_backend, row.metric): row
+        for row in summary.itertuples(index=False)
+    }
+    endpoint_labels = {
+        "Caco-2 Papp A->B": "Caco-2 Papp A$\\to$B",
+        "Caco-2 Permeability Efflux": "Caco-2 Efflux Ratio",
+    }
+    lines = [
+        "\\begin{table}[H]",
+        "\\centering",
+        "\\caption{Fixed-data Random Forest minus GNN effects on the matched final random-trajectory labeled sets. Negative $\\Delta$ favors the Random Forest; positive $\\Delta$ favors the indicated GNN. Reported q-values use BH correction within the prespecified 16-test metric family; exact paired sign-flip raw p-values are retained in the accompanying CSV.}",
+        "\\label{tab:supp_rf_fixed_data}",
+        "\\scriptsize",
+        "\\setlength{\\tabcolsep}{2.5pt}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{@{}lrrrrrrrr@{}}",
+        "\\toprule",
+        "& \\multicolumn{4}{c}{MC Dropout GNN} & \\multicolumn{4}{c}{Deep Ensemble GNN} \\\\",
+        "\\cmidrule(lr){2-5} \\cmidrule(lr){6-9}",
+        "Endpoint & $\\Delta$RMSE & q & $\\Delta$MAE & q & $\\Delta$RMSE & q & $\\Delta$MAE & q \\\\",
+        "\\midrule",
+    ]
+    for endpoint in PAPER_ENDPOINTS:
+        values = []
+        for backend in ["mc_dropout", "deep_ensemble"]:
+            for metric in ["RMSE", "MAE"]:
+                row = by_key[(endpoint, backend, metric)]
+                values.extend([
+                    f"{float(row.mean_delta_rf_minus_gnn):+.3f}",
+                    f"{float(row.bh_q_value):.4f}",
+                ])
+        label = endpoint_labels.get(endpoint, tex_escape(endpoint))
+        lines.append(f"{label} & " + " & ".join(values) + " \\\\")
+    lines.extend([
+        "\\bottomrule",
+        "\\end{tabular}}",
+        "\\end{table}",
+        "",
+    ])
+    (dirs["tex"] / "fixed_data_rf_comparison_table.tex").write_text(
+        "\n".join(lines), encoding="utf-8"
     )
 
 
@@ -1191,6 +1296,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--de_root", default="out_ensemble_paper_ready")
     parser.add_argument("--split_root", default="outputs_splits_final")
     parser.add_argument("--analysis_dir", default="analysis/final_paper_ready")
+    parser.add_argument("--classical_rf_root", default="out_classical_rf_fixed_data")
     parser.add_argument(
         "--out_dir",
         default="analysis/final_paper_ready/supplementary",
@@ -1213,6 +1319,7 @@ def main() -> None:
     paired_dir = analysis_dir / "paired_analysis"
     actionability_dir = analysis_dir / "actionability"
     compute_dir = analysis_dir / "compute"
+    classical_rf_root = Path(args.classical_rf_root)
 
     print("[supplement] phase 1/7: raw prediction learning curves", flush=True)
     curves = build_learning_curve_data(roots)
@@ -1223,9 +1330,13 @@ def main() -> None:
     split_sizes = read_split_sizes(split_root)
     audit, missing_keys, missing_summary = build_completeness_tables(roots)
 
-    print("[supplement] phase 3/7: actionability and compute summaries", flush=True)
+    print("[supplement] phase 3/7: actionability, paired seeds, and compute summaries", flush=True)
     method_actionability = build_actionability_method_summary(actionability_dir)
+    paired_seed = pd.read_csv(paired_dir / "all_comparisons_per_seed.csv")
+    paired_seed_figures = plot_paired_seed_rmse_distributions(paired_seed, dirs["figures"])
+    figure_paths.extend(paired_seed_figures)
     method_compute, full_compute = build_compute_method_summary(compute_dir)
+    fixed_data_rf = load_fixed_data_rf_tables(classical_rf_root)
     copied_actionability = copy_actionability_figures(actionability_dir, dirs["figures"])
     figure_paths.extend(copied_actionability)
 
@@ -1238,8 +1349,10 @@ def main() -> None:
         "missing_expected_keys": missing_keys,
         "missing_rounds_summary": missing_summary,
         "method_actionability_summary": method_actionability,
+        "paired_seed_differences": paired_seed,
         "compute_by_method": method_compute,
         "compute_endpoint_method": full_compute,
+        **fixed_data_rf,
     }
     write_csv_tables(dirs, tables)
 
@@ -1250,10 +1363,13 @@ def main() -> None:
     make_paired_tables(dirs, paired_dir)
     make_actionability_tables(dirs, actionability_dir, method_actionability)
     make_compute_tables(dirs, method_compute, full_compute)
+    make_fixed_data_rf_table(dirs, fixed_data_rf["rf_vs_gnn_endpoint_summary"])
     make_artifact_index(dirs)
 
     print("[supplement] phase 6/7: manifest", flush=True)
-    write_manifest(dirs, roots, tables, figure_paths)
+    write_manifest(
+        dirs, {**roots, "classical_rf": classical_rf_root}, tables, figure_paths
+    )
 
     print("[supplement] phase 7/7: done", flush=True)
     print(f"[supplement] raw curve rows: {len(curves)}")

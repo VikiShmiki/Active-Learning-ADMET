@@ -170,7 +170,7 @@ def run_al_for_method(
     """Run one seed/endpoint/method AL loop. Returns per-round metric dicts."""
     endpoint = endpoint_spec.label
 
-    # Per-endpoint dropout override (efflux = 0.25, others = 0.20)
+    # Endpoint protocol dropout (currently 0.20 for every endpoint).
     dropout_rate = float(endpoint_spec.dropout)
     calibration_mode = str(endpoint_spec.calibration)
 
@@ -283,7 +283,7 @@ def run_al_for_method(
     model = BayesianGNN(
         hidden_dim=int(cfg["hidden_dim"]),
         gnn_layers=int(cfg["gnn_layers"]),
-        dropout_rate=dropout_rate,       # endpoint-specific (efflux=0.25)
+        dropout_rate=dropout_rate,
         use_pretrained=bool(cfg.get("use_pretrained", False)),
         pretrained_dim=0,
         atom_emb_dim=16,

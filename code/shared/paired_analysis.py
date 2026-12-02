@@ -163,7 +163,7 @@ def _resolve_target_rounds(common_rounds, round_arg: str):
         return []
 
 # ---------------------------------------------------------------------------
-# Core bootstrap helpers
+# Core metric and bootstrap helpers
 # ---------------------------------------------------------------------------
 
 _REQUIRED_COLS = [
@@ -247,6 +247,28 @@ def metric_from_arrays(side: dict) -> dict:
     ace95 = float(abs(picp - 0.95))
     return {"RMSE": rmse, "MAE": mae, "PICP95": picp,
             "AvgIntWidth": aiw, "NLL": nll_val, "ACE95": ace95}
+
+
+def summarize_pair(base_side: dict, cmp_side: dict) -> pd.DataFrame:
+    """Return observed, molecule-aligned metrics for one paired seed."""
+
+    n = len(base_side["sq_err"])
+    if n == 0:
+        raise ValueError("Empty matched test set.")
+    obs_base = metric_from_arrays(base_side)
+    obs_cmp = metric_from_arrays(cmp_side)
+    return pd.DataFrame([
+        {
+            "metric": metric,
+            "metric_direction": METRIC_DIRECTION[metric],
+            "better_if_negative_delta": METRIC_BETTER_IF_NEGATIVE_DELTA[metric],
+            "baseline_value": float(obs_base[metric]),
+            "compare_value": float(obs_cmp[metric]),
+            "observed_delta": float(obs_cmp[metric] - obs_base[metric]),
+            "n_test": n,
+        }
+        for metric in METRICS
+    ])
 
 
 def bootstrap_pair(base_side: dict, cmp_side: dict,
@@ -391,9 +413,13 @@ def _run_within_comparisons(
                         pair_rng = np.random.default_rng(
                             int(rng_master.integers(0, 2**63 - 1))
                         )
-                        summ_df, boot_samples = bootstrap_pair(
-                            base_side, cmp_side, n_boot, alpha, pair_rng, chunk_size
-                        )
+                        if save_boot_samples:
+                            summ_df, boot_samples = bootstrap_pair(
+                                base_side, cmp_side, n_boot, alpha, pair_rng, chunk_size
+                            )
+                        else:
+                            summ_df = summarize_pair(base_side, cmp_side)
+                            boot_samples = None
                         round_label = ("final" if str(round_arg).lower() == "final"
                                        else str(int(round_idx)))
                         labeled_base = (int(df_base["labeled"].iloc[0])
@@ -416,10 +442,11 @@ def _run_within_comparisons(
                                 "compare_labeled": labeled_cmp,
                                 **row.to_dict(),
                             })
-                            grouped_samples.setdefault(
-                                (backend_name, endpoint, cmp_method, round_label, row["metric"]),
-                                [],
-                            ).append(boot_samples[row["metric"]])
+                            if boot_samples is not None:
+                                grouped_samples.setdefault(
+                                    (backend_name, endpoint, cmp_method, round_label, row["metric"]),
+                                    [],
+                                ).append(boot_samples[row["metric"]])
 
                         if save_boot_samples:
                             _save_boot_samples(
@@ -516,9 +543,13 @@ def _run_cross_backend_comparisons(
                         pair_rng = np.random.default_rng(
                             int(rng_master.integers(0, 2**63 - 1))
                         )
-                        summ_df, boot_samples = bootstrap_pair(
-                            side_a, side_b, n_boot, alpha, pair_rng, chunk_size
-                        )
+                        if save_boot_samples:
+                            summ_df, boot_samples = bootstrap_pair(
+                                side_a, side_b, n_boot, alpha, pair_rng, chunk_size
+                            )
+                        else:
+                            summ_df = summarize_pair(side_a, side_b)
+                            boot_samples = None
                         round_label = ("final" if str(round_arg).lower() == "final"
                                        else str(int(round_idx)))
                         for _, row in summ_df.iterrows():
@@ -533,9 +564,10 @@ def _run_cross_backend_comparisons(
                                 "round_label": round_label,
                                 **row.to_dict(),
                             })
-                            grouped_samples.setdefault(
-                                (endpoint, method, round_label, row["metric"]), []
-                            ).append(boot_samples[row["metric"]])
+                            if boot_samples is not None:
+                                grouped_samples.setdefault(
+                                    (endpoint, method, round_label, row["metric"]), []
+                                ).append(boot_samples[row["metric"]])
 
                         if save_boot_samples:
                             _save_boot_samples(
@@ -558,61 +590,235 @@ def _run_cross_backend_comparisons(
 # Across-seeds aggregation
 # ---------------------------------------------------------------------------
 
-def _aggregate_across_seeds(per_seed_rows: list, grouped_samples: dict,
-                             group_keys: list, alpha: float) -> pd.DataFrame:
-    """Pool bootstrap samples across seeds and compute mean-bootstrap CIs."""
+def exact_sign_flip_pvalue(differences) -> float:
+    """Exact two-sided paired randomization p-value for a mean difference."""
+
+    d = np.asarray(differences, dtype=np.float64)
+    d = d[np.isfinite(d)]
+    n = len(d)
+    if n == 0:
+        return float("nan")
+    if n > 20:
+        raise ValueError("Exact sign-flip enumeration is limited to 20 pairs.")
+    observed = abs(float(np.mean(d)))
+    codes = np.arange(1 << n, dtype=np.uint64)[:, None]
+    bits = ((codes >> np.arange(n, dtype=np.uint64)) & 1).astype(np.float64)
+    randomized = ((2.0 * bits - 1.0) * d).mean(axis=1)
+    tolerance = np.finfo(np.float64).eps * max(1.0, observed) * 16.0
+    return float(np.mean(np.abs(randomized) >= observed - tolerance))
+
+
+def exact_sign_test_pvalue(differences) -> float:
+    """Exact two-sided binomial sign test, excluding zero differences."""
+
+    d = np.asarray(differences, dtype=np.float64)
+    d = d[np.isfinite(d) & (d != 0.0)]
+    n = len(d)
+    if n == 0:
+        return 1.0
+    k = int(np.sum(d > 0.0))
+    tail_k = min(k, n - k)
+    lower_tail = sum(math.comb(n, j) for j in range(tail_k + 1)) / (2 ** n)
+    return float(min(1.0, 2.0 * lower_tail))
+
+
+def seed_level_inference(differences, n_resamples: int, alpha: float,
+                         rng: np.random.Generator) -> dict:
+    """Inference for the mean of paired seed-level metric differences."""
+
+    d = np.asarray(differences, dtype=np.float64)
+    d = d[np.isfinite(d)]
+    if len(d) == 0:
+        raise ValueError("No finite seed-level differences.")
+    if n_resamples <= 0:
+        raise ValueError("n_resamples must be positive.")
+    idx = rng.integers(0, len(d), size=(n_resamples, len(d)), endpoint=False)
+    samples = d[idx].mean(axis=1)
+    return {
+        "n_seeds": int(len(d)),
+        "n_seed_resamples": int(n_resamples),
+        "mean_observed_delta": float(np.mean(d)),
+        "seed_bootstrap_mean_delta": float(np.mean(samples)),
+        "seed_bootstrap_std_delta": float(np.std(samples, ddof=0)),
+        "ci_low": float(np.quantile(samples, alpha / 2.0)),
+        "ci_high": float(np.quantile(samples, 1.0 - alpha / 2.0)),
+        "seed_resample_fraction_le_0": float(np.mean(samples <= 0.0)),
+        "seed_resample_fraction_ge_0": float(np.mean(samples >= 0.0)),
+        "exact_sign_flip_pvalue": exact_sign_flip_pvalue(d),
+        "exact_sign_test_pvalue": exact_sign_test_pvalue(d),
+        "n_nonzero_seed_differences": int(np.sum(d != 0.0)),
+        "n_positive_seed_differences": int(np.sum(d > 0.0)),
+        "n_negative_seed_differences": int(np.sum(d < 0.0)),
+    }
+
+
+def _aggregate_across_seeds(per_seed_rows: list, group_keys: list,
+                             n_resamples: int, alpha: float,
+                             rng: np.random.Generator) -> pd.DataFrame:
+    """Compute uncertainty by resampling paired seed-level differences."""
+
     if not per_seed_rows:
         return pd.DataFrame()
     df = pd.DataFrame(per_seed_rows)
-    mean_boot_rows = []
-    for key, arrs in sorted(grouped_samples.items()):
-        if not arrs:
+    aggregate_rows = []
+    grouper = group_keys[0] if len(group_keys) == 1 else group_keys
+    for key, sub in df.groupby(grouper, sort=True, dropna=False):
+        key = key if isinstance(key, tuple) else (key,)
+        base_row = dict(zip(group_keys, key))
+        sub = sub.sort_values("seed")
+        finite = np.isfinite(sub["observed_delta"].to_numpy(dtype=np.float64))
+        sub = sub.loc[finite]
+        if sub.empty:
             continue
-        M_arr = np.vstack(arrs)
-        mean_samples = M_arr.mean(axis=0)
-        lo = float(np.quantile(mean_samples, alpha / 2.0))
-        hi = float(np.quantile(mean_samples, 1.0 - alpha / 2.0))
-        # Pull fixed fields from key
-        if len(group_keys) == 5:
-            backend, endpoint, cmp_method, round_label, metric = key
-            base_row = {
-                "backend": backend, "endpoint": endpoint,
-                "compare_method": cmp_method, "round_label": round_label, "metric": metric,
-            }
-        else:
-            endpoint, method, round_label, metric = key
-            base_row = {
-                "endpoint": endpoint, "method": method,
-                "round_label": round_label, "metric": metric,
-            }
-        # Filter to matching per-seed rows
-        mask = pd.Series([True] * len(df))
-        for k, v in base_row.items():
-            if k in df.columns:
-                mask &= df[k] == v
-        sub = df[mask]
-        mean_obs_delta = float(sub["observed_delta"].mean()) if len(sub) else float("nan")
-        mean_base = float(sub["baseline_value"].mean()) if len(sub) else float("nan")
-        mean_cmp = float(sub["compare_value"].mean()) if len(sub) else float("nan")
-        rounds_vec = sub["round"].to_numpy(dtype=np.int64) if len(sub) else np.array([])
-        mean_boot_rows.append({
+        inference = seed_level_inference(
+            sub["observed_delta"].to_numpy(dtype=np.float64),
+            n_resamples, alpha, rng,
+        )
+        rounds = sub["round"].astype(int)
+        round_counts = {str(k): int(v) for k, v in rounds.value_counts().sort_index().items()}
+        aggregate_rows.append({
             **base_row,
-            "metric_direction": METRIC_DIRECTION.get(metric, ""),
-            "better_if_negative_delta": METRIC_BETTER_IF_NEGATIVE_DELTA.get(metric, None),
-            "n_seeds": int(M_arr.shape[0]),
-            "mean_observed_delta": mean_obs_delta,
-            "mean_baseline_value": mean_base,
-            "mean_compare_value": mean_cmp,
-            "bootstrap_mean_of_mean_delta": float(np.mean(mean_samples)),
-            "bootstrap_std_of_mean_delta": float(np.std(mean_samples, ddof=0)),
-            "ci_low": lo,
-            "ci_high": hi,
-            "prob_mean_delta_le_0": float(np.mean(mean_samples <= 0.0)),
-            "prob_mean_delta_ge_0": float(np.mean(mean_samples >= 0.0)),
-            "min_round": int(rounds_vec.min()) if len(rounds_vec) else -1,
-            "max_round": int(rounds_vec.max()) if len(rounds_vec) else -1,
+            "metric_direction": METRIC_DIRECTION.get(base_row.get("metric"), ""),
+            "better_if_negative_delta": METRIC_BETTER_IF_NEGATIVE_DELTA.get(
+                base_row.get("metric"), None
+            ),
+            **inference,
+            "mean_baseline_value": float(sub["baseline_value"].mean()),
+            "mean_compare_value": float(sub["compare_value"].mean()),
+            "seed_ids": json.dumps([int(x) for x in sub["seed"]]),
+            "seed_differences": json.dumps([float(x) for x in sub["observed_delta"]]),
+            "round_selection_rule": (
+                "per_seed_final_common_round"
+                if str(base_row.get("round_label", "")).lower() == "final"
+                else "requested_common_round"
+            ),
+            "actual_rounds": ",".join(round_counts),
+            "round_counts": json.dumps(round_counts, sort_keys=True),
+            "min_round": int(rounds.min()),
+            "max_round": int(rounds.max()),
         })
-    return pd.DataFrame(mean_boot_rows)
+    return pd.DataFrame(aggregate_rows)
+
+
+def benjamini_hochberg(pvalues) -> np.ndarray:
+    """Return Benjamini--Hochberg adjusted p-values in original row order."""
+
+    p = np.asarray(pvalues, dtype=np.float64)
+    q = np.full(p.shape, np.nan, dtype=np.float64)
+    finite_idx = np.flatnonzero(np.isfinite(p))
+    if len(finite_idx) == 0:
+        return q
+    finite_p = p[finite_idx]
+    if np.any((finite_p < 0.0) | (finite_p > 1.0)):
+        raise ValueError("p-values must lie in [0, 1].")
+    order = np.argsort(finite_p, kind="stable")
+    ranked = finite_p[order]
+    m = len(ranked)
+    adjusted = ranked * m / np.arange(1, m + 1, dtype=np.float64)
+    adjusted = np.minimum.accumulate(adjusted[::-1])[::-1]
+    adjusted = np.minimum(adjusted, 1.0)
+    restored = np.empty(m, dtype=np.float64)
+    restored[order] = adjusted
+    q[finite_idx] = restored
+    return q
+
+
+def add_multiple_testing_columns(aggregate_frames: dict, alpha: float) -> dict:
+    """Assign prespecified hypothesis families and add BH-adjusted decisions.
+
+    The primary RMSE correction is separate by backend (48 tests each), with an
+    additional pooled 96-test sensitivity correction. Other within-backend
+    metrics are separate by backend and metric (48 tests), and cross-backend
+    comparisons are separate by metric (56 tests).
+    """
+
+    prepared = {}
+    all_parts = []
+    for output_name, frame in aggregate_frames.items():
+        df = frame.copy()
+        if df.empty:
+            prepared[output_name] = df
+            continue
+        df["_output_name"] = output_name
+        df["_output_row"] = np.arange(len(df), dtype=np.int64)
+        is_cross = output_name == "cross_backend_mean_bootstrap.csv"
+        if is_cross:
+            df["hypothesis_family"] = "cross_backend:" + df["metric"].astype(str)
+            df["expected_family_size"] = 56
+        else:
+            backend = df["backend"].astype(str)
+            metric = df["metric"].astype(str)
+            primary = metric == "RMSE"
+            df["hypothesis_family"] = np.where(
+                primary,
+                "primary_within_backend_rmse:" + backend,
+                "secondary_within_backend:" + backend + ":" + metric,
+            )
+            df["expected_family_size"] = 48
+        df["raw_p_value"] = df["exact_sign_flip_pvalue"].astype(float)
+        df["raw_p_value_method"] = "exact_two_sided_paired_sign_flip"
+        df["decision_alpha"] = float(alpha)
+        df["inference_condition"] = np.where(
+            df["metric"].astype(str) == "AvgIntWidth",
+            "conditional_on_adequate_coverage",
+            "none",
+        )
+        all_parts.append(df)
+
+    if not all_parts:
+        return prepared
+    combined = pd.concat(all_parts, ignore_index=True)
+    combined["family_size"] = combined.groupby("hypothesis_family")[
+        "raw_p_value"
+    ].transform("count").astype(int)
+    combined["bh_q_value"] = np.nan
+    for _, idx in combined.groupby("hypothesis_family", sort=False).groups.items():
+        combined.loc[idx, "bh_q_value"] = benjamini_hochberg(
+            combined.loc[idx, "raw_p_value"].to_numpy(dtype=np.float64)
+        )
+    combined["raw_significant"] = combined["raw_p_value"] < alpha
+    combined["bh_significant"] = combined["bh_q_value"] < alpha
+    combined["raw_decision"] = np.where(
+        combined["raw_significant"], "reject", "do_not_reject"
+    )
+    combined["bh_decision"] = np.where(
+        combined["bh_significant"], "reject", "do_not_reject"
+    )
+
+    # Prespecified sensitivity analysis pools both 48-test within-backend RMSE
+    # families. Empty fields make clear that it does not apply to other rows.
+    sensitivity_mask = (
+        combined["hypothesis_family"].str.startswith("primary_within_backend_rmse:")
+    )
+    sensitivity_size = int(sensitivity_mask.sum())
+    combined["sensitivity_family"] = ""
+    combined["sensitivity_family_size"] = pd.Series(pd.NA, index=combined.index, dtype="Int64")
+    combined["sensitivity_bh_q_value"] = np.nan
+    combined["sensitivity_bh_significant"] = pd.Series(
+        pd.NA, index=combined.index, dtype="boolean"
+    )
+    combined["sensitivity_bh_decision"] = "not_applicable"
+    if sensitivity_size:
+        sensitivity_q = benjamini_hochberg(
+            combined.loc[sensitivity_mask, "raw_p_value"].to_numpy(dtype=np.float64)
+        )
+        combined.loc[sensitivity_mask, "sensitivity_family"] = (
+            "sensitivity_within_backend_rmse_pooled"
+        )
+        combined.loc[sensitivity_mask, "sensitivity_family_size"] = sensitivity_size
+        combined.loc[sensitivity_mask, "sensitivity_bh_q_value"] = sensitivity_q
+        sensitivity_reject = sensitivity_q < alpha
+        combined.loc[sensitivity_mask, "sensitivity_bh_significant"] = sensitivity_reject
+        combined.loc[sensitivity_mask, "sensitivity_bh_decision"] = np.where(
+            sensitivity_reject, "reject", "do_not_reject"
+        )
+
+    helper_cols = ["_output_name", "_output_row"]
+    for output_name, sub in combined.groupby("_output_name", sort=False):
+        prepared[output_name] = (
+            sub.sort_values("_output_row").drop(columns=helper_cols).reset_index(drop=True)
+        )
+    return prepared
 
 
 def _save_boot_samples(boot_samples: dict, out_dir: str, tag: str,
@@ -666,7 +872,11 @@ def parse_args():
                     help="Baseline method for within-backend comparisons.")
     ap.add_argument("--round", type=str, default="final",
                     help="'final' (last available), 'all', or an integer round index.")
-    ap.add_argument("--n_boot", type=int, default=10000)
+    ap.add_argument(
+        "--n_boot", type=int, default=10000,
+        help=("Number of paired-seed bootstrap resamples (and, only when "
+              "--save_boot_samples is set, molecule-bootstrap resamples per seed)."),
+    )
     ap.add_argument("--alpha", type=float, default=0.05,
                     help="Two-sided CI level: alpha/2 and 1-alpha/2 quantiles.")
     ap.add_argument("--chunk_size", type=int, default=512)
@@ -723,6 +933,7 @@ def main():
 
     all_per_seed = []
     all_skipped = []
+    aggregate_outputs = {}
 
     # Save config
     cfg_record = {
@@ -736,7 +947,8 @@ def main():
         "methods": methods,
         "baseline_method": args.baseline_method,
         "round": args.round,
-        "n_boot": args.n_boot,
+        "n_seed_resamples": args.n_boot,
+        "n_molecule_bootstrap_resamples": (args.n_boot if args.save_boot_samples else 0),
         "alpha": args.alpha,
         "chunk_size": args.chunk_size,
         "bootstrap_seed": args.bootstrap_seed,
@@ -778,15 +990,14 @@ def main():
                     index=False,
                 )
                 agg = _aggregate_across_seeds(
-                    rows, g_samples,
+                    rows,
                     group_keys=["backend", "endpoint", "compare_method", "round_label", "metric"],
+                    n_resamples=args.n_boot,
                     alpha=args.alpha,
+                    rng=rng_master,
                 )
                 if not agg.empty:
-                    agg.to_csv(
-                        os.path.join(args.out_dir, f"within_{name}_mean_bootstrap.csv"),
-                        index=False,
-                    )
+                    aggregate_outputs[f"within_{name}_mean_bootstrap.csv"] = agg
                 print(f"  -> {len(rows)//len(METRICS)} pair×seed comparisons saved.", flush=True)
             else:
                 print(f"  -> no within comparisons produced for {name}.", flush=True)
@@ -820,22 +1031,25 @@ def main():
                 os.path.join(args.out_dir, "cross_backend_per_seed.csv"), index=False
             )
             cross_agg = _aggregate_across_seeds(
-                cross_rows, cross_g,
+                cross_rows,
                 group_keys=["endpoint", "method", "round_label", "metric"],
+                n_resamples=args.n_boot,
                 alpha=args.alpha,
+                rng=rng_master,
             )
             if not cross_agg.empty:
-                cross_agg.to_csv(
-                    os.path.join(args.out_dir, "cross_backend_mean_bootstrap.csv"),
-                    index=False,
-                )
+                aggregate_outputs["cross_backend_mean_bootstrap.csv"] = cross_agg
             print(f"  -> {len(cross_rows)//len(METRICS)} pair×seed comparisons saved.", flush=True)
         else:
             print("  -> no cross-backend comparisons produced.", flush=True)
 
     # -----------------------------------------------------------------------
-    # Combined output
+    # Prespecified multiple-testing families and combined output
     # -----------------------------------------------------------------------
+    corrected_outputs = add_multiple_testing_columns(aggregate_outputs, args.alpha)
+    for output_name, aggregate_df in corrected_outputs.items():
+        aggregate_df.to_csv(os.path.join(args.out_dir, output_name), index=False)
+
     if all_per_seed:
         pd.DataFrame(all_per_seed).to_csv(
             os.path.join(args.out_dir, "all_comparisons_per_seed.csv"), index=False

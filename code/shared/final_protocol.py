@@ -173,10 +173,10 @@ ENDPOINT_SPECS: tuple[EndpointSpec, ...] = (
         "Caco-2 Permeability Efflux",
         "mc-efflux.py",
         aliases=("Caco-2 Efflux Ratio", "Caco-2 Permeability Efflux Ratio"),
-        initial_size=100,
+        initial_size=200,
         target_transform="boxcox_shift_or_identity_fallback",
         calibration="ctau_mondrian",
-        dropout=0.25,
+        dropout=0.20,
     ),
     EndpointSpec("MPPB", "mc-mppb.py", target_transform="yeo_johnson"),
     EndpointSpec(

@@ -36,6 +36,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
+METHOD_DISPLAY_LABELS = {
+    "random": "Random",
+    "epistemic": "Epistemic Top-k",
+    "noiseaware": "Noise-Aware",
+    "covdrop": "COVDROP",
+    "batchbald": "NN-Cov",
+    "badge": "BADGE",
+    "coreset": "Core-set",
+}
+
 DEFAULT_METHODS = (
     "random",
     "epistemic",
@@ -673,8 +683,10 @@ def load_final_significance(paired_dir: str, name_a: str, name_b: str) -> pd.Dat
         if df.empty:
             continue
         df["backend"] = backend
-        df["final_rmse_sig_win"] = pd.to_numeric(df["ci_high"], errors="coerce") < 0
-        df["final_rmse_sig_loss"] = pd.to_numeric(df["ci_low"], errors="coerce") > 0
+        adjusted = df["bh_significant"].fillna(False).astype(bool)
+        delta = pd.to_numeric(df["mean_observed_delta"], errors="coerce")
+        df["final_rmse_sig_win"] = adjusted & (delta < 0)
+        df["final_rmse_sig_loss"] = adjusted & (delta > 0)
         frames.append(df[["backend", "endpoint", "compare_method", "final_rmse_sig_win", "final_rmse_sig_loss"]])
     if not frames:
         return pd.DataFrame()
@@ -924,7 +936,7 @@ def save_figures(out_dir: Path, joined: pd.DataFrame, summary: pd.DataFrame) -> 
             ha="right",
         )
         ax.set_yticks(range(len(heat.index)))
-        ax.set_yticklabels(heat.index)
+        ax.set_yticklabels([METHOD_DISPLAY_LABELS.get(m, m) for m in heat.index])
         for i in range(vals.shape[0]):
             for j in range(vals.shape[1]):
                 if np.isfinite(vals[i, j]):

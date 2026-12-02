@@ -1,6 +1,6 @@
 # ADMET Bayesian Active Learning
 
-This repository contains code and manuscript text for protocol-matched Bayesian active learning experiments on OpenADMET ExpansionRx regression endpoints.
+This repository contains code and manuscript text for protocol-matched Bayesian active learning experiments on OpenADMET ExpansionRx regression endpoints. The paper-level benchmark is a controlled stress test under strict chemotype-cluster extrapolation: held-out test chemotypes are absent from the acquisition pool, so its findings should not be generalized to all ADMET active-learning regimes. Its contribution is to identify a boundary condition under which sophisticated acquisition does not justify its added complexity over a matched random baseline.
 
 The scientific comparison is between:
 
@@ -8,6 +8,10 @@ The scientific comparison is between:
 - `deep_ensemble`: independently initialized deterministic ensemble members evaluated with `eval()` and `torch.no_grad()`.
 
 The locked protocol, active task status, and non-negotiable invariants live in `AGENTS.md` and `STATUS.md`. Read both before changing code.
+
+## Acquisition Method Naming
+
+The manuscript-facing name **Noise-Normalized Covariance Acquisition (NN-Cov)** refers to the noise-normalized covariance method inspired by BatchBALD's information-gain motivation. It is not the original joint-mutual-information BatchBALD algorithm. For reproducibility, code, CLIs, output directories, and released machine-readable artifacts retain the legacy key `batchbald`; existing artifacts are not renamed.
 
 ## Repository Layout
 

@@ -1,0 +1,227 @@
+% ===========================================================================
+% Figure 1 (fig:overview): end-to-end schematic of the benchmark.
+%
+% This file is a self-contained TikZ *fragment*, not a standalone document:
+% paper.tex renders it with a bare \input{toc} inside the figure environment,
+% so there is no pre-rendered toc.pdf that can silently fall out of sync with
+% the counts in Table 3.
+%
+% Requirements on the parent preamble (all satisfied by paper.tex):
+%   \usepackage[T1]{fontenc}          T1 encoding for the phv text family
+%   \usepackage{graphicx}             \resizebox
+%   \usepackage{xcolor}               \definecolor, \textcolor
+%   \usepackage{amsmath}              \mathrm, \hat
+%   \usepackage{amssymb}              \checkmark (lane 4)
+%   \usepackage{tikz}                 with \usetikzlibrary{arrows.meta}
+%
+% The fragment owns its own width, font, colours and styles:
+%   - \input runs in the figure's vertical mode, where space tokens are
+%     ignored, so the definitions below are insensitive to line-ending
+%     whitespace. They stay local to the figure group and cannot collide with
+%     the styles Figure 3 defines globally.
+%   - Helvetica (phv) is selected inside a group, leaving the body font and the
+%     CM Sans of Figure 3 untouched.
+%   - \resizebox scales the design canvas to 0.85\textwidth. Change the figure
+%     width here, not in paper.tex.
+%
+% FONT SIZES ARE CONSTRAINED -- do not "just shrink" them.  Computer Modern
+% math has no design size below 5pt, and LaTeX only declares matching
+% script/scriptscript sizes for 5,6,7,8,9,10 (\DeclareMathSizes in
+% fontmath.ltx).  Ask for 4.7pt and NFSS silently substitutes 5pt for the
+% math *and* clamps the 0.7x script size to 5pt as well, so every sub- and
+% superscript comes out full size and every formula renders larger than the
+% Helvetica label beside it -- which overflows the narrow boxes.  Every size
+% below is therefore exactly 6, 7 or 8pt, and the canvas is sized so that
+% those land at roughly 7-9pt once \resizebox has scaled it.
+% Design canvas 12.50cm wide -> 0.85\textwidth (~14.03cm) is a scale of ~1.12.
+% ===========================================================================
+
+% ---- palette -------------------------------------------------------------
+\definecolor{lane1}{HTML}{EDF1F7}\definecolor{hd1}{HTML}{3D5A80}
+\definecolor{lane2}{HTML}{EEEAF8}\definecolor{hd2}{HTML}{6B4EA8}
+\definecolor{lane3}{HTML}{E4F3F0}\definecolor{hd3}{HTML}{1F7A6B}
+\definecolor{lane4}{HTML}{FDE9F1}\definecolor{hd4}{HTML}{B5306E}
+\definecolor{winG}{HTML}{2E8B57}\definecolor{lossR}{HTML}{C0392B}
+\definecolor{inkGray}{HTML}{4A5568}
+
+% ---- styles --------------------------------------------------------------
+% minimum height on bx/chip keeps every card in a lane the same height whether
+% its text runs to one line or two, so the columns read as a deliberate grid
+% instead of a ragged stack.
+\tikzset{
+  hdr/.style={text=white, font=\fontsize{8}{8.8}\selectfont\bfseries,
+              align=center, inner sep=0pt, text width=2.82cm},
+  hdrW/.style={text=white, font=\fontsize{8}{8.8}\selectfont\bfseries,
+               align=center, inner sep=0pt, text width=3.10cm},
+  bx/.style={rounded corners=2.4pt, fill=white, draw=#1!55, line width=0.52pt,
+             font=\fontsize{7}{7.9}\selectfont, align=center,
+             inner sep=2pt, text width=2.48cm, minimum height=0.66cm},
+  bxw/.style={rounded corners=2.4pt, fill=white, draw=#1!55, line width=0.52pt,
+              font=\fontsize{7}{7.9}\selectfont, align=center,
+              inner sep=2pt, text width=2.74cm, minimum height=0.66cm},
+  % Two chips side by side inside a 2.91cm lane: node width is
+  % 1.20cm + 2x0.8pt = 1.256cm, leaving 0.149cm lane margins and a 0.10cm gap.
+  chip/.style={rounded corners=1.8pt, fill=white, draw=#1!55, line width=0.45pt,
+               font=\fontsize{6}{6.7}\selectfont, align=center,
+               inner sep=0.8pt, text width=1.20cm, minimum height=0.28cm},
+  chipw/.style={rounded corners=1.8pt, fill=white, draw=#1!55, line width=0.45pt,
+                font=\fontsize{6}{6.7}\selectfont, align=center,
+                inner sep=0.8pt, text width=2.56cm, minimum height=0.28cm},
+  note/.style={font=\fontsize{6}{6.7}\selectfont, align=center,
+               text=inkGray, text width=2.82cm, inner sep=0pt},
+  noteW/.style={font=\fontsize{6}{6.7}\selectfont, align=center,
+                text=inkGray, text width=3.10cm, inner sep=0pt},
+  vlab/.style={font=\fontsize{7}{7.9}\selectfont\bfseries, align=center,
+               text width=0.55cm, inner sep=0pt},
+  glab/.style={font=\fontsize{6}{6.7}\selectfont, align=center,
+               text=inkGray, text width=1.40cm, inner sep=0pt},
+  flow/.style={-{Stealth[length=3.2pt,width=3.2pt]}, draw=#1, line width=1.1pt},
+}
+
+% ---- render --------------------------------------------------------------
+% \useasboundingbox fixes the picture box at exactly 12.50cm x 8.05cm, so the
+% aspect ratio \resizebox preserves is exactly the one the layout was built
+% for. Everything from here to the closing braces sits inside an \hbox, where
+% an end-of-line would be typeset as a space; hence the trailing % characters.
+% Hyphenation is disabled so that a box which turns out marginally too narrow
+% shows as a visible overrun rather than a silent "Batch-/BALD" break.
+{\fontfamily{phv}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000\relax%
+\resizebox{0.85\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\useasboundingbox (0,0) rectangle (12.50,8.05);
+
+% =========================================================================
+% Lane shells. Lanes 1-3 are 2.91cm wide, lane 4 is 3.19cm because its labels
+% are the longest in the figure. The top 0.90cm of each is a solid header
+% band; clipping to the rounded outline gives the band square inner corners
+% and rounded outer ones.
+% =========================================================================
+\begin{scope}
+  \clip[rounded corners=4.5pt] (0.08,0.10) rectangle (2.99,7.95);
+  \fill[lane1] (0.08,0.10) rectangle (2.99,7.95);
+  \fill[hd1]   (0.08,7.05) rectangle (2.99,7.95);
+\end{scope}
+\draw[rounded corners=4.5pt,draw=hd1!30,line width=0.61pt] (0.08,0.10) rectangle (2.99,7.95);
+
+\begin{scope}
+  \clip[rounded corners=4.5pt] (3.13,0.10) rectangle (6.04,7.95);
+  \fill[lane2] (3.13,0.10) rectangle (6.04,7.95);
+  \fill[hd2]   (3.13,7.05) rectangle (6.04,7.95);
+\end{scope}
+\draw[rounded corners=4.5pt,draw=hd2!30,line width=0.61pt] (3.13,0.10) rectangle (6.04,7.95);
+
+\begin{scope}
+  \clip[rounded corners=4.5pt] (6.18,0.10) rectangle (9.09,7.95);
+  \fill[lane3] (6.18,0.10) rectangle (9.09,7.95);
+  \fill[hd3]   (6.18,7.05) rectangle (9.09,7.95);
+\end{scope}
+\draw[rounded corners=4.5pt,draw=hd3!30,line width=0.61pt] (6.18,0.10) rectangle (9.09,7.95);
+
+\begin{scope}
+  \clip[rounded corners=4.5pt] (9.23,0.10) rectangle (12.42,7.95);
+  \fill[lane4] (9.23,0.10) rectangle (12.42,7.95);
+  \fill[hd4]   (9.23,7.05) rectangle (12.42,7.95);
+\end{scope}
+\draw[rounded corners=4.5pt,draw=hd4!30,line width=0.61pt] (9.23,0.10) rectangle (12.42,7.95);
+
+% ================= LANE 1 : data & splits =================
+\node[hdr] at (1.535,7.50) {Data \&\\Chemotype Splits};
+\node[bx=hd1] at (1.535,6.49) {OpenADMET\\ExpansionRx};
+\node[bx=hd1] at (1.535,5.45) {8 endpoints\\$n=1{,}003$--$5{,}574$};
+\node[bx=hd1] at (1.535,4.42) {ECFP4 (2048)\\$\rightarrow$ SVD-64};
+\node[bx=hd1] at (1.535,3.38) {$k$-means,\\$k=\lfloor\sqrt{n}\rfloor$};
+
+% Chemotype clusters: whole clusters travel together into one partition.
+\begin{scope}[shift={(1.535,2.34)}]
+  \draw[hd1!45,line width=0.45pt,fill=hd1!8] (-0.74,-0.015) circle (0.19);
+  \draw[hd3!45,line width=0.45pt,fill=hd3!8] (-0.25, 0.055) circle (0.17);
+  \draw[hd4!45,line width=0.45pt,fill=hd4!8] ( 0.26,-0.045) circle (0.18);
+  \draw[hd2!45,line width=0.45pt,fill=hd2!8] ( 0.74, 0.035) circle (0.17);
+  \foreach \x/\y in {-0.80/0.025, -0.69/0.035, -0.75/-0.075}
+    \fill[hd1] (\x,\y) circle (0.035);
+  \foreach \x/\y in {-0.30/0.095, -0.20/0.085, -0.25/-0.005}
+    \fill[hd3] (\x,\y) circle (0.035);
+  \foreach \x/\y in {0.20/-0.005, 0.31/-0.005, 0.26/-0.105}
+    \fill[hd4] (\x,\y) circle (0.035);
+  \foreach \x/\y in {0.69/0.075, 0.79/0.065, 0.74/-0.025}
+    \fill[hd2] (\x,\y) circle (0.035);
+\end{scope}
+
+\node[bx=hd1] at (1.535,1.31) {Whole clusters\\\textbf{68 / 12 / 20}};
+\node[note,anchor=north] at (1.535,0.68) {initial 200 + pool};
+
+% ================= LANE 2 : model & uncertainty =================
+\node[hdr] at (4.585,7.50) {Bayesian GNN\\+ Uncertainty};
+
+\begin{scope}[shift={(4.585,6.52)}]
+  \foreach \a in {0,60,...,300} \draw[hd2,line width=0.52pt] (\a:0.26)--(\a+60:0.26);
+  \draw[hd2!70,line width=0.45pt] ( 0.196, 0.010)--( 0.089, 0.194);
+  \draw[hd2!70,line width=0.45pt] (-0.089, 0.194)--(-0.196, 0.010);
+  \draw[hd2!70,line width=0.45pt] (-0.089,-0.167)--( 0.089,-0.167);
+  \draw[hd2,line width=0.52pt] ( 0.26,0)--( 0.455, 0.084);
+  \draw[hd2,line width=0.52pt] (-0.26,0)--(-0.455,-0.084);
+  \foreach \a in {0,60,...,300} \fill[hd2] (\a:0.26) circle (0.048);
+  \fill[hd2] ( 0.455, 0.084) circle (0.048);
+  \fill[hd2] (-0.455,-0.084) circle (0.048);
+\end{scope}
+
+\node[bx=hd2] at (4.585,5.54) {$4\times$ GINEConv\\$H=256$, GraphNorm};
+\node[bx=hd2] at (4.585,4.53) {$\oplus$ ECFP4 +\\9 RDKit descriptors};
+\node[bx=hd2] at (4.585,3.52) {Heteroscedastic\\head: $\hat{\mu}$, $\log\sigma^{2}$};
+% The two backends are stacked rather than set side by side: "MC Dropout" is
+% 1.14cm at 6pt and a half-lane chip is only 1.20cm wide, which is what
+% previously forced $T=128$ onto a second line and left the two chips at
+% different heights.
+\node[chipw=hd2,fill=hd2!8] at (4.585,2.70) {MC Dropout: $T=128$};
+\node[chipw=hd2,fill=hd2!8] at (4.585,2.07) {Deep Ens.: $M=5$};
+\node[bx=hd2] at (4.585,1.25)
+  {$\sigma^{2}_{\mathrm{tot}} = \sigma^{2}_{\mathrm{epi}} + \sigma^{2}_{\mathrm{ale}}$};
+\node[note,anchor=north] at (4.585,0.68) {epistemic / aleatoric};
+
+% ================= LANE 3 : acquisition & calibration =================
+\node[hdr] at (7.635,7.50) {Batch Acquisition\\\& Calibration};
+\node[bx=hd3] at (7.635,6.49) {$k=48$ per round\\10 rounds, 10 seeds};
+\node[chip=hd3] at (6.957,5.38) {Random};
+\node[chip=hd3] at (8.313,5.38) {Epistemic};
+\node[chip=hd3] at (6.957,4.92) {Noise-Aw.};
+\node[chip=hd3] at (8.313,4.92) {COVDROP};
+\node[chip=hd3] at (6.957,4.46) {NN-Cov};
+\node[chip=hd3] at (8.313,4.46) {BADGE};
+\node[chipw=hd3] at (7.635,4.00) {Core-set};
+\node[bx=hd3] at (7.635,2.88) {Empirical intervals\\validation-calibrated};
+\node[bx=hd3] at (7.635,1.58) {10 paired seeds\\paired uncertainty};
+\node[note,anchor=north] at (7.635,0.68) {NN-Cov:\\noise-normalized covariance};
+
+% ================= LANE 4 : result =================
+\node[hdrW] at (10.825,7.50) {Strict Chemotype\\Cluster Split};
+
+% Descriptive negative / positive acquisition-vs-random RMSE effects (48 each).
+% Bar scale: 0.025cm per count, so the tallest bar (34) is 0.85cm.
+\begin{scope}[shift={(9.575,5.75)}]
+  \draw[gray!55,line width=0.53pt] (0.00,0)--(2.50,0);
+  \fill[winG]  (0.42,0) rectangle (0.74,0.35);
+  \fill[lossR] (0.80,0) rectangle (1.12,0.85);
+  \fill[winG]  (1.38,0) rectangle (1.70,0.475);
+  \fill[lossR] (1.76,0) rectangle (2.08,0.725);
+  \node[vlab,text=winG]  at (0.58,0.50) {14};
+  \node[vlab,text=lossR] at (0.96,1.00) {34};
+  \node[vlab,text=winG]  at (1.54,0.625) {19};
+  \node[vlab,text=lossR] at (1.92,0.875) {29};
+  \node[glab] at (0.77,-0.22) {MC Drop.};
+  \node[glab] at (1.73,-0.22) {Deep Ens.};
+\end{scope}
+\node[noteW,anchor=north] at (10.825,5.10) {descriptive lower / higher effects};
+\node[bxw=hd4] at (10.825,4.06) {Endpoint-specific\\acquisition effects};
+\node[bxw=hd4] at (10.825,2.89) {Random remains\\the essential baseline};
+\node[bxw=hd4] at (10.825,1.58) {$\rho\approx 0.08$:\\
+                                 uncertainty $\neq$\\actionability};
+\node[noteW,anchor=north] at (10.825,0.68) {\textbf{validate per endpoint}};
+
+% ================= flow arrows =================
+% Placed in a horizontal band that clears the cards (inset 0.149cm from each
+% panel edge), so the arrows cross the lane gaps without touching any box.
+\draw[flow=hd1] (2.95,3.86)--(3.19,3.86);
+\draw[flow=hd2] (6.00,3.86)--(6.24,3.86);
+\draw[flow=hd3] (9.05,3.86)--(9.29,3.86);
+\end{tikzpicture}%
+}}

@@ -2,8 +2,6 @@
 .claude/
 .vscode/
 .idea/
-AGENTS.md
-STATUS.md
 
 # Python caches and virtual environments
 __pycache__/
@@ -33,6 +31,16 @@ analysis/**/paired_analysis/
 analysis/**/compute_report/
 analysis/**/tables/
 analysis/**/figures/
+analysis/archive_pre_seed_inference_*/
+analysis/task*_tmp/
+
+# Manuscript asset staging area for the TeX build environment.
+# Copied from analysis/final_paper_ready/ by hand; regenerate rather than commit.
+supplementary/
+*.png
+
+# Overleaf upload bundles; rebuild from the staged assets rather than commit.
+overleaf_upload*.zip
 
 # Model checkpoints and containers
 *.pt
