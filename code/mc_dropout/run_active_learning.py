@@ -165,6 +165,7 @@ def run_al_for_method(
     device: str,
     out_root: str,
     split_mode: str,
+    transform_fit_scope: str = "train_pool",
     git_commit: str = "unknown",
 ) -> list[dict[str, Any]]:
     """Run one seed/endpoint/method AL loop. Returns per-round metric dicts."""
@@ -427,6 +428,7 @@ def run_al_for_method(
             "max_rounds": int(cfg["max_rounds"]),
             "shortlist_multiplier": int(cfg.get("shortlist_multiplier", 10)),
             "target_transform": str(endpoint_spec.target_transform),
+            "transform_fit_scope": transform_fit_scope,
             "calibration_mode": str(calibrator.get("mode", "")),
             "calibration_target_coverage": float(cfg.get("target_coverage", 0.95)),
             "warm_start_or_cold_start": "warm_start",
@@ -705,7 +707,10 @@ def _parse_args() -> argparse.Namespace:
                     help="Comma-separated endpoint labels, aliases, or 'all'.")
     ap.add_argument("--seeds", default="0",
                     help="Comma-separated seed integers.")
-    ap.add_argument("--split_mode", default="cluster", choices=["cluster", "random"])
+    ap.add_argument("--split_mode", default="cluster", choices=["cluster", "scaffold", "random"])
+    ap.add_argument("--transform_fit_scope", default="train_pool",
+                    choices=["train_pool", "initial_labeled"],
+                    help="Fit the fixed target transform on all train-pool labels (legacy) or only initial labels.")
     ap.add_argument("--mode", default="paper", choices=["paper", "fast", "full"],
                     help="Training config mode.")
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
@@ -791,9 +796,9 @@ def main() -> None:
             # Aux stats from the full train_pool SMILES
             aux_mean, aux_std = compute_aux_stats(graphs, list(train_pool_df["smiles"].values))
 
-            # Target transform fitted on all train_pool labels (initial + pool)
-            y_pool_all = train_pool_df["y_true"].to_numpy(dtype=np.float64)
-            transformer = make_transformer(ep_spec.target_transform).fit(y_pool_all)
+            fit_labels = (artifacts["initial_labeled"] if args.transform_fit_scope == "initial_labeled"
+                          else train_pool_df)["y_true"].to_numpy(dtype=np.float64)
+            transformer = make_transformer(ep_spec.target_transform).fit(fit_labels)
 
             # Per-endpoint c_hi override for calibration
             if hasattr(ep_spec, "c_hi") and ep_spec.c_hi is not None:
@@ -818,6 +823,7 @@ def main() -> None:
                     device=device,
                     out_root=out_root,
                     split_mode=split_mode,
+                    transform_fit_scope=args.transform_fit_scope,
                     git_commit=git_commit,
                 )
                 df_res = pd.DataFrame(res)

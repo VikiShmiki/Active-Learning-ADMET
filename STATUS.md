@@ -6,6 +6,46 @@ Revise the ADMET active-learning manuscript in response to the mentor's major-re
 
 The locked benchmark protocol and scientific invariants remain defined in `AGENTS.md`. The new sensitivity studies are protocol extensions and must use separate split/output/analysis roots; they must not overwrite or silently modify the validated benchmark artifacts.
 
+## User-Directed Task 10 Similarity Gradient — ACTIVE 2026-12-02
+
+The user selected the random → Bemis–Murcko scaffold → strict cluster
+sensitivity study as the next task. This explicit direction supersedes the
+queue order while Task 9 remains blocked.
+
+- Prespecified the three-endpoint, two-backend, ten-seed design in
+  `TASK10_SIMILARITY_GRADIENT.md`. Each mode has uniform, label-free initial
+  selection of 200 molecules, ten rounds of 48, and the same three methods:
+  random, Epistemic Top-k, and Core-set.
+- Added label-free random and whole-scaffold partitioning, a dedicated split
+  builder, and structure-only test/train overlap diagnostics. All 90 split
+  bundles were generated under ignored `outputs_splits_similarity/` and
+  validated for disjoint partitions, no scaffold/cluster crossover in their
+  respective modes, consistent endpoint populations, initial budget, and
+  sufficient ten-round acquisition pool. The locked benchmark roots were not
+  edited.
+- Structure-only diagnostics over all 90 cells confirm that median nearest-
+  train ECFP similarity decreases random → scaffold → cluster for every
+  endpoint/seed pair (30/30). The scaffold arm has zero train/test Murcko
+  scaffold overlap, whereas the cluster arm can retain scaffold overlap;
+  this distinction is documented in the study plan.
+- Added an explicit target-transform fitting scope to both backend entrypoints.
+  The study will fit transform parameters on initial labeled data only and
+  hold them fixed across rounds; the default legacy behavior remains available
+  for reproduction of the original benchmark. This avoids fitting on labels
+  of unacquired pool molecules in the new study.
+- Prepared `slurm/similarity/run_cell.sbatch` and seed-paired learning-curve,
+  final-round, and split-interaction analysis. No GPU array has been submitted.
+  Full study completion requires all 180 model cells, backend joint validation,
+  acquisition-identity checks, and the final statistical analysis.
+- A one-seed, one-endpoint, one-round CPU smoke for both backends passed on the
+  HLM CLint scaffold split with initial-label-only transform fitting. Both
+  output schemas and the joint backend validator passed; run metadata records
+  the transform fit scope and the 200 → 232 labeled-count change. Focused
+  split tests (3), analysis arithmetic tests (1), existing paired-analysis
+  tests (6), Python compilation, shell syntax, and `sbatch --test-only` passed.
+  The smoke used a two-member ensemble and fast mode; paper-mode CUDA cells
+  remain unrun.
+
 ## User-Directed Manuscript Revision — Completed 2026-09-18
 
 The user's explicit manuscript-edit request takes precedence over the queued experimental work for this revision; Task 9 remains blocked pending recovery authorization.
@@ -300,7 +340,7 @@ Completion evidence:
 - Added four focused RF tests (metric calculation, exact sign flip, known BH example, and exact trajectory reconstruction). All ten focused statistical/RF tests pass with the pinned dependencies. Python compile/import gates, independent BH recomputation, output-shape checks, metadata leakage assertions, budget/alignment checks, and `git diff --check` pass.
 - Manuscript integration completed 2026-09-04 at the user's request: added the fixed-data design to Methods, a main Results subsection and adjusted-count table, endpoint-level supplement table, machine-readable RF CSVs, abstract/conclusion/limitations context, and generator support in `make_supplementary_artifacts.py`. The text explicitly treats this as predictor competitiveness rather than an uncertainty-backend or RF active-learning comparison. Independent counts match the source CSV (RMSE RF/GNN/null = 5/6/5; MAE = 1/13/2). Main paper (22 pages) and supplement (8 pages) compile; targeted visual inspection of both new result pages found no clipping or malformed layout. The Overleaf ZIP was rebuilt and passed integrity validation.
 
-### Task 9 — Run the initialization ablation (**ACTIVE — LONG RUN SUBMITTED 2026-08-15**)
+### Task 9 — Run the initialization ablation (**BLOCKED — INCOMPLETE RUN**)
 
 Compare the existing target-stratified initial set against:
 
@@ -352,7 +392,7 @@ wave  array_job  regime         backend         tasks   dependency
 
 Task 9 remains active but blocked pending recovery authorization. After all jobs complete: validate both regimes jointly, independently confirm random-acquisition identity for every matched round, run `initialization_ablation_analysis.py`, update manuscript/supplement if warranted, and only then mark Task 9 complete.
 
-### Task 10 — Run a distribution-shift sensitivity study
+### Task 10 — Run a distribution-shift sensitivity study (**ACTIVE — PREPARED, NOT SUBMITTED**)
 
 Test whether acquisition effectiveness changes across:
 

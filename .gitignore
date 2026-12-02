@@ -33,6 +33,7 @@ analysis/**/tables/
 analysis/**/figures/
 analysis/archive_pre_seed_inference_*/
 analysis/task*_tmp/
+analysis/similarity_study/
 
 # Manuscript asset staging area for the TeX build environment.
 # Copied from analysis/final_paper_ready/ by hand; regenerate rather than commit.

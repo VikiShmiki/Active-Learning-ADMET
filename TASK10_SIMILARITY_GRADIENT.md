@@ -1,0 +1,113 @@
+# Task 10: chemical-similarity gradient
+
+This study asks whether Epistemic Top-k and Core-set change their advantage over
+matched random acquisition as the test molecules become less similar to the
+available training pool. It is a targeted sensitivity study, not a replacement
+for the eight-endpoint benchmark. No monotonic outcome is assumed.
+
+## Prespecified design
+
+- Endpoints: KSOL, HLM CLint, Caco-2 Permeability Efflux.
+- Seeds: 0–9. Both backends read the same split artifacts for every cell.
+- Split regimes: seeded, unstratified random partition; canonical RDKit
+  Bemis–Murcko scaffold groups assigned whole to test, validation, and train;
+  and the existing ECFP4/SVD64/MiniBatchKMeans cluster partition copied from
+  the locked benchmark. The random target is 20% test and 12% validation.
+  Whole-group partitions can deviate from those percentages; actual counts
+  are recorded for every cell. Acyclic molecules have empty Murcko scaffolds,
+  so each distinct canonical acyclic molecule is a separate group. Molecular
+  labels determine endpoint eligibility only, never partition assignment.
+- The cluster arm copies the existing locked train/validation/test membership
+  exactly. All arms reconstruct the same endpoint molecule population from
+  those locked artifacts. Each arm selects 200 initial labels uniformly without
+  replacement using seed `1_000_003 * experiment_seed + 190_001`, without
+  reading target values. New artifacts live in `outputs_splits_similarity/`.
+- The target-transform *family* remains endpoint-specific. For this study, its
+  fitted parameters come only from the 200 initially labeled molecules and
+  remain fixed through all rounds. The existing paper benchmark instead fitted
+  transforms on the full train pool; its results cannot be pooled with this
+  study. Both study backends use `--transform_fit_scope initial_labeled`.
+- MC-Dropout and Deep Ensemble use the existing paper-mode model, calibration,
+  and acquisition implementations. Ensemble size is 5. Methods are Random,
+  Epistemic Top-k, and Core-set; ten acquisition rounds of 48 molecules each.
+  Each method is compared with random acquisition on its *same* test set.
+- Primary outcome: the per-seed mean test RMSE over rounds 1–10 (area under the
+  learning curve divided by ten). Final-round RMSE is a second prespecified
+  outcome. MAE is supportive. For each endpoint/backend/method, compare the
+  AL-minus-random effect between split regimes, paired by seed. Report the
+  observed mean, 10,000 seed-bootstrap 95% interval, exact two-sided seed
+  sign-flip p-value, and BH q-value within separately defined
+  comparison/metric/summary families. Shaded learning curves show the 10th–90th
+  percentile of seeds, not a confidence interval.
+- Chemical-separation diagnostics use label-free ECFP4 Tanimoto similarity:
+  for every test molecule, the maximum similarity to the complete train pool;
+  summarize its median, 10th/90th percentiles, and fractions above 0.7, 0.8,
+  and 0.9. Also report the fraction of test scaffolds present in train and
+  validation. These diagnostics determine whether the three partitions
+  actually form the intended similarity gradient before interpreting AL effects.
+
+The split regimes change both chemical separation and the identity/size of the
+train and test sets. The paired comparison is the *difference in AL effect*
+between regimes, not a direct comparison of raw RMSE values on different tests.
+The design remains limited to one dataset, three endpoints, and one predictor
+architecture per uncertainty backend.
+
+The generated split diagnostics confirm the intended **ECFP similarity** order
+for every one of the 30 endpoint/seed combinations. Across seeds, the median
+test-to-nearest-train similarities are 0.765/0.705/0.568 for Efflux,
+0.770/0.714/0.595 for HLM CLint, and 0.775/0.728/0.598 for KSOL
+(random/scaffold/cluster). The scaffold arm has zero train/test Murcko-scaffold
+overlap by construction, while the cluster arm retains some scaffold overlap.
+The term “gradient” therefore refers to measured ECFP proximity, not strict
+scaffold overlap. Full cell-level diagnostics are in the ignored
+`analysis/similarity_study/chemical_overlap.csv`.
+
+## Prepared workflow
+
+The split-generation command below is safe to rerun: completed bundles are
+validated and reused; partial bundles cause an error. The 90 generated bundles
+are ignored by Git. They do not modify `outputs_splits_final/` or either
+paper-ready output root.
+
+```bash
+singularity exec -B "$PWD:/work" images/active-learning.sif \
+  env PYTHONNOUSERSITE=1 python /work/code/shared/make_similarity_splits.py \
+  --locked_root /work/outputs_splits_final \
+  --out_root /work/outputs_splits_similarity
+
+singularity exec -B "$PWD:/work" images/active-learning.sif \
+  env PYTHONNOUSERSITE=1 python /work/code/shared/similarity_diagnostics.py \
+  --split_root /work/outputs_splits_similarity \
+  --out_csv /work/analysis/similarity_study/chemical_overlap.csv
+```
+
+The prepared SLURM script is `slurm/similarity/run_cell.sbatch`. Its 180 array
+tasks cover 3 splits × 2 backends × 10 seeds × 3 endpoints, each with the three
+acquisition methods and eleven evaluations (rounds 0–10). Array throttle `%1`
+keeps one active task on the account. It refuses an existing nonempty output
+root. **No array has been submitted.** The full run requires explicit user
+authorization under `AGENTS.md`.
+
+Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
+HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
+schemas and the joint backend validator passed; `sbatch --test-only` accepted
+the array script. This checks wiring, not paper-mode CUDA runtime or results.
+
+After all 180 cells finish, validate schemas, complete round coverage,
+initial-label transform fitting, paired backend outputs, and random-acquisition
+identity for each split/seed/endpoint cell. Then run:
+
+```bash
+singularity exec -B "$PWD:/work" images/active-learning.sif \
+  env PYTHONNOUSERSITE=1 python /work/code/shared/validate_similarity_runs.py \
+  --run_root /work/out_similarity
+
+singularity exec -B "$PWD:/work" images/active-learning.sif \
+  env PYTHONNOUSERSITE=1 python /work/code/shared/similarity_analysis.py \
+  --run_root /work/out_similarity \
+  --out_dir /work/analysis/similarity_study
+```
+
+`similarity_analysis.py` requires complete rounds 0–10 for all cells and
+verifies test-set alignment across methods before calculating effects. Figures
+and machine-readable analysis files stay under the ignored analysis root.

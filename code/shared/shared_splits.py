@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Shared immutable split artifacts for the final ADMET benchmark.
 
-This module mirrors the existing MC-Dropout split semantics without importing
-the training scripts. It only builds and loads backend-neutral split files; it
-does not train models or run active learning.
+The default cluster path preserves the original benchmark split semantics.
+The additional random and scaffold paths support label-free sensitivity
+studies. This module only builds and loads backend-neutral split files.
 """
 
 from __future__ import annotations
@@ -103,24 +103,23 @@ def resolve_endpoint_specs(raw: str | None) -> list[EndpointSpec]:
 def _require_generation_deps():
     import numpy as np
     import pandas as pd
-    from datasets import load_dataset
     from rdkit import Chem, DataStructs
+    from rdkit.Chem.Scaffolds import MurckoScaffold
     from rdkit.Chem import rdFingerprintGenerator as rfg
     from sklearn.cluster import MiniBatchKMeans
     from sklearn.decomposition import TruncatedSVD
-    from sklearn.model_selection import StratifiedShuffleSplit, train_test_split
+    from sklearn.model_selection import StratifiedShuffleSplit
 
     return {
         "np": np,
         "pd": pd,
-        "load_dataset": load_dataset,
         "Chem": Chem,
         "DataStructs": DataStructs,
+        "MurckoScaffold": MurckoScaffold,
         "rfg": rfg,
         "MiniBatchKMeans": MiniBatchKMeans,
         "TruncatedSVD": TruncatedSVD,
         "StratifiedShuffleSplit": StratifiedShuffleSplit,
-        "train_test_split": train_test_split,
     }
 
 
@@ -146,7 +145,7 @@ def load_openadmet_dataframe():
 
     deps = _require_generation_deps()
     pd = deps["pd"]
-    load_dataset = deps["load_dataset"]
+    from datasets import load_dataset
     df_train = load_dataset(DATASET_TRAIN)["train"].to_pandas()
     df_teaser = load_dataset(DATASET_TEASER)["teaser"].to_pandas()
     return (
@@ -249,8 +248,29 @@ def build_cluster_labels_from_fps(fp_bits_matrix):
     return km.fit_predict(x_reduced).astype(np.int64), k, svd_dim_eff
 
 
+def bemis_murcko_groups(smiles):
+    """Group ring systems by canonical Bemis--Murcko scaffold, without labels.
+
+    Acyclic molecules have no Murcko scaffold; each distinct canonical molecule
+    receives its own group instead of placing all acyclic compounds together.
+    """
+
+    deps = _require_generation_deps()
+    Chem = deps["Chem"]
+    MurckoScaffold = deps["MurckoScaffold"]
+    keys = []
+    for smi in smiles:
+        mol = Chem.MolFromSmiles(str(smi))
+        if mol is None:
+            raise ValueError(f"Cannot make a scaffold from invalid SMILES {smi!r}")
+        scaffold = MurckoScaffold.MurckoScaffoldSmiles(mol=mol, includeChirality=False)
+        keys.append(scaffold or f"acyclic:{Chem.MolToSmiles(mol, canonical=True)}")
+    unique = {key: i for i, key in enumerate(sorted(set(keys)))}
+    return deps["np"].array([unique[key] for key in keys], dtype=deps["np"].int64), keys
+
+
 def group_split_indices(groups, n_test_target: int, n_val_target: int, seed: int):
-    """Assign whole fingerprint clusters to train, validation, and test splits."""
+    """Assign whole structural groups to train, validation, and test splits."""
 
     deps = _require_generation_deps()
     np = deps["np"]
@@ -337,6 +357,7 @@ def make_split_tables(
     split_mode: str = DEFAULT_SPLIT_MODE,
     acq_size: int = DEFAULT_ACQ_SIZE,
     max_rounds: int = DEFAULT_MAX_ROUNDS,
+    initialization_strategy: str = "target_stratified",
 ):
     """Construct train-pool, validation, test, initial-label, and metadata tables."""
 
@@ -344,7 +365,10 @@ def make_split_tables(
     np = deps["np"]
     pd = deps["pd"]
     StratifiedShuffleSplit = deps["StratifiedShuffleSplit"]
-    train_test_split = deps["train_test_split"]
+    if split_mode not in {"cluster", "scaffold", "random"}:
+        raise ValueError(f"Unsupported split_mode {split_mode!r}")
+    if initialization_strategy not in {"target_stratified", "uniform_random"}:
+        raise ValueError(f"Unsupported initialization_strategy {initialization_strategy!r}")
 
     target_col = find_endpoint_column(df, spec)
     endpoint_df = df.loc[~df[target_col].isna(), ["SMILES", target_col]].copy()
@@ -357,11 +381,22 @@ def make_split_tables(
     if n < 5:
         raise ValueError(f"Endpoint {spec.label} has too few labeled rows for splitting: {n}")
 
-    all_smiles = sorted(set(smiles.tolist()))
-    fp_matrix = np.stack([smiles_to_ecfp_bits(smi) for smi in all_smiles])
-    cluster_labels, cluster_count, svd_dim_eff = build_cluster_labels_from_fps(fp_matrix)
-    smiles_to_cluster = {smi: int(cluster_labels[i]) for i, smi in enumerate(all_smiles)}
-    groups = np.array([smiles_to_cluster.get(smi, -1) for smi in smiles], dtype=np.int64)
+    if "_locked_cluster_id" in df.columns:
+        groups = df.loc[~df[target_col].isna(), "_locked_cluster_id"].to_numpy(dtype=np.int64)
+        cluster_count = len(np.unique(groups))
+        svd_dim_eff = SVD_DIM
+        cluster_provenance = "locked_split_artifacts"
+    else:
+        all_smiles = sorted(set(smiles.tolist()))
+        fp_matrix = np.stack([smiles_to_ecfp_bits(smi) for smi in all_smiles])
+        cluster_labels, cluster_count, svd_dim_eff = build_cluster_labels_from_fps(fp_matrix)
+        smiles_to_cluster = {smi: int(cluster_labels[i]) for i, smi in enumerate(all_smiles)}
+        groups = np.array([smiles_to_cluster.get(smi, -1) for smi in smiles], dtype=np.int64)
+        cluster_provenance = "computed"
+    scaffold_groups = None
+    scaffold_keys = None
+    if split_mode == "scaffold":
+        scaffold_groups, scaffold_keys = bemis_murcko_groups(smiles)
 
     n_test = max(1, int(TEST_FRAC * n))
     n_val = max(1, int(VAL_FRAC * n))
@@ -372,53 +407,39 @@ def make_split_tables(
             actual_split_mode = "random"
         else:
             idx_train, idx_val, idx_test = idxs
+    elif split_mode == "scaffold":
+        idxs = group_split_indices(scaffold_groups, n_test_target=n_test, n_val_target=n_val, seed=seed)
+        if idxs is None:
+            raise ValueError(f"Cannot form three nonempty scaffold partitions for {spec.label}, seed={seed}")
+        idx_train, idx_val, idx_test = idxs
     if actual_split_mode == "random":
-        positions = np.arange(n)
-        try:
-            bins_all = regression_bins(labels, n_bins=12)
-            idx_temp, idx_test = train_test_split(
-                positions,
-                test_size=n_test,
-                random_state=int(seed),
-                stratify=bins_all,
-            )
-        except Exception:
-            idx_temp, idx_test = train_test_split(
-                positions,
-                test_size=n_test,
-                random_state=int(seed),
-                shuffle=True,
-            )
-        try:
-            bins_temp = regression_bins(labels[idx_temp], n_bins=12)
-            idx_train, idx_val = train_test_split(
-                idx_temp,
-                test_size=n_val,
-                random_state=int(seed),
-                stratify=bins_temp,
-            )
-        except Exception:
-            idx_train, idx_val = train_test_split(
-                idx_temp,
-                test_size=n_val,
-                random_state=int(seed),
-                shuffle=True,
-            )
+        # Deliberately ignore target values: stratifying on all endpoint labels
+        # would use held-out labels to decide the evaluation partition.
+        permuted = np.random.default_rng(int(seed)).permutation(n)
+        idx_test = permuted[:n_test]
+        idx_val = permuted[n_test:n_test + n_val]
+        idx_train = permuted[n_test + n_val:]
 
     train_smiles = smiles[idx_train]
     train_labels = labels[idx_train]
     train_source_idx = source_idx[idx_train]
     train_clusters = groups[idx_train]
     init_size = effective_initial_size(spec, len(train_smiles), acq_size, max_rounds)
-    try:
-        bins_train = regression_bins(train_labels, n_bins=12)
-        splitter = StratifiedShuffleSplit(n_splits=1, train_size=int(init_size), random_state=int(seed))
-        init_idx, pool_idx = next(splitter.split(np.arange(len(train_smiles)), bins_train))
-    except Exception:
+    if initialization_strategy == "uniform_random":
+        init_seed = int(seed) * 1_000_003 + 190_001
         all_idx = np.arange(len(train_smiles))
-        np.random.default_rng(int(seed)).shuffle(all_idx)
-        k = min(int(init_size), len(all_idx))
-        init_idx, pool_idx = all_idx[:k], all_idx[k:]
+        init_idx = np.random.default_rng(init_seed).choice(all_idx, size=init_size, replace=False)
+        pool_idx = all_idx[~np.isin(all_idx, init_idx)]
+    else:
+        try:
+            bins_train = regression_bins(train_labels, n_bins=12)
+            splitter = StratifiedShuffleSplit(n_splits=1, train_size=int(init_size), random_state=int(seed))
+            init_idx, pool_idx = next(splitter.split(np.arange(len(train_smiles)), bins_train))
+        except Exception:
+            all_idx = np.arange(len(train_smiles))
+            np.random.default_rng(int(seed)).shuffle(all_idx)
+            k = min(int(init_size), len(all_idx))
+            init_idx, pool_idx = all_idx[:k], all_idx[k:]
     if (
         spec.effective_initial_rule == "mgmb_reserved_pool"
         and len(pool_idx) == 0
@@ -479,6 +500,13 @@ def make_split_tables(
         "seed": int(seed),
         "split_mode": actual_split_mode,
         "requested_split_mode": split_mode,
+        "split_algorithm": {"random": "seeded_uniform_permutation", "scaffold": "bemis_murcko_whole_group", "cluster": "ecfp4_svd64_minibatchkmeans_whole_group"}[actual_split_mode],
+        "partition_uses_target_labels": False,
+        "initialization_strategy": initialization_strategy,
+        "initialization_uses_target_labels": initialization_strategy == "target_stratified",
+        "initialization_seed": int(seed) * 1_000_003 + 190_001 if initialization_strategy == "uniform_random" else int(seed),
+        "scaffold_group_count": len(set(scaffold_keys)) if scaffold_keys is not None else None,
+        "scaffold_acyclic_singleton_rule": split_mode == "scaffold",
         "task_type": TASK_TYPE,
         "fingerprint_type": FP_TYPE,
         "fingerprint_bits": FP_BITS,
@@ -489,6 +517,7 @@ def make_split_tables(
         "cluster_algorithm": CLUSTER_ALGORITHM,
         "cluster_seed": CLUSTER_SEED,
         "cluster_count": int(cluster_count),
+        "cluster_provenance": cluster_provenance,
         "cluster_min_k": CLUSTER_MIN_K,
         "cluster_max_k": CLUSTER_MAX_K,
         "cluster_scope": "endpoint_nonmissing_smiles",
@@ -594,11 +623,12 @@ def materialize_split_artifacts(
     out_root: str | os.PathLike[str] = FINAL_SPLIT_ROOT,
     split_mode: str = DEFAULT_SPLIT_MODE,
     overwrite: bool = False,
+    initialization_strategy: str = "target_stratified",
 ) -> list[dict[str, object]]:
     """Create or reuse split bundles for every requested endpoint and seed."""
 
-    if split_mode not in {"cluster", "random"}:
-        raise ValueError(f"Unsupported split_mode '{split_mode}'. Expected cluster or random.")
+    if split_mode not in {"cluster", "scaffold", "random"}:
+        raise ValueError(f"Unsupported split_mode '{split_mode}'. Expected cluster, scaffold, or random.")
     df = None
     rows: list[dict[str, object]] = []
     for spec in endpoints:
@@ -611,7 +641,8 @@ def materialize_split_artifacts(
             else:
                 if df is None:
                     df = load_openadmet_dataframe()
-                tables = make_split_tables(df, spec, int(seed), split_mode=split_mode)
+                tables = make_split_tables(df, spec, int(seed), split_mode=split_mode,
+                                           initialization_strategy=initialization_strategy)
                 paths = write_split_artifacts(
                     tables,
                     out_root=out_root,
@@ -644,7 +675,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--endpoints", default="all", help="Comma-separated endpoint labels, aliases, or 'all'.")
     parser.add_argument("--seeds", default=",".join(str(seed) for seed in DEFAULT_SEEDS))
-    parser.add_argument("--split_mode", default=DEFAULT_SPLIT_MODE, choices=["cluster", "random"])
+    parser.add_argument("--split_mode", default=DEFAULT_SPLIT_MODE, choices=["cluster", "scaffold", "random"])
+    parser.add_argument("--initialization_strategy", default="target_stratified",
+                        choices=["target_stratified", "uniform_random"])
     parser.add_argument("--out_root", default=FINAL_SPLIT_ROOT)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--list_endpoints", action="store_true")
@@ -668,6 +701,7 @@ def main(argv: list[str] | None = None) -> int:
         out_root=args.out_root,
         split_mode=args.split_mode,
         overwrite=bool(args.overwrite),
+        initialization_strategy=args.initialization_strategy,
     )
     for row in rows:
         print(
