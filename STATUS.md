@@ -392,7 +392,7 @@ wave  array_job  regime         backend         tasks   dependency
 
 Task 9 remains active but blocked pending recovery authorization. After all jobs complete: validate both regimes jointly, independently confirm random-acquisition identity for every matched round, run `initialization_ablation_analysis.py`, update manuscript/supplement if warranted, and only then mark Task 9 complete.
 
-### Task 10 — Run a distribution-shift sensitivity study (**ACTIVE — PREPARED, NOT SUBMITTED**)
+### Task 10 — Run a distribution-shift sensitivity study (**ACTIVE — SUBMITTED, AWAITING RESULTS**)
 
 Test whether acquisition effectiveness changes across:
 
@@ -410,7 +410,9 @@ Requirements:
 - Use separate split and output roots.
 - Analyze trends descriptively and with corrected seed-level inference; do not assume monotonicity.
 
-Estimated minimum compute is 40--50 GPU-hours plus split implementation and validation. Prepare scripts first and wait for explicit SLURM authorization.
+Estimated compute is approximately 70--100 GPU-hours across the 180 serialized tasks, based on prior runs of the same acquisition methods; queue wait is additional.
+
+Run status (2026-12-02; user explicitly authorized submission): submitted `sbatch slurm/similarity/run_cell.sbatch` as array job **3861** on account `cybermacs-users`, partition `openlab-queue`. It contains tasks `0-179%1`, with one seed/endpoint/split/backend cell per task and a 24-hour limit per task. Expected output root: ignored `out_similarity/`; SLURM logs: `logs/similarity/slurm/shift_gradient_3861_<task>.{out,err}`. At submission, the array was pending for resources. After it completes, run the validation and analysis commands in `TASK10_SIMILARITY_GRADIENT.md` before interpreting results.
 
 ### Task 11 — Add an alternative-architecture AL sensitivity study
 

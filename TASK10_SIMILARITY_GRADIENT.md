@@ -85,8 +85,9 @@ The prepared SLURM script is `slurm/similarity/run_cell.sbatch`. Its 180 array
 tasks cover 3 splits × 2 backends × 10 seeds × 3 endpoints, each with the three
 acquisition methods and eleven evaluations (rounds 0–10). Array throttle `%1`
 keeps one active task on the account. It refuses an existing nonempty output
-root. **No array has been submitted.** The full run requires explicit user
-authorization under `AGENTS.md`.
+root. The user authorized the full run on 2026-12-02; array job **3861** was
+submitted with `sbatch slurm/similarity/run_cell.sbatch` and was pending for
+resources at submission.
 
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
