@@ -233,7 +233,7 @@ ADMET, absorption, distribution, metabolism, excretion, and toxicity; AL, active
 Before a drug candidate can enter clinical trials, it must pass a battery of laboratory tests to determine its ADMET (absorption, distribution, metabolism, excretion, toxicity) profile~\cite{vandewaterbeemd2003}. Failures at this stage are both common and costly. Unfavorable pharmacokinetics and toxicity have historically accounted for a substantial share of clinical attrition and remain among the dominant non-efficacy reasons that candidates are abandoned after heavy investment~\cite{kola2004,waring2015}. Earlier characterization requires experimental measurements across many candidate compounds and endpoints, so assay capacity constrains which molecules can be characterized~\cite{Feinberg2019PotentialNet}. Choosing that measured subset is therefore a consequential design decision.
 
 % ADMET Prediction
-Predictive models are already load-bearing infrastructure in this workflow. Large pharmaceutical organizations maintain in-house ADMET platforms that serve predictions continuously and are retrained as new measurements accumulate~\cite{Goller2020}. Their sustained value depends on training data that keeps pace with the chemistry under exploration. A prospective industrial evaluation spanning 120 internal datasets and six \emph{in vitro} endpoints found that model rankings established retrospectively do not always survive contact with genuinely new compounds, and that relative performance drifts as project chemistry moves~\cite{Fang2023}. Recent ADMET benchmarking points in the same direction, reporting that data representation and evaluation design matter more than architectural sophistication, with standard cheminformatics representations remaining competitive against learned ones~\cite{Kamuntavicius2025}. A major practical constraint in this domain is which molecules carry reliable labels, in addition to model expressiveness~\cite{altaetran2017}.
+Predictive models are already load-bearing infrastructure in this workflow. An industrial case study describes an in-house ADMET prediction platform available to scientists across Bayer~\cite{Goller2020}. Their sustained value depends on training data that keeps pace with the chemistry under exploration. A separate industrial study evaluated 120 prospective data sets collected over 20 months across six \emph{in vitro} ADME endpoints; scheduled retraining generally improved prediction accuracy, and gradient-boosted trees and deep learning outperformed random forests in its comparisons~\cite{Fang2023}. A broader ADMET benchmark found strong performance from conventional RDKit descriptors and used cross-validation hypothesis tests to examine the effect of feature combinations~\cite{Kamuntavicius2025}. Limited labeled data remains a practical constraint for molecular prediction~\cite{altaetran2017}.
 
 % ML for ADMET & data challenges
 Machine learning offers a way to extend a limited set of measurements to unmeasured compounds~\cite{cherkasov2014}. The field has moved from hand-crafted descriptors paired with classical regressors such as random forests and support-vector machines~\cite{svetnik2003} and from circular fingerprints~\cite{rogers2010} to message-passing networks that learn task-specific representations directly from the molecular graph~\cite{gilmer2017,yang2019}. Random splits can place structurally similar analogues on both sides of the partition and therefore give an optimistic picture of transfer to new chemistry; Yang~\emph{et~al.} explicitly studied scaffold splitting as a proxy for that harder setting~\cite{yang2019}. Because medicinal chemistry series are assembled around recurring molecular frameworks~\cite{BemisMurcko1996}, evaluation under scaffold or temporal separation is important for assessing prospective performance~\cite{sheridan2013}. Reliable generalization to new chemotypes still requires chemically diverse training sets, which limited assay throughput makes difficult.
@@ -290,7 +290,7 @@ Two practical families dominate current work, and we adopt both as the study's u
 
 \subsection{Conformal Prediction}
 
-Mondrian conformal calibration~\cite{Vovk2003Mondrian,Angelopoulos2023Gentle} stratifies the calibration set on a grouping variable---here, binned predicted uncertainty. Under exchangeability, conformal methods can provide formal marginal coverage guarantees. In this benchmark, validation and test sets contain different held-out chemotype clusters, so that assumption need not apply. We therefore call the reported test intervals empirically calibrated intervals and evaluate their coverage empirically rather than claiming a formal guarantee under chemotype shift.
+Mondrian conformal calibration~\cite{Vovk2005Mondrian,Angelopoulos2023Gentle} stratifies the calibration set on a grouping variable---here, binned predicted uncertainty. Under exchangeability, conformal methods can provide formal marginal coverage guarantees. In this benchmark, validation and test sets contain different held-out chemotype clusters, so that assumption need not apply. We therefore call the reported test intervals empirically calibrated intervals and evaluate their coverage empirically rather than claiming a formal guarantee under chemotype shift.
 
 \subsection{Active Learning for ADMET}
 
@@ -1375,7 +1375,7 @@ Gal Y, Islam R, Ghahramani Z. Deep Bayesian active learning with image data. In:
 Scalia G, Grambow CA, Pernici B, Li YP, Green WH. Evaluating scalable uncertainty estimation methods for deep learning-based molecular property prediction. J Chem Inf Model. 2020;60(6):2697-2717. doi:10.1021/acs.jcim.9b00975.
 
 \bibitem{norinder2014}
-Norinder U, Carlsson L, Boyer S, Eklund M. Introducing conformal prediction in predictive modeling: a transparent and flexible alternative to applicability domain determination. J Chem Inf Model. 2014;54(6):1596-1603. doi:10.1021/ci5001202.
+Norinder U, Carlsson L, Boyer S, Eklund M. Introducing conformal prediction in predictive modeling: a transparent and flexible alternative to applicability domain determination. J Chem Inf Model. 2014;54(6):1596-1603. doi:10.1021/ci5001168.
 
 \bibitem{CortesCiriano2019}
 Cort\'{e}s-Ciriano I, Bender A.
@@ -1452,10 +1452,10 @@ Hirschfeld L, Swanson K, Yang K, Barzilay R, Coley CW.
 Uncertainty quantification using neural networks for molecular property prediction.
 J Chem Inf Model. 2020;60(8):3770-3780. doi:10.1021/acs.jcim.0c00502.
 
-\bibitem{Vovk2003Mondrian}
-Vovk V, Nouretdinov I, Gammerman A.
-Testing exchangeability on-line.
-In: Proceedings of the 20th International Conference on Machine Learning. 2003;768-775.
+\bibitem{Vovk2005Mondrian}
+Vovk V, Gammerman A, Shafer G.
+Algorithmic learning in a random world.
+New York: Springer; 2005. doi:10.1007/b106715.
 
 \bibitem{Angelopoulos2023Gentle}
 Angelopoulos AN, Bates S.
