@@ -62,7 +62,7 @@
 
 \section{Overview}
 
-This concise supplement documents a controlled stress test under strict chemotype-cluster extrapolation. Whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. It contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, representative learning curves, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report for the eight-endpoint, protocol-matched benchmark. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
+This concise supplement documents a controlled stress test under strict chemotype-cluster extrapolation. Whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. It contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report for the eight-endpoint, protocol-matched benchmark. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
 
 All results use the final validated paper-ready roots. No training, acquisition, split, calibration, or result-filtering inputs were changed to prepare these materials. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters here, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
 
@@ -83,7 +83,7 @@ Dataset & OpenADMET ExpansionRx & Independent regression per endpoint \\
 Paper endpoints & Eight validated endpoints & MGMB retained for audit only \\
 Split mode & Cluster & Shared immutable splits \\
 Seeds & 0--9 & Matched across backends \\
-Acquisition methods & Random plus six non-random methods & Batch size 48 \\
+Acquisition methods & Random plus six non-random methods & Batch size 48; BADGE and Core-set have backend-specific implementations \\
 Initial labeled size & 200 molecules & Target-informed 12-bin stratification within train pool \\
 Maximum rounds & 10 & MBPB seeds 0, 5, and 6 stop at round 9 \\
 Target coverage & 0.95 & Validation-only conformal calibration \\
@@ -177,7 +177,7 @@ Rather than reproduce the full set of near-duplicate metric panels, Figures~\ref
 
 \section{Paired Seed-Level Inference}
 
-The mean of the ten paired seed-level metric differences is the primary estimand. Bootstrap resampling estimates uncertainty over ten paired seed-level differences; $B=10{,}000$ controls Monte Carlo precision and does not increase the effective number of experimental replicates. Raw p-values are exact two-sided paired sign-flip tests. Benjamini--Hochberg (BH) correction is applied to prespecified families: 48 acquisition-versus-random RMSE tests separately per backend, a pooled 96-test RMSE sensitivity family, 48 tests separately per backend for each secondary metric, and 56 cross-backend tests per metric. Exact sign tests are retained as a sensitivity analysis in the machine-readable aggregate files. MBPB uses the final common round: seven seeds contribute round 10 and seeds 0, 5, and 6 contribute round 9.
+The mean of the ten paired seed-level metric differences is the primary estimand. Random-acquisition backend contrasts use identical selected molecules; non-random backend contrasts compare complete predictor--selection workflows. BADGE and Core-set also differ in selection implementation, so their cross-backend effects cannot be assigned solely to the uncertainty estimator. Bootstrap resampling estimates uncertainty over ten paired seed-level differences; $B=10{,}000$ controls Monte Carlo precision and does not increase the effective number of experimental replicates. Raw p-values are exact two-sided paired sign-flip tests. Benjamini--Hochberg (BH) correction is applied to prespecified families: 48 acquisition-versus-random RMSE tests separately per backend, a pooled 96-test RMSE sensitivity family, 48 tests separately per backend for each secondary metric, and 56 cross-backend tests per metric. Exact sign tests are retained as a sensitivity analysis in the machine-readable aggregate files. MBPB uses the final common round: seven seeds contribute round 10 and seeds 0, 5, and 6 contribute round 9.
 
 \begin{table}[H]
 \centering
@@ -216,7 +216,7 @@ AvgIntWidth & 56 & 46 & 10 & 9 & 3 \\
 \end{tabular}
 \end{table}
 
-For RMSE, the seven BH discoveries all favor Deep Ensemble: KSOL under Random, Epistemic, Noise-Aware, COVDROP, BADGE, and Core-set, plus NN-Cov on Caco-2 Papp A$\to$B. KSOL effects range from $-6.085$ to $-10.397$; their 95\% seed-bootstrap intervals exclude zero and their BH q-values are 0.0182, except COVDROP ($q=0.0469$). Papp NN-Cov has $\Delta=-0.447$, 95\% CI $[-0.770,-0.208]$, exact $p=0.0020$, and $q=0.0182$. These cross-backend findings concern predictor performance; they do not imply that non-random acquisition beats random.
+For RMSE, the seven BH discoveries all favor Deep Ensemble: KSOL under Random, Epistemic, Noise-Aware, COVDROP, BADGE, and Core-set, plus NN-Cov on Caco-2 Papp A$\to$B. KSOL effects range from $-6.085$ to $-10.397$; their 95\% seed-bootstrap intervals exclude zero and their BH q-values are 0.0182, except COVDROP ($q=0.0469$). Papp NN-Cov has $\Delta=-0.447$, 95\% CI $[-0.770,-0.208]$, exact $p=0.0020$, and $q=0.0182$. Only the random-acquisition contrast isolates predictor performance on identical selected molecules; the non-random contrasts compare complete predictor--selection workflows, with an additional algorithm difference for BADGE and Core-set. They do not imply that non-random acquisition beats random.
 
 \begin{figure}[H]
 \centering
@@ -265,7 +265,7 @@ The actionability analysis is post-hoc and descriptive. It uses test-set errors 
 \label{fig:supp_actionability}
 \end{figure}
 
-Table~\ref{tab:supp_backend_actionability} is the backend-split companion to Table~5 of the manuscript, which pools the two backends. It uses identical column definitions and the identical set of matched cells, split by backend, so that the backend-specific figures quoted in the Discussion are directly checkable. Deep Ensemble ranks high-error molecules better than MC Dropout on every uncertainty-quality column, yet its median acquisition outcome versus random is still slightly positive; this post-hoc association is consistent with, but does not causally establish, an uncertainty--actionability gap. Batch-composition losses are backend-invariant: both backends give up the same median cluster coverage ($-0.125$, about six of 48 molecules) and show the same tail enrichment ($+0.021$). The one column that differs sharply is aleatoric-fraction enrichment, which reflects the different epistemic-to-aleatoric variance scales of the two backends rather than a difference in what the acquisition functions select; it should not be compared across backends.
+Table~\ref{tab:supp_backend_actionability} is the backend-split companion to Table~5 of the manuscript, which pools the two backends. It uses identical column definitions and the identical set of matched cells, split by backend, so that the backend-specific figures quoted in the Discussion are directly checkable. Deep Ensemble ranks high-error molecules better than MC Dropout on every uncertainty-quality column, yet its median acquisition outcome versus random is still slightly positive; this post-hoc association is consistent with, but does not causally establish, an uncertainty--actionability gap. Batch-composition losses are backend-invariant: both backends give up the same median cluster coverage ($-0.125$, about six of 48 molecules) and show the same tail enrichment ($+0.021$). The one column that differs sharply is aleatoric-fraction enrichment, which may reflect both different epistemic-to-aleatoric variance scales and different molecules selected by the two backends; it should not be interpreted as an isolated uncertainty-estimator effect.
 
 \begin{table}[H]
 \centering
@@ -307,16 +307,16 @@ The comparison is protocol-matched, not compute-matched. MC Dropout trains one s
 
 \begin{table}[H]
 \centering
-\caption{Aggregate compute summary across the eight paper endpoints. Each figure is a per-acquisition-method total, pooled over eight endpoints, ten seeds, and all rounds; the wall-clock and per-round columns are the minimum--maximum across the seven acquisition methods. See the definitional notes below for exactly what each unit counts.}
+\caption{Aggregate compute summary across the eight paper endpoints. Trained-model and test-evaluation counts are per-method totals over eight endpoints, ten seeds, and all available rounds; wall-clock and per-round columns show the minimum--maximum across the seven acquisition methods. Acquisition-pass totals are omitted because the stored MC-Dropout metadata are budget-based proxies and inference passes score different numbers of molecules.}
 \label{tab:supp_compute_summary}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Backend & Trained models & Eval passes & Acquisition passes & Wall h range & Mean s/round \\
+Backend & Trained models & Eval passes & Wall h range & Mean s/round \\
 \midrule
-MC Dropout & 877 & 112{,}256 & 84{,}192\textsuperscript{\ddag} & 10.10--14.71 & 41.4--60.3 \\
-Deep Ensemble & 4{,}385 & 4{,}385 & 3{,}985 / 7{,}970\textsuperscript{\S} & 11.19--12.22 & 45.9--50.1 \\
+MC Dropout & 877 & 112{,}256 & 10.10--14.71 & 41.4--60.3 \\
+Deep Ensemble & 4{,}385 & 4{,}385 & 11.19--12.22 & 45.9--50.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -325,11 +325,7 @@ Deep Ensemble & 4{,}385 & 4{,}385 & 3{,}985 / 7{,}970\textsuperscript{\S} & 11.1
 
 \noindent\textbf{Evaluation passes.} MC Dropout requires $T_{\mathrm{test}}=128$ stochastic forward passes per trained model, giving $877\times 128=112{,}256$. Deep Ensemble requires one deterministic pass per member, so its evaluation-pass count coincides with its trained-model count at 4{,}385.
 
-\noindent\textbf{Acquisition passes, and why only Deep Ensemble spans two values.} Acquisition occurs in 10 of the 11 events per trajectory (the final round is evaluated but never acquires from), giving 797 acquisition events per method. Deep Ensemble scores the pool with its five members once per acquisition event, i.e.\ $797\times 5=3{,}985$ passes, for Epistemic Top-$k$, Noise-Aware, COVDROP, and NN-Cov. BADGE and Core-set require a second full pass per event to extract last-layer gradient embeddings and GNN embeddings respectively, so they cost $797\times 5\times 2=7{,}970$. The Deep Ensemble entry is thus two discrete values, not a continuous range: 3{,}985 for four methods and 7{,}970 for two. All six non-random MC Dropout methods instead share one $T_{\mathrm{acq}}=96$ shortlist-scoring budget and are recorded identically, which is why that entry is a single point value.
-
-\noindent\textsuperscript{\ddag}The MC Dropout acquisition figure is an upper bound. MC Dropout run metadata does not record a per-round acquisition-pass count, so the compute report applies the $T_{\mathrm{acq}}=96$ budget to every recorded event, including the final evaluation-only event. On the same 797-event basis used for Deep Ensemble the figure is $797\times 96=76{,}512$ shortlist passes, plus $797\times T_{\mathrm{screen}}=6{,}376$ cheap full-pool screening passes. Note also that the 96 refined passes score only the shortlist of $10\times k=480$ candidates, whereas each Deep Ensemble pass scores the full pool, so pass counts are not directly comparable in floating-point cost between backends.
-
-\noindent\textsuperscript{\S}3{,}985 for Epistemic Top-$k$, Noise-Aware, COVDROP, and NN-Cov; 7{,}970 for BADGE and Core-set.
+\noindent\textbf{Why acquisition-pass totals are omitted.} The retrospective MC-Dropout compute report derives acquisition counts from the configured $T_{\mathrm{acq}}=96$ budget rather than the method-specific inference path. Epistemic Top-$k$, Noise-Aware, and COVDROP use a screening pass and a 96-pass shortlist refinement; NN-Cov performs an additional 96-pass shortlist call to estimate aleatoric variance. BADGE and Core-set use screening and deterministic feature extraction without that 96-pass refinement. The report also applies the budget to the final evaluation-only event, which performs no acquisition. Deep Ensemble scores the full pool with five members for each non-random method; BADGE additionally extracts pool embeddings, and Core-set extracts both pool and labeled-set embeddings. These operations cover different numbers of molecules, so a sum of forward-pass calls would not be a comparable measure of computation. The wall-clock values above are measured from the completed runs and are the appropriate aggregate cost comparison.
 
 \section{Validation Index}
 

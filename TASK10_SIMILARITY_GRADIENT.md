@@ -31,6 +31,11 @@ for the eight-endpoint benchmark. No monotonic outcome is assumed.
   and acquisition implementations. Ensemble size is 5. Methods are Random,
   Epistemic Top-k, and Core-set; ten acquisition rounds of 48 molecules each.
   Each method is compared with random acquisition on its *same* test set.
+  The Core-set implementations differ across backends: MC Dropout weights
+  graph-embedding distance by epistemic variance, while Deep Ensemble uses
+  unweighted distance. Split effects must therefore be interpreted within
+  each backend; a cross-backend Core-set contrast does not isolate the
+  uncertainty estimator.
 - Primary outcome: the per-seed mean test RMSE over rounds 1–10 (area under the
   learning curve divided by ten). Final-round RMSE is a second prespecified
   outcome. MAE is supportive. For each endpoint/backend/method, compare the
