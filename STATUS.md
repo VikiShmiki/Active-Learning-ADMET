@@ -6,6 +6,15 @@ Revise the ADMET active-learning manuscript in response to the mentor's major-re
 
 The locked benchmark protocol and scientific invariants remain defined in `AGENTS.md`. The new sensitivity studies are protocol extensions and must use separate split/output/analysis roots; they must not overwrite or silently modify the validated benchmark artifacts.
 
+## User-Directed JCIM Review Response — IN PROGRESS 2026-12-03
+
+The user asked for a point-by-point review response and careful verification of disputed comments. This manuscript-only work supersedes the task queue while Task 10's GPU array is running; no running code or model artifacts were changed.
+
+- Corrected the prior-work characterization of Bailey, Masood, Yang, Yin, and Chen against their primary publications. The reviewer is right that the old two-strategy/two-endpoint generalization was false; the review's separate count of five datasets for Masood is not supported by Masood's paper, which reports Tox21 and ClinTox.
+- Clarified that the original benchmark fits target transforms on all training-pool labels, including not-yet-acquired labels, but not validation or test labels. This is retrospective pool-label leakage and remains a scientific limitation until a corrected eight-endpoint rerun. The ongoing similarity study uses initial-label-only fitting. Added per-seed power parameters and a seed-0 before/after distribution figure to the supplement.
+- Clarified the organizer blind-test distinction, fixed hyperparameters, batch-size choice, single-task rationale, descriptor choices, and NLL equation. Added acquisition-signal and mean-rank summaries. Qualified the released `covdrop` implementation as a greedy COVDROP-style variant rather than Bailey's exact optimizer. Replaced Figure 1's molecule icon and the ambiguous UMAP panel; regenerated the remaining KSOL cluster-size figure from locked split artifacts.
+- Wrote `jcim_review_response.tex` as a local, Git-excluded confidential response map. It distinguishes completed manuscript edits from open RF-AL, fusion/single-head, training-error, independent-dataset, policy-schedule, and original-transform-rerun experiments. It must not be published or submitted as a completed rebuttal while those points remain open.
+
 ## User-Directed Task 10 Similarity Gradient — ACTIVE 2026-12-02
 
 The user selected the random → Bemis–Murcko scaffold → strict cluster
@@ -34,7 +43,8 @@ queue order while Task 9 remains blocked.
   for reproduction of the original benchmark. This avoids fitting on labels
   of unacquired pool molecules in the new study.
 - Prepared `slurm/similarity/run_cell.sbatch` and seed-paired learning-curve,
-  final-round, and split-interaction analysis. No GPU array has been submitted.
+  final-round, and split-interaction analysis. The 180-task GPU array was
+  submitted as job 3861 on 2026-12-02; it is still running as of 2026-12-03.
   Full study completion requires all 180 model cells, backend joint validation,
   acquisition-identity checks, and the final statistical analysis.
 - A one-seed, one-endpoint, one-round CPU smoke for both backends passed on the

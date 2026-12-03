@@ -335,4 +335,35 @@ Deep Ensemble & 4{,}385 & 4{,}385 & 3{,}985 / 7{,}970\textsuperscript{\S} & 11.1
 
 Both backend roots passed schema validation and the joint backend validator. Shared split artifacts, paired bootstrap outputs, actionability diagnostics, compute summaries, and learning-curve data were regenerated from the validated paper-ready outputs. The full per-seed split audit, prediction/acquisition schemas, paired confidence intervals, learning-curve summaries, endpoint-by-method actionability diagnostics, and endpoint-by-method compute records are available in the accompanying analysis output directory. This separation keeps the print supplement within the requested length while preserving reproducibility.
 
+\section{Target-Transform Parameters}
+
+For the original benchmark, each power transform was fitted once on the complete endpoint-specific training pool for each seed; the values below were independently recomputed from the locked split artifacts with the same scikit-learn \texttt{PowerTransformer} implementation. No validation or test labels were used for fitting. Because some training-pool labels were not yet acquired in the simulated AL loop, this procedure has retrospective pool-label leakage. All Box--Cox shifts for the Efflux Ratio were zero. The separate similarity-gradient experiment fits transforms on the initial labeled set only and does not replace the original benchmark results.
+
+\begin{table}[H]
+\centering
+\caption{Fitted power-transform $\lambda$ by endpoint and seed in the original benchmark (rounded to three decimals). HLM CLint, MLM CLint, MPPB, and MBPB use Yeo--Johnson; Efflux uses Box--Cox.}
+\label{tab:supp_transform_lambdas}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Endpoint & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\midrule
+HLM CLint & -0.027 & -0.055 & -0.064 & -0.017 & -0.034 & -0.015 & -0.023 & -0.044 & -0.028 & -0.020 \\
+MLM CLint & 0.130 & 0.161 & 0.124 & 0.138 & 0.128 & 0.132 & 0.132 & 0.129 & 0.132 & 0.138 \\
+MPPB & 0.019 & -0.030 & -0.008 & 0.061 & 0.040 & -0.025 & 0.023 & 0.004 & 0.060 & 0.060 \\
+MBPB & -0.294 & -0.220 & -0.185 & -0.163 & -0.248 & -0.284 & -0.299 & -0.212 & -0.188 & -0.301 \\
+Efflux Ratio & -0.513 & -0.597 & -0.613 & -0.572 & -0.540 & -0.528 & -0.556 & -0.551 & -0.525 & -0.496 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\SuppFig[width=\textwidth,height=0.84\textheight,keepaspectratio]{target_transform_distributions.png}
+\caption{Raw (left) and standardized power-transformed (right) target distributions for seed 0, using only the original benchmark's training-pool rows for each transformed endpoint. The fitted $\lambda$ is shown in each transformed-panel title. These are descriptive distributions, not held-out performance estimates.}
+\label{fig:supp_transform_distributions}
+\end{figure}
+
 \end{document}

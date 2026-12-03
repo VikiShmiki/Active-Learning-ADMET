@@ -154,15 +154,12 @@
 \node[hdr] at (4.585,7.50) {Bayesian GNN\\+ Uncertainty};
 
 \begin{scope}[shift={(4.585,6.52)}]
-  \foreach \a in {0,60,...,300} \draw[hd2,line width=0.52pt] (\a:0.26)--(\a+60:0.26);
-  \draw[hd2!70,line width=0.45pt] ( 0.196, 0.010)--( 0.089, 0.194);
-  \draw[hd2!70,line width=0.45pt] (-0.089, 0.194)--(-0.196, 0.010);
-  \draw[hd2!70,line width=0.45pt] (-0.089,-0.167)--( 0.089,-0.167);
-  \draw[hd2,line width=0.52pt] ( 0.26,0)--( 0.455, 0.084);
-  \draw[hd2,line width=0.52pt] (-0.26,0)--(-0.455,-0.084);
-  \foreach \a in {0,60,...,300} \fill[hd2] (\a:0.26) circle (0.048);
-  \fill[hd2] ( 0.455, 0.084) circle (0.048);
-  \fill[hd2] (-0.455,-0.084) circle (0.048);
+  % Abstract molecular graph icon; it does not depict a named compound.
+  \draw[hd2,line width=0.52pt] (-0.36,0.00)--(-0.15,0.20)--(0.11,0.16)--(0.34,0.31);
+  \draw[hd2,line width=0.52pt] (-0.15,0.20)--(-0.02,-0.11)--(0.28,-0.17);
+  \draw[hd2,line width=0.52pt] (0.11,0.16)--(0.28,-0.17);
+  \foreach \x/\y in {-0.36/0.00,-0.15/0.20,0.11/0.16,0.34/0.31,-0.02/-0.11,0.28/-0.17}
+    \fill[hd2] (\x,\y) circle (0.053);
 \end{scope}
 
 \node[bx=hd2] at (4.585,5.54) {$4\times$ GINEConv\\$H=256$, GraphNorm};
