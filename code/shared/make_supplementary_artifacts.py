@@ -313,7 +313,7 @@ def plot_learning_curves(summary: pd.DataFrame, fig_dir: Path) -> list[Path]:
                         msub = sub[sub["method"] == method].sort_values("round")
                         if msub.empty:
                             continue
-                        x = msub["labeled_mean"].to_numpy(dtype=float)
+                        x = msub["round"].to_numpy(dtype=float)
                         y = msub[f"{metric}_mean"].to_numpy(dtype=float)
                         ystd = (
                             msub[f"{metric}_std"]
@@ -323,15 +323,14 @@ def plot_learning_curves(summary: pd.DataFrame, fig_dir: Path) -> list[Path]:
                         label = METHOD_LABELS.get(method, method)
                         color = METHOD_COLORS.get(method)
                         ax.plot(x, y, label=label, color=color, linewidth=1.25)
-                        if method != "random":
-                            ax.fill_between(
-                                x,
-                                y - ystd,
-                                y + ystd,
-                                color=color,
-                                alpha=0.08,
-                                linewidth=0,
-                            )
+                        ax.fill_between(
+                            x,
+                            y - ystd,
+                            y + ystd,
+                            color=color,
+                            alpha=0.08,
+                            linewidth=0,
+                        )
                     if metric == "PICP95":
                         ax.axhline(
                             DEFAULT_TARGET_COVERAGE,
@@ -355,7 +354,7 @@ def plot_learning_curves(summary: pd.DataFrame, fig_dir: Path) -> list[Path]:
                     )
                     ax.grid(alpha=0.25, linewidth=0.5)
                     if r == len(endpoints) - 1:
-                        ax.set_xlabel("Labeled molecules")
+                        ax.set_xlabel("Acquisition round")
                     if c == 0:
                         ax.set_ylabel(metric)
             handles, labels = axes[0, 0].get_legend_handles_labels()
