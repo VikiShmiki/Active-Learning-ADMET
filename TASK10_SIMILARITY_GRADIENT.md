@@ -94,6 +94,17 @@ root. The user authorized the full run on 2026-12-02; array job **3861** was
 submitted with `sbatch slurm/similarity/run_cell.sbatch` and was pending for
 resources at submission.
 
+Status check, 2026-12-05: array 3861 left the queue after tasks 0–134. All 135
+accounted tasks completed with exit 0 and produced the expected three method
+metric files per cell. Tasks 135–179 have neither accounting records nor
+outputs. The cluster now reports `SchedulerParameters=max_array_tasks=5`, so a
+45-task array override is rejected. With the original user authorization for
+the full run, array 4076 was submitted for task IDs 135–139 and dependent array
+4077 for 140–144. A third array was rejected by
+`QOSMaxSubmitJobPerUserLimit`; submit 145–179 in five-task chunks as quota
+frees, with dependencies to retain one active cell and no overlapping output
+roots. Do not analyze the study until all 180 cells pass validation.
+
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
 schemas and the joint backend validator passed; `sbatch --test-only` accepted
