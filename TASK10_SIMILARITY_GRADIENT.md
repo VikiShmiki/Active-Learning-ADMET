@@ -123,6 +123,32 @@ so a dependent array for 141–145 was rejected. Submit the remaining IDs in
 five-task chunks as quota frees. The cause of the two earlier array
 cancellations is still unknown.
 
+### SLURM interruption audit, 2026-12-06
+
+- The original submission command in the local session record was `sbatch
+  slurm/similarity/run_cell.sbatch`, and the committed script requested task
+  IDs `0-179%1`. Accounting retained successful task records only for 0–134;
+  the absent 135–179 were not an intended 135-task submission.
+- SLURM accounting transactions show root reducing `normal` QOS's
+  `max_submit_jobs_per_user` to 10 at 04:42:55 and five at 04:50:25 on Dec 5.
+  Task 134 completed at 05:36:16. The current controller also reports
+  `SchedulerParameters=max_array_tasks=5`, although its exact introduction
+  time is unavailable from the current configuration file.
+- On Dec 6, root changed association shares for many users, including this
+  user's association ID 51, at 04:52:25. The pending 4076/4077 tasks were
+  cancelled at 04:55:10. The site configuration file was rewritten at
+  05:01:37 and the SLURM controller restarted at 05:01:40.
+- These near-synchronous administrative changes strongly suggest cluster
+  maintenance or policy enforcement, not failure of the model jobs. The
+  accounting `kill_request_user` and administrator/system comments are blank;
+  the reason fields retain only `JobArrayTaskLimit` and `Dependency`. The
+  root-only controller log is needed to identify the exact cancellation
+  command and actor. SLURM `PrivateData` limits visibility of other users'
+  accounting records, so this audit cannot establish sitewide impact.
+- The five-task QOS and array limits explain the later submission rejections.
+  They do not by themselves prove why the already queued arrays were
+  cancelled. Array 4101 remains the active recovery attempt.
+
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
 schemas and the joint backend validator passed; `sbatch --test-only` accepted
