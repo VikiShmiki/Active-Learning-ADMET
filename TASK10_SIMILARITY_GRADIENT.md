@@ -105,6 +105,14 @@ the full run, array 4076 was submitted for task IDs 135–139 and dependent arra
 frees, with dependencies to retain one active cell and no overlapping output
 roots. Do not analyze the study until all 180 cells pass validation.
 
+Second status check, 2026-12-06: task 4076_135 completed successfully (34
+minutes), bringing the run to 136/180 cells. All 408 method metric files pass a
+basic check for rounds 0–10, expected label counts, and finite RMSE. At
+04:55:10, SLURM cancelled pending tasks 4076_136–139 and dependent array
+4077_140–144; the accounting record gives no explicit cause or administrator
+comment. No study job remains queued. The author was asked whether this was an
+intentional cancellation before further submissions; 44 cells remain.
+
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
 schemas and the joint backend validator passed; `sbatch --test-only` accepted
