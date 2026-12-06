@@ -113,6 +113,16 @@ basic check for rounds 0–10, expected label counts, and finite RMSE. At
 comment. No study job remains queued. The author was asked whether this was an
 intentional cancellation before further submissions; 44 cells remain.
 
+The author confirmed on 2026-12-06 that they did not cancel either array and
+asked to continue. Array **4101** now covers task IDs 136–140 on
+`cybermacs-queue`, with one active task and a four-hour limit per task; it was
+pending for resources at submission. This partition gave an earlier scheduler
+estimate than `openlab-queue`, and all completed study tasks have taken less
+than one hour. The `normal` QOS currently allows five submitted tasks per user,
+so a dependent array for 141–145 was rejected. Submit the remaining IDs in
+five-task chunks as quota frees. The cause of the two earlier array
+cancellations is still unknown.
+
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
 schemas and the joint backend validator passed; `sbatch --test-only` accepted
