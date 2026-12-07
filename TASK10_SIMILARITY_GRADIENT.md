@@ -147,7 +147,14 @@ cancellations is still unknown.
   accounting records, so this audit cannot establish sitewide impact.
 - The five-task QOS and array limits explain the later submission rejections.
   They do not by themselves prove why the already queued arrays were
-  cancelled. Array 4101 remains the active recovery attempt.
+  cancelled. Recovery continued through five-task arrays.
+
+Status check, 2026-12-07: all five tasks in array 4101 (136–140) completed
+successfully, bringing the study to 141/180 cells. The 423 method metric files
+all pass a basic round, label-count, and finite-RMSE check. Array **4133** was
+submitted on `cybermacs-queue` for task IDs 141–145 with `%1` throttle and
+four-hour per-task limit. IDs 146–179 remain to be queued as the current
+five-task QOS submission quota frees. No study-level analysis is yet valid.
 
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
