@@ -156,6 +156,21 @@ submitted on `cybermacs-queue` for task IDs 141–145 with `%1` throttle and
 four-hour per-task limit. IDs 146–179 remain to be queued as the current
 five-task QOS submission quota frees. No study-level analysis is yet valid.
 
+Status check, 2026-12-09: array 4133 completed all five cells (141–145) with
+exit 0. The study is 146/180 cells complete; all 438 method metric files pass
+round, label-count, and finite-RMSE checks. To fit the site's five submitted
+tasks per user while completing the original authorized run, added
+`slurm/similarity/run_remaining_groups.sbatch` and submitted recovery array
+**4293** on `cybermacs-queue`. Its five serial groups cover exactly IDs
+146–179 as 146–152, 153–159, 160–166, 167–173, and 174–179, with one group
+running at a time and a four-hour limit per group. Each invokes the existing
+single-cell script with its original cell ID. Prior completed Deep-Ensemble
+cells averaged 20–36 minutes by endpoint, with a 37.8-minute maximum; the
+seven-cell groups are projected at roughly three hours from those observations.
+`bash -n`, exact ID-coverage and empty-output-root checks, and
+`sbatch --test-only` passed before submission. Group runtime and completion
+still need to be observed; no study-level analysis is yet valid.
+
 Preflight completed: a one-seed/one-endpoint/one-round CPU smoke on scaffold
 HLM CLint passed for MC-Dropout and a two-member fast Deep Ensemble. Both
 schemas and the joint backend validator passed; `sbatch --test-only` accepted
