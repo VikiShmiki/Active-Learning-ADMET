@@ -1,0 +1,9 @@
+backend,kind,observed,expected,missing
+deep_ensemble,initial_acquisition,560,560,0
+deep_ensemble,metadata,6139,6160,21
+deep_ensemble,prediction,6139,6160,21
+deep_ensemble,selected_acquisition,5579,5600,21
+mc_dropout,initial_acquisition,560,560,0
+mc_dropout,metadata,6139,6160,21
+mc_dropout,prediction,6139,6160,21
+mc_dropout,selected_acquisition,5579,5600,21

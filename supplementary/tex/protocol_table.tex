@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Locked benchmark protocol.}
+\label{tab:supp_protocol}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Item & Value & Note \\
+\midrule
+Dataset & OpenADMET ExpansionRx & Independent regression per endpoint \\
+Paper endpoints & LogD, KSOL, HLM CLint, MLM CLint, Caco-2 Papp A->B, Caco-2 Permeability Efflux, MPPB, MBPB & MGMB excluded from paper-level claims \\
+Split mode & cluster & Shared immutable splits \\
+Seeds & 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 & Matched across backends \\
+Acquisition methods & Random, Epistemic Top-k, Noise-Aware, COVDROP, NN-Cov, BADGE, Core-set & Random plus six non-random methods \\
+Initial labeled size & 200 for every paper endpoint & Target-informed 12-bin train-pool label stratification; MGMB audit endpoint uses 64 \\
+Acquisition size & 48 & Per AL round \\
+Maximum rounds & 10 & MBPB seeds 0, 5, and 6 stop at round 9 \\
+Target coverage & 0.95 & Validation-only conformal calibration \\
+Conformal bins & 4 & minimum bin size 12 \\
+MC Dropout passes & acq=96; eval=128 & Dropout active at inference \\
+Deep Ensemble size & 5 & Deterministic eval() inference \\
+Shortlist multiplier & 10 & Used for expensive acquisition scoring \\
+\bottomrule
+\end{tabular}
+\end{table}

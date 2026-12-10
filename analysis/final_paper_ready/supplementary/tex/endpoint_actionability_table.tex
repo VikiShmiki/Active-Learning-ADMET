@@ -1,0 +1,48 @@
+\begin{landscape}
+{
+\tiny
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.12\linewidth}p{0.16\linewidth}p{0.17\linewidth}p{0.06\linewidth}p{0.10\linewidth}p{0.10\linewidth}p{0.10\linewidth}p{0.05\linewidth}p{0.05\linewidth}@{}}
+\caption{Endpoint-level actionability diagnostics. Labels are descriptive, not inferential tests.}\label{tab:supp_endpoint_actionability}\\
+\toprule
+Backend & Endpoint & Label & rho & Top-decile ratio & Next Delta RMSE & Final Delta RMSE & Wins & Losses \\
+\midrule
+\endfirsthead
+\caption[]{Endpoint-level actionability diagnostics. Labels are descriptive, not inferential tests. (continued)}\\
+\toprule
+Backend & Endpoint & Label & rho & Top-decile ratio & Next Delta RMSE & Final Delta RMSE & Wins & Losses \\
+\midrule
+\endhead
+\midrule
+\multicolumn{9}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Deep Ensemble & Caco-2 Papp A->B & actionable\_uncertainty & 0.186 & 1.104 & -0.004 & -0.012 & 0 & 0 \\
+Deep Ensemble & Caco-2 Permeability Efflux & actionable\_uncertainty & 0.062 & 1.431 & -0.001 & +0.024 & 0 & 0 \\
+Deep Ensemble & HLM CLint & good\_uncertainty\_poor\_acquisition & 0.123 & 1.406 & +0.131 & +0.664 & 0 & 0 \\
+Deep Ensemble & KSOL & actionable\_uncertainty & 0.176 & 1.116 & -0.056 & +0.379 & 0 & 0 \\
+Deep Ensemble & LogD & good\_uncertainty\_poor\_acquisition & 0.080 & 1.159 & +0.002 & +0.006 & 0 & 0 \\
+Deep Ensemble & MBPB & diversity\_limited & 0.052 & 0.945 & +0.009 & +0.091 & 0 & 0 \\
+Deep Ensemble & MLM CLint & good\_uncertainty\_poor\_acquisition & 0.059 & 1.295 & +0.730 & -5.995 & 0 & 0 \\
+Deep Ensemble & MPPB & diversity\_limited & -0.002 & 1.002 & +0.016 & +0.093 & 0 & 0 \\
+MC Dropout & Caco-2 Papp A->B & good\_uncertainty\_poor\_acquisition & 0.255 & 1.198 & +0.003 & -0.023 & 0 & 0 \\
+MC Dropout & Caco-2 Permeability Efflux & good\_uncertainty\_poor\_acquisition & 0.119 & 1.306 & +0.008 & +0.030 & 0 & 0 \\
+MC Dropout & HLM CLint & diversity\_limited & -0.048 & 1.292 & +0.163 & +1.270 & 0 & 0 \\
+MC Dropout & KSOL & actionable\_uncertainty & 0.174 & 1.134 & -0.201 & -1.914 & 0 & 0 \\
+MC Dropout & LogD & diversity\_limited & -0.019 & 0.943 & +0.002 & +0.027 & 0 & 0 \\
+MC Dropout & MBPB & diversity\_limited & 0.047 & 1.024 & +0.027 & +0.131 & 0 & 0 \\
+MC Dropout & MLM CLint & diversity\_limited & -0.062 & 1.129 & -0.160 & -3.379 & 0 & 0 \\
+MC Dropout & MPPB & diversity\_limited & 0.033 & 1.102 & -0.036 & -0.209 & 0 & 0 \\
+all\_backends & Caco-2 Papp A->B & good\_uncertainty\_poor\_acquisition & 0.214 & 1.156 & +0.001 & -0.017 & 0 & 0 \\
+all\_backends & Caco-2 Permeability Efflux & good\_uncertainty\_poor\_acquisition & 0.095 & 1.355 & +0.003 & +0.026 & 0 & 0 \\
+all\_backends & HLM CLint & diversity\_limited & 0.031 & 1.326 & +0.141 & +1.044 & 0 & 0 \\
+all\_backends & KSOL & actionable\_uncertainty & 0.175 & 1.127 & -0.120 & -0.452 & 0 & 0 \\
+all\_backends & LogD & diversity\_limited & 0.036 & 1.062 & +0.002 & +0.016 & 0 & 0 \\
+all\_backends & MBPB & diversity\_limited & 0.048 & 0.989 & +0.018 & +0.109 & 0 & 0 \\
+all\_backends & MLM CLint & diversity\_limited & 0.007 & 1.223 & +0.431 & -4.005 & 0 & 0 \\
+all\_backends & MPPB & diversity\_limited & 0.012 & 1.046 & -0.010 & -0.122 & 0 & 0 \\
+\end{longtable}
+}
+\end{landscape}

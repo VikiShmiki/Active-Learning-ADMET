@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Completeness audit for final matched outputs.}
+\label{tab:supp_completeness}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Backend & Output kind & Observed & Expected & Missing \\
+\midrule
+Deep Ensemble & initial acquisition & 560 & 560 & 0 \\
+Deep Ensemble & metadata & 6139 & 6160 & 21 \\
+Deep Ensemble & prediction & 6139 & 6160 & 21 \\
+Deep Ensemble & selected acquisition & 5579 & 5600 & 21 \\
+MC Dropout & initial acquisition & 560 & 560 & 0 \\
+MC Dropout & metadata & 6139 & 6160 & 21 \\
+MC Dropout & prediction & 6139 & 6160 & 21 \\
+MC Dropout & selected acquisition & 5579 & 5600 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}

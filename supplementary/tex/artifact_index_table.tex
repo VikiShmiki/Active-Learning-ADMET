@@ -1,0 +1,33 @@
+{
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.24\linewidth}p{0.34\linewidth}p{0.34\linewidth}@{}}
+\caption{Evidence and validation index.}\label{tab:supp_artifact_index}\\
+\toprule
+Record & Evidence/check & Purpose/status \\
+\midrule
+\endfirsthead
+\caption[]{Evidence and validation index. (continued)}\\
+\toprule
+Record & Evidence/check & Purpose/status \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+MC Dropout results & Final composite output set & Predictions, acquisitions, and metadata \\
+Deep Ensemble results & Final composite output set & Predictions, acquisitions, and metadata \\
+Shared splits & Locked cluster splits & Backend-neutral matching \\
+Paired analysis & 10 paired seeds; 10,000 seed-bootstrap resamples & Exact sign-flip p-values and BH-adjusted q-values \\
+Actionability diagnostics & Post-hoc diagnostic outputs & Descriptive endpoint and method patterns \\
+Compute diagnostics & Run metadata summaries & Protocol-matched compute reporting \\
+Fixed-data Random Forest & 80 matched endpoint--seed fits & Predictor-competitiveness check on random trajectories \\
+Supplementary figures & Regenerated figure set & Learning curves and diagnostics \\
+Supplementary tables & Regenerated table set & Split, completeness, bootstrap, and compute tables \\
+Schema validation & Both backend schemas passed & Rerun for this supplement \\
+Joint validation & Matched backend checks passed & Rerun for this supplement \\
+\end{longtable}
+}

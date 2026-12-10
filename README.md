@@ -1,6 +1,6 @@
 # ADMET Bayesian Active Learning
 
-This repository contains code and manuscript text for protocol-matched Bayesian active learning experiments on OpenADMET ExpansionRx regression endpoints. The paper-level benchmark is a controlled stress test under strict chemotype-cluster extrapolation: held-out test chemotypes are absent from the acquisition pool, so its findings should not be generalized to all ADMET active-learning regimes. Its contribution is to identify a boundary condition under which sophisticated acquisition does not justify its added complexity over a matched random baseline.
+This repository contains code, validated analysis outputs, and manuscript text for protocol-matched Bayesian active learning experiments on OpenADMET ExpansionRx regression endpoints. The paper-level eight-endpoint benchmark evaluates a strict chemotype-cluster split: held-out test chemotypes are absent from the acquisition pool, so its findings should not be generalized to all ADMET active-learning regimes. A separate three-endpoint study compares random, Bemis--Murcko scaffold, and strict-cluster partitions.
 
 The scientific comparison is between:
 
@@ -29,7 +29,19 @@ supplementary.tex
                  Standalone supplementary manuscript
 ```
 
-Generated outputs, logs, split artifacts, container images, and model checkpoints are intentionally ignored by git. They remain local unless explicitly archived elsewhere.
+The validated result snapshots are versioned for collaborators:
+
+```text
+analysis/final_paper_ready/   Original eight-endpoint tables, figures, paired inference, and diagnostics
+analysis/similarity_study/   Three-split learning curves, overlap diagnostics, and paired inference
+outputs_splits_final/        Locked benchmark train/validation/test and initial-set artifacts
+outputs_splits_similarity/   Random, scaffold, and cluster split artifacts for the sensitivity study
+supplementary/               Figure and table assets used by supplementary.tex
+```
+
+The root-level manuscript figures (`clusters.png`, `uncertainty_quality_vs_acquisition_gain.png`, and `batch_diversity_vs_next_gain.png`) are also versioned. The full per-round prediction trees (`out_*`), SLURM logs, container image, model checkpoints, and upload ZIP files remain on the HPC filesystem; they are too large or redundant for this repository. The confidential internal review-response draft is not published in this public repository.
+
+For the completed similarity study, all 180 model cells passed validation. None of the 36 prespecified primary split-interaction tests survived BH adjustment (minimum q = 0.650). Three within-split AL-versus-random tests did, but they do not establish a change in acquisition benefit across random, scaffold, and cluster partitions. A single capped inverse-Box--Cox Efflux prediction dominates one MC-Dropout random-split mean; see `TASK10_SIMILARITY_GRADIENT.md` and the supplement before interpreting that effect.
 
 `code/run_final_commands.sh` is a helper library, not a standalone launcher. Source it from a shell and call the function you need, for example `submit_final_chunk 0` or `validate_final_roots`. It has no hard-coded email recipient; set `MAIL_USER` only when SLURM notifications are desired.
 

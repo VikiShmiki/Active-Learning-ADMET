@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Matched missing outputs. Missing records are paired across backends.}
+\label{tab:supp_missing_rounds}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.20\linewidth}p{0.10\linewidth}p{0.05\linewidth}p{0.12\linewidth}p{0.22\linewidth}p{0.06\linewidth}@{}}
+\toprule
+Backend & Kind & Endpoint & Round & Seeds & Methods & Missing \\
+\midrule
+Deep Ensemble & metadata & MBPB & 10 & 0, 5, 6 & all 7 methods & 21 \\
+Deep Ensemble & prediction & MBPB & 10 & 0, 5, 6 & all 7 methods & 21 \\
+Deep Ensemble & selected acquisition & MBPB & 10 & 0, 5, 6 & all 7 methods & 21 \\
+MC Dropout & metadata & MBPB & 10 & 0, 5, 6 & all 7 methods & 21 \\
+MC Dropout & prediction & MBPB & 10 & 0, 5, 6 & all 7 methods & 21 \\
+MC Dropout & selected acquisition & MBPB & 10 & 0, 5, 6 & all 7 methods & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}

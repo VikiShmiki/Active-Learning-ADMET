@@ -1,0 +1,207 @@
+========================================================================
+COMPUTE-AWARE BENCHMARK REPORT
+========================================================================
+
+IMPORTANT: The primary comparison between backends is PROTOCOL-MATCHED, not compute-matched. Deep Ensemble (M members, deterministic inference) and MC-Dropout (1 model, stochastic passes) differ in per-round compute. Do not claim compute fairness or equivalence without running a separate compute-matched ablation and clearly labelling it as such.
+
+Compute counts are approximate. 'trained_models' = models trained/fine-tuned per round (M for Deep Ensemble, 1 for MC-Dropout). 'inference_passes_eval' = forward passes for test evaluation. 'inference_passes_acq' = forward passes for pool scoring (0 for random acquisition). Badge/coreset add extra embedding passes counted separately.
+
+========================================================================
+Backend: mc_dropout
+========================================================================
+  method=badge
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3497s total / 31.8s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3330s total / 30.3s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  5095s total / 46.3s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7180s total / 65.3s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6666s total / 60.6s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=10272  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  1947s total / 18.2s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6111s total / 55.6s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2522s total / 22.9s/round
+  method=batchbald
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  5517s total / 50.2s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  5331s total / 48.5s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7147s total / 65.0s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  9351s total / 85.0s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  8617s total / 78.3s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=10272  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2998s total / 28.0s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  8245s total / 75.0s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  4292s total / 39.0s/round
+  method=coreset
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3523s total / 32.0s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  5541s total / 50.4s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  5124s total / 46.6s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7264s total / 66.0s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6825s total / 62.0s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=10272  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  1943s total / 18.2s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6207s total / 56.4s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2494s total / 22.7s/round
+  method=covdrop
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  4589s total / 41.7s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7428s total / 67.5s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6127s total / 55.7s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  8270s total / 75.2s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7674s total / 69.8s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=10272  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2471s total / 23.1s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7206s total / 65.5s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3384s total / 30.8s/round
+  method=epistemic
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  4499s total / 40.9s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  13473s total / 122.5s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6102s total / 55.5s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  8329s total / 75.7s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7593s total / 69.0s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=10272  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2458s total / 23.0s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7137s total / 64.9s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3366s total / 30.6s/round
+  method=noiseaware
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  4520s total / 41.1s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  12633s total / 114.8s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6049s total / 55.0s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  8219s total / 74.7s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7587s total / 69.0s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=10272  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2433s total / 22.7s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7132s total / 64.8s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=10560  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3343s total / 30.4s/round
+  method=random
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  3423s total / 31.1s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  10317s total / 93.8s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  5179s total / 47.1s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  7224s total / 65.7s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6536s total / 59.4s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=107  inf_passes_eval=13696  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  1957s total / 18.3s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  6173s total / 56.1s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=110  inf_passes_eval=14080  inf_passes_acq=0  ensemble_size=0  mc_passes_eval=128  mc_passes_acq=96  2459s total / 22.4s/round
+
+========================================================================
+Backend: deep_ensemble
+========================================================================
+  method=badge
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4709s total / 42.8s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  8930s total / 81.2s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4420s total / 40.2s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  7247s total / 65.9s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  5549s total / 50.4s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=970  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3603s total / 33.7s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4768s total / 43.3s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4033s total / 36.7s/round
+  method=batchbald
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4636s total / 42.1s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  8788s total / 79.9s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4236s total / 38.5s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  6440s total / 58.5s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  5027s total / 45.7s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=485  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3514s total / 32.8s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4423s total / 40.2s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3901s total / 35.5s/round
+  method=coreset
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4803s total / 43.7s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  9242s total / 84.0s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4556s total / 41.4s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  7214s total / 65.6s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  5666s total / 51.5s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=970  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3624s total / 33.9s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4814s total / 43.8s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=1000  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4061s total / 36.9s/round
+  method=covdrop
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4584s total / 41.7s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  8731s total / 79.4s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4161s total / 37.8s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  6495s total / 59.0s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  5215s total / 47.4s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=485  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3538s total / 33.1s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4478s total / 40.7s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3849s total / 35.0s/round
+  method=epistemic
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4630s total / 42.1s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  8643s total / 78.6s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4224s total / 38.4s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  6572s total / 59.7s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  5068s total / 46.1s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=485  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3464s total / 32.4s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4482s total / 40.7s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3814s total / 34.7s/round
+  method=noiseaware
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4594s total / 41.8s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  8603s total / 78.2s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4205s total / 38.2s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  6751s total / 61.4s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  5023s total / 45.7s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=485  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3541s total / 33.1s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4514s total / 41.0s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=500  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3896s total / 35.4s/round
+  method=random
+    endpoint=Caco-2 Papp A->B  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4551s total / 41.4s/round
+    endpoint=Caco-2 Permeability Efflux  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  8559s total / 77.8s/round
+    endpoint=HLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4063s total / 36.9s/round
+    endpoint=KSOL  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  6688s total / 60.8s/round
+    endpoint=LogD  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4936s total / 44.9s/round
+    endpoint=MBPB  n_seeds=10  rounds_total=107  trained_models=535  inf_passes_eval=535  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3477s total / 32.5s/round
+    endpoint=MLM CLint  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  4246s total / 38.6s/round
+    endpoint=MPPB  n_seeds=10  rounds_total=110  trained_models=550  inf_passes_eval=550  inf_passes_acq=0  ensemble_size=5  mc_passes_eval=0  mc_passes_acq=0  3778s total / 34.3s/round
+
+========================================================================
+Cross-backend compute ratio (B / A per matched method+endpoint)
+========================================================================
+  endpoint=Caco-2 Papp A->B  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Papp A->B  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Papp A->B  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Papp A->B  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Papp A->B  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Papp A->B  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Papp A->B  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=Caco-2 Permeability Efflux  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=HLM CLint  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=KSOL  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=LogD  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MBPB  method=badge  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MBPB  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MBPB  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MBPB  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MBPB  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MBPB  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MBPB  method=random  trained_models_ratio=5.00x  (deep_ensemble=535  mc_dropout=107)
+  endpoint=MLM CLint  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MLM CLint  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MLM CLint  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MLM CLint  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MLM CLint  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MLM CLint  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MLM CLint  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=badge  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=batchbald  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=coreset  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=covdrop  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=epistemic  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=noiseaware  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+  endpoint=MPPB  method=random  trained_models_ratio=5.00x  (deep_ensemble=550  mc_dropout=110)
+
+NOTE: Ratio > 1.0 means the second backend trains/infers more models per round. This is expected when comparing M=5 Deep Ensemble to M=1 MC-Dropout. A ratio ≠ 1 does NOT imply the comparison is unfair — it reflects the different design of each backend.
+
+========================================================================
+END OF COMPUTE REPORT
+========================================================================

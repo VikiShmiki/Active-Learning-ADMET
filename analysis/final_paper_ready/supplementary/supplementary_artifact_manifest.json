@@ -1,0 +1,263 @@
+{
+  "source_roots": {
+    "mc_dropout": "out_mc_dropout_paper_ready",
+    "deep_ensemble": "out_ensemble_paper_ready",
+    "classical_rf": "out_classical_rf_fixed_data"
+  },
+  "supplementary_root": "analysis/final_paper_ready/supplementary",
+  "tables": {
+    "learning_curve_round_metrics": {
+      "rows": 12278,
+      "columns": [
+        "backend",
+        "split_mode",
+        "seed",
+        "endpoint",
+        "method",
+        "round",
+        "path",
+        "n_test",
+        "labeled",
+        "RMSE",
+        "MAE",
+        "PICP95",
+        "AvgIntWidth",
+        "NLL",
+        "ACE95"
+      ]
+    },
+    "learning_curve_summary": {
+      "rows": 1232,
+      "columns": [
+        "backend",
+        "endpoint",
+        "method",
+        "round",
+        "RMSE_mean",
+        "RMSE_std",
+        "RMSE_min",
+        "RMSE_max",
+        "MAE_mean",
+        "MAE_std",
+        "MAE_min",
+        "MAE_max",
+        "PICP95_mean",
+        "PICP95_std",
+        "PICP95_min",
+        "PICP95_max",
+        "AvgIntWidth_mean",
+        "AvgIntWidth_std",
+        "AvgIntWidth_min",
+        "AvgIntWidth_max",
+        "NLL_mean",
+        "NLL_std",
+        "NLL_min",
+        "NLL_max",
+        "ACE95_mean",
+        "ACE95_std",
+        "ACE95_min",
+        "ACE95_max",
+        "labeled_mean",
+        "labeled_min",
+        "labeled_max",
+        "n_seeds"
+      ]
+    },
+    "split_sizes": {
+      "rows": 90,
+      "columns": [
+        "endpoint",
+        "seed",
+        "included",
+        "train_pool_size",
+        "validation_size",
+        "test_size",
+        "initial_labeled_size",
+        "cluster_count",
+        "target_transform",
+        "calibration"
+      ]
+    },
+    "completeness_audit": {
+      "rows": 8,
+      "columns": [
+        "backend",
+        "kind",
+        "observed",
+        "expected",
+        "missing"
+      ]
+    },
+    "missing_expected_keys": {
+      "rows": 126,
+      "columns": [
+        "backend",
+        "endpoint",
+        "seed",
+        "method",
+        "round",
+        "kind"
+      ]
+    },
+    "missing_rounds_summary": {
+      "rows": 6,
+      "columns": [
+        "backend",
+        "kind",
+        "endpoint",
+        "round",
+        "seeds",
+        "methods",
+        "n_missing"
+      ]
+    },
+    "method_actionability_summary": {
+      "rows": 96,
+      "columns": [
+        "backend",
+        "endpoint",
+        "method",
+        "n_cells",
+        "median_pre_acq_epistemic_abs_error_spearman",
+        "median_pre_acq_top_decile_error_ratio",
+        "median_next_delta_rmse_vs_random",
+        "median_final_delta_rmse_vs_random",
+        "median_cluster_coverage_ratio_minus_random",
+        "median_tail_fraction_minus_random",
+        "median_aleatoric_fraction_mean_minus_random"
+      ]
+    },
+    "paired_seed_differences": {
+      "rows": 9120,
+      "columns": [
+        "comparison_type",
+        "backend",
+        "endpoint",
+        "baseline_method",
+        "compare_method",
+        "seed",
+        "round",
+        "round_label",
+        "baseline_labeled",
+        "compare_labeled",
+        "metric",
+        "metric_direction",
+        "better_if_negative_delta",
+        "baseline_value",
+        "compare_value",
+        "observed_delta",
+        "n_test",
+        "backend_base",
+        "backend_compare",
+        "method"
+      ]
+    },
+    "compute_by_method": {
+      "rows": 14,
+      "columns": [
+        "backend",
+        "method",
+        "endpoints",
+        "rounds_total",
+        "trained_models",
+        "eval_passes",
+        "acq_passes",
+        "wall_time_sec",
+        "mean_round_wall_time_sec",
+        "wall_time_hours"
+      ]
+    },
+    "compute_endpoint_method": {
+      "rows": 112,
+      "columns": [
+        "backend",
+        "endpoint",
+        "method",
+        "n_seeds",
+        "n_rounds_total",
+        "ensemble_size",
+        "mc_passes_acq",
+        "mc_passes_eval",
+        "total_trained_models",
+        "total_inference_passes_eval",
+        "total_inference_passes_acq",
+        "total_wall_time_sec",
+        "mean_round_wall_time_sec",
+        "wall_time_hours"
+      ]
+    },
+    "rf_metrics_by_endpoint_seed": {
+      "rows": 80,
+      "columns": [
+        "seed",
+        "endpoint",
+        "actual_round",
+        "labeled",
+        "rf_val_rmse",
+        "rf_val_mae",
+        "rf_test_rmse",
+        "rf_test_mae"
+      ]
+    },
+    "rf_vs_gnn_paired": {
+      "rows": 320,
+      "columns": [
+        "seed",
+        "endpoint",
+        "actual_round",
+        "labeled",
+        "gnn_backend",
+        "metric",
+        "rf_value",
+        "gnn_value",
+        "delta_rf_minus_gnn"
+      ]
+    },
+    "rf_vs_gnn_endpoint_summary": {
+      "rows": 32,
+      "columns": [
+        "comparison",
+        "gnn_backend",
+        "endpoint",
+        "metric",
+        "n_seeds",
+        "mean_delta_rf_minus_gnn",
+        "ci_low",
+        "ci_high",
+        "exact_sign_flip_pvalue",
+        "rf_better_seed_count",
+        "gnn_better_seed_count",
+        "actual_round_min",
+        "actual_round_max",
+        "hypothesis_family",
+        "family_size",
+        "bh_q_value",
+        "raw_significant",
+        "bh_significant"
+      ]
+    }
+  },
+  "figures": [
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_RMSE_part1.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_RMSE_part2.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_MAE_part1.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_MAE_part2.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_PICP95_part1.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_PICP95_part2.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_ACE95_part1.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_ACE95_part2.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_AvgIntWidth_part1.png",
+    "analysis/final_paper_ready/supplementary/figures/learning_curves_AvgIntWidth_part2.png",
+    "analysis/final_paper_ready/supplementary/figures/paired_seed_rmse_distributions_mc_dropout.png",
+    "analysis/final_paper_ready/supplementary/figures/paired_seed_rmse_distributions_deep_ensemble.png",
+    "analysis/final_paper_ready/supplementary/figures/batch_diversity_vs_next_gain.png",
+    "analysis/final_paper_ready/supplementary/figures/endpoint_actionability_quadrants.png",
+    "analysis/final_paper_ready/supplementary/figures/method_diagnostic_heatmap.png",
+    "analysis/final_paper_ready/supplementary/figures/uncertainty_quality_vs_acquisition_gain.png"
+  ],
+  "notes": [
+    "Learning curves were regenerated from raw per-round prediction CSVs.",
+    "MGMB is excluded from paper-level supplementary claims.",
+    "MBPB seeds 0, 5, and 6 use matched final common round 9 where round 10 is absent."
+  ]
+}

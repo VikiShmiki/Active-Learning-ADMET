@@ -1,0 +1,114 @@
+\begin{landscape}
+{
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.15\linewidth}p{0.04\linewidth}p{0.06\linewidth}p{0.08\linewidth}p{0.08\linewidth}p{0.06\linewidth}p{0.06\linewidth}p{0.06\linewidth}p{0.16\linewidth}p{0.15\linewidth}@{}}
+\caption{Per-endpoint and per-seed split sizes.}\label{tab:supp_split_sizes}\\
+\toprule
+Endpoint & Seed & Included & Train pool & Validation & Test & Initial & Clusters & Transform & Calibration \\
+\midrule
+\endfirsthead
+\caption[]{Per-endpoint and per-seed split sizes. (continued)}\\
+\toprule
+Endpoint & Seed & Included & Train pool & Validation & Test & Initial & Clusters & Transform & Calibration \\
+\midrule
+\endhead
+\midrule
+\multicolumn{10}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+MGMB & 0 & no & 134 & 43 & 45 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 1 & no & 135 & 41 & 46 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 2 & no & 125 & 34 & 63 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 3 & no & 130 & 42 & 50 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 4 & no & 140 & 31 & 51 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 5 & no & 149 & 27 & 46 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 6 & no & 144 & 30 & 48 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 7 & no & 137 & 38 & 47 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 8 & no & 146 & 30 & 46 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+MGMB & 9 & no & 139 & 38 & 45 & 64 & 14 & yeo\_johnson & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 0 & yes & 1416 & 286 & 455 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 1 & yes & 1412 & 288 & 457 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 2 & yes & 1414 & 289 & 454 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 3 & yes & 1428 & 280 & 449 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 4 & yes & 1403 & 289 & 465 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 5 & yes & 1441 & 281 & 435 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 6 & yes & 1433 & 279 & 445 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 7 & yes & 1440 & 282 & 435 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 8 & yes & 1397 & 296 & 464 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Papp A->B & 9 & yes & 1380 & 271 & 506 & 200 & 46 & identity & picp\_original\_mondrian \\
+Caco-2 Permeability Efflux & 0 & yes & 1379 & 331 & 451 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 1 & yes & 1335 & 314 & 512 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 2 & yes & 1346 & 312 & 503 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 3 & yes & 1443 & 274 & 444 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 4 & yes & 1418 & 283 & 460 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 5 & yes & 1417 & 300 & 444 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 6 & yes & 1457 & 262 & 442 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 7 & yes & 1436 & 274 & 451 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 8 & yes & 1446 & 268 & 447 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+Caco-2 Permeability Efflux & 9 & yes & 1445 & 271 & 445 & 200 & 46 & boxcox\_shift & ctau\_mondrian \\
+HLM CLint & 0 & yes & 2371 & 500 & 888 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 1 & yes & 2515 & 477 & 767 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 2 & yes & 2515 & 477 & 767 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 3 & yes & 2488 & 500 & 771 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 4 & yes & 2497 & 494 & 768 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 5 & yes & 2478 & 493 & 788 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 6 & yes & 2516 & 482 & 761 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 7 & yes & 2410 & 577 & 772 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 8 & yes & 2502 & 474 & 783 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+HLM CLint & 9 & yes & 2488 & 462 & 809 & 200 & 61 & yeo\_johnson & picp\_original\_mondrian \\
+KSOL & 0 & yes & 3307 & 748 & 1073 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 1 & yes & 3445 & 650 & 1033 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 2 & yes & 3451 & 647 & 1030 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 3 & yes & 3396 & 672 & 1060 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 4 & yes & 3238 & 673 & 1217 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 5 & yes & 3402 & 646 & 1080 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 6 & yes & 3416 & 672 & 1040 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 7 & yes & 3389 & 651 & 1088 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 8 & yes & 3437 & 645 & 1046 & 200 & 71 & identity & picp\_original\_mondrian \\
+KSOL & 9 & yes & 3376 & 640 & 1112 & 200 & 71 & identity & picp\_original\_mondrian \\
+LogD & 0 & yes & 3406 & 606 & 1027 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 1 & yes & 3395 & 622 & 1022 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 2 & yes & 3375 & 637 & 1027 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 3 & yes & 3276 & 638 & 1125 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 4 & yes & 3337 & 637 & 1065 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 5 & yes & 3378 & 626 & 1035 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 6 & yes & 3303 & 656 & 1080 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 7 & yes & 3328 & 638 & 1073 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 8 & yes & 3386 & 617 & 1036 & 200 & 70 & identity & picp\_original\_mondrian \\
+LogD & 9 & yes & 3303 & 690 & 1046 & 200 & 70 & identity & picp\_original\_mondrian \\
+MBPB & 0 & yes & 600 & 133 & 242 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 1 & yes & 637 & 129 & 209 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 2 & yes & 635 & 131 & 209 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 3 & yes & 642 & 134 & 199 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 4 & yes & 642 & 137 & 196 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 5 & yes & 614 & 124 & 237 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 6 & yes & 617 & 142 & 216 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 7 & yes & 644 & 122 & 209 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 8 & yes & 642 & 130 & 203 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MBPB & 9 & yes & 647 & 131 & 197 & 200 & 31 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 0 & yes & 2971 & 543 & 1008 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 1 & yes & 2852 & 614 & 1056 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 2 & yes & 2992 & 565 & 965 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 3 & yes & 2819 & 657 & 1046 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 4 & yes & 2997 & 561 & 964 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 5 & yes & 2996 & 578 & 948 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 6 & yes & 3047 & 569 & 906 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 7 & yes & 3045 & 566 & 911 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 8 & yes & 3019 & 548 & 955 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MLM CLint & 9 & yes & 2971 & 566 & 985 & 200 & 67 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 0 & yes & 848 & 160 & 294 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 1 & yes & 821 & 175 & 306 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 2 & yes & 869 & 169 & 264 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 3 & yes & 846 & 177 & 279 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 4 & yes & 811 & 176 & 315 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 5 & yes & 874 & 162 & 266 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 6 & yes & 864 & 168 & 270 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 7 & yes & 846 & 180 & 276 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 8 & yes & 866 & 175 & 261 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+MPPB & 9 & yes & 832 & 174 & 296 & 200 & 36 & yeo\_johnson & picp\_original\_mondrian \\
+\end{longtable}
+}
+\end{landscape}

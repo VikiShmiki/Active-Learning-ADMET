@@ -1,0 +1,7 @@
+backend,kind,endpoint,round,seeds,methods,n_missing
+deep_ensemble,metadata,MBPB,10,"0, 5, 6",all 7 methods,21
+deep_ensemble,prediction,MBPB,10,"0, 5, 6",all 7 methods,21
+deep_ensemble,selected_acquisition,MBPB,10,"0, 5, 6",all 7 methods,21
+mc_dropout,metadata,MBPB,10,"0, 5, 6",all 7 methods,21
+mc_dropout,prediction,MBPB,10,"0, 5, 6",all 7 methods,21
+mc_dropout,selected_acquisition,MBPB,10,"0, 5, 6",all 7 methods,21

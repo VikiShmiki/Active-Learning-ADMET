@@ -1,0 +1,31 @@
+{
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.14\linewidth}p{0.18\linewidth}p{0.08\linewidth}p{0.06\linewidth}p{0.13\linewidth}p{0.14\linewidth}p{0.18\linewidth}@{}}
+\caption{Endpoint settings and inclusion status.}\label{tab:supp_endpoint_protocol}\\
+\toprule
+Endpoint & Aliases & Units & Initial n & Target transform & Calibration & Status \\
+\midrule
+\endfirsthead
+\caption[]{Endpoint settings and inclusion status. (continued)}\\
+\toprule
+Endpoint & Aliases & Units & Initial n & Target transform & Calibration & Status \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+LogD & -- & --- & 200 & identity & picp\_original\_mondrian & included \\
+KSOL & -- & uM & 200 & identity & picp\_original\_mondrian & included \\
+HLM CLint & -- & mL/min/kg & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+MLM CLint & -- & mL/min/kg & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+Caco-2 Papp A->B & Caco-2 Papp A>B, Caco-2 Papp A to B, Caco-2 Permeability Papp A>B & 10\textasciicircum{}-6 cm/s & 200 & identity & picp\_original\_mondrian & included \\
+Caco-2 Permeability Efflux & Caco-2 Efflux Ratio, Caco-2 Permeability Efflux Ratio & --- & 200 & boxcox\_shift & ctau\_mondrian & included \\
+MPPB & -- & \% unbound & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+MBPB & -- & \% unbound & 200 & yeo\_johnson & picp\_original\_mondrian & included \\
+MGMB & -- & \% unbound & 200 & yeo\_johnson & picp\_original\_mondrian & excluded \\
+\end{longtable}
+}

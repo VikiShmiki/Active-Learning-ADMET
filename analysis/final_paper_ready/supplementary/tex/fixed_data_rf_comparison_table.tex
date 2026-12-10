@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\caption{Fixed-data Random Forest minus GNN effects on the matched final random-trajectory labeled sets. Negative $\Delta$ favors the Random Forest; positive $\Delta$ favors the indicated GNN. Reported q-values use BH correction within the prespecified 16-test metric family; exact paired sign-flip raw p-values are retained in the accompanying CSV.}
+\label{tab:supp_rf_fixed_data}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{MC Dropout GNN} & \multicolumn{4}{c}{Deep Ensemble GNN} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Endpoint & $\Delta$RMSE & q & $\Delta$MAE & q & $\Delta$RMSE & q & $\Delta$MAE & q \\
+\midrule
+LogD & +0.217 & 0.0045 & +0.188 & 0.0026 & +0.231 & 0.0045 & +0.202 & 0.0026 \\
+KSOL & -8.779 & 0.0045 & -2.188 & 0.4258 & +1.619 & 0.1853 & +4.894 & 0.0168 \\
+HLM CLint & -4.588 & 0.0045 & +7.428 & 0.0026 & -4.720 & 0.0104 & +7.603 & 0.0026 \\
+MLM CLint & -20.283 & 0.0573 & +70.904 & 0.0026 & -15.374 & 0.1010 & +78.296 & 0.0026 \\
+Caco-2 Papp A$\to$B & -0.648 & 0.0045 & -0.251 & 0.0446 & -0.381 & 0.0078 & -0.105 & 0.3229 \\
+Caco-2 Efflux Ratio & +0.075 & 0.7229 & +0.834 & 0.0026 & +0.019 & 0.8965 & +0.834 & 0.0026 \\
+MPPB & +1.695 & 0.0114 & +2.112 & 0.0026 & +2.043 & 0.0045 & +2.336 & 0.0026 \\
+MBPB & +0.715 & 0.0114 & +1.287 & 0.0026 & +0.824 & 0.0045 & +1.338 & 0.0026 \\
+\bottomrule
+\end{tabular}}
+\end{table}

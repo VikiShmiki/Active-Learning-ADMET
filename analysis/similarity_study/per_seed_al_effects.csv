@@ -1,0 +1,1441 @@
+split_mode,backend,endpoint,seed,metric,summary,compare_method,al_minus_random
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,-0.02272924477800764
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,-0.001029181902897136
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,-0.2198672714802683
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,-0.05518257609003818
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.04931784219620994
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.025491936195834786
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.1089375687790044
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-0.04222848612326757
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.006648247271003882
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.010751702088594328
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.06523591233109016
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.058177044931897015
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.127177649257459
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.04998765222848256
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.1213095734267764
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-0.022280164797731317
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.024998443376790247
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,-0.007625976153133207
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,-0.10916536842594038
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,-0.09390481053543809
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,-0.05694327239880481
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,-0.012010295531771575
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,-0.04888173728441281
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.01984459667760241
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-0.08760446138178324
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.01761140980483633
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.28353264028064906
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-0.05221883584872167
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.04047502391346858
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,-0.021482807034834517
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.0792263518225349
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.13761459521748343
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,-0.16929613965987889
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.04979347969199566
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,-0.8729552742872917
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,-0.21984839204124107
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.018302523732781184
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,-0.004415251170637902
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.0908364972109359
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.005457233199545719
+cluster,deep_ensemble,HLM CLint,0,MAE,final_round_10,epistemic,1.32403195402798
+cluster,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,0.1050915333590936
+cluster,deep_ensemble,HLM CLint,0,RMSE,final_round_10,epistemic,3.7281685446217097
+cluster,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,0.102623174751173
+cluster,deep_ensemble,HLM CLint,1,MAE,final_round_10,epistemic,1.3602187798965772
+cluster,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,-0.24358263959431525
+cluster,deep_ensemble,HLM CLint,1,RMSE,final_round_10,epistemic,-0.3862231799261622
+cluster,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,-1.1601082621679382
+cluster,deep_ensemble,HLM CLint,2,MAE,final_round_10,epistemic,0.47394967487466744
+cluster,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.099025182437181
+cluster,deep_ensemble,HLM CLint,2,RMSE,final_round_10,epistemic,0.18433213524548364
+cluster,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,2.6448304584835114
+cluster,deep_ensemble,HLM CLint,3,MAE,final_round_10,epistemic,0.7320563896494932
+cluster,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.7341822865984398
+cluster,deep_ensemble,HLM CLint,3,RMSE,final_round_10,epistemic,1.3619267696555966
+cluster,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,0.6261603069449393
+cluster,deep_ensemble,HLM CLint,4,MAE,final_round_10,epistemic,-0.31020273213858474
+cluster,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,-0.11597100998654497
+cluster,deep_ensemble,HLM CLint,4,RMSE,final_round_10,epistemic,-2.665330843301817
+cluster,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,-1.0351788977333598
+cluster,deep_ensemble,HLM CLint,5,MAE,final_round_10,epistemic,-0.34859480175899193
+cluster,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.08892587808077224
+cluster,deep_ensemble,HLM CLint,5,RMSE,final_round_10,epistemic,-1.4254534103260141
+cluster,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,-0.4405258582281135
+cluster,deep_ensemble,HLM CLint,6,MAE,final_round_10,epistemic,-1.9485489413521506
+cluster,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.997238470960248
+cluster,deep_ensemble,HLM CLint,6,RMSE,final_round_10,epistemic,-4.572807270713412
+cluster,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-2.7127352148293653
+cluster,deep_ensemble,HLM CLint,7,MAE,final_round_10,epistemic,0.2221564294805347
+cluster,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.5698315767378119
+cluster,deep_ensemble,HLM CLint,7,RMSE,final_round_10,epistemic,-2.61228212753781
+cluster,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,-0.185273098831658
+cluster,deep_ensemble,HLM CLint,8,MAE,final_round_10,epistemic,1.9099991266387235
+cluster,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.7603386232731495
+cluster,deep_ensemble,HLM CLint,8,RMSE,final_round_10,epistemic,-0.6761729419817328
+cluster,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,0.787784821174867
+cluster,deep_ensemble,HLM CLint,9,MAE,final_round_10,epistemic,2.019849740998417
+cluster,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,1.1080585452275145
+cluster,deep_ensemble,HLM CLint,9,RMSE,final_round_10,epistemic,2.992446546392671
+cluster,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,0.7952378532668831
+cluster,deep_ensemble,KSOL,0,MAE,final_round_10,epistemic,-4.458217550457249
+cluster,deep_ensemble,KSOL,0,MAE,rounds_1_to_10_mean,epistemic,-2.7121610563621346
+cluster,deep_ensemble,KSOL,0,RMSE,final_round_10,epistemic,-5.966233324306415
+cluster,deep_ensemble,KSOL,0,RMSE,rounds_1_to_10_mean,epistemic,-4.627276235648921
+cluster,deep_ensemble,KSOL,1,MAE,final_round_10,epistemic,1.3476887705711391
+cluster,deep_ensemble,KSOL,1,MAE,rounds_1_to_10_mean,epistemic,2.060306260588078
+cluster,deep_ensemble,KSOL,1,RMSE,final_round_10,epistemic,-3.8387651585667726
+cluster,deep_ensemble,KSOL,1,RMSE,rounds_1_to_10_mean,epistemic,0.038838035990892195
+cluster,deep_ensemble,KSOL,2,MAE,final_round_10,epistemic,4.3004008646844625
+cluster,deep_ensemble,KSOL,2,MAE,rounds_1_to_10_mean,epistemic,3.4442633874393493
+cluster,deep_ensemble,KSOL,2,RMSE,final_round_10,epistemic,-0.36146077081926364
+cluster,deep_ensemble,KSOL,2,RMSE,rounds_1_to_10_mean,epistemic,0.6947021112757739
+cluster,deep_ensemble,KSOL,3,MAE,final_round_10,epistemic,-0.2932904628537756
+cluster,deep_ensemble,KSOL,3,MAE,rounds_1_to_10_mean,epistemic,-1.7333699145047063
+cluster,deep_ensemble,KSOL,3,RMSE,final_round_10,epistemic,0.46444426386109683
+cluster,deep_ensemble,KSOL,3,RMSE,rounds_1_to_10_mean,epistemic,0.1666189475778026
+cluster,deep_ensemble,KSOL,4,MAE,final_round_10,epistemic,1.7030351273623836
+cluster,deep_ensemble,KSOL,4,MAE,rounds_1_to_10_mean,epistemic,2.116163208709949
+cluster,deep_ensemble,KSOL,4,RMSE,final_round_10,epistemic,-1.336445770410279
+cluster,deep_ensemble,KSOL,4,RMSE,rounds_1_to_10_mean,epistemic,0.9238542846383666
+cluster,deep_ensemble,KSOL,5,MAE,final_round_10,epistemic,-4.0455515204535715
+cluster,deep_ensemble,KSOL,5,MAE,rounds_1_to_10_mean,epistemic,1.0316834095142724
+cluster,deep_ensemble,KSOL,5,RMSE,final_round_10,epistemic,-5.728015688226577
+cluster,deep_ensemble,KSOL,5,RMSE,rounds_1_to_10_mean,epistemic,0.7400701208068057
+cluster,deep_ensemble,KSOL,6,MAE,final_round_10,epistemic,2.5922201772836644
+cluster,deep_ensemble,KSOL,6,MAE,rounds_1_to_10_mean,epistemic,2.437037222055295
+cluster,deep_ensemble,KSOL,6,RMSE,final_round_10,epistemic,3.031601599125352
+cluster,deep_ensemble,KSOL,6,RMSE,rounds_1_to_10_mean,epistemic,1.6288348563181927
+cluster,deep_ensemble,KSOL,7,MAE,final_round_10,epistemic,-3.122362922219679
+cluster,deep_ensemble,KSOL,7,MAE,rounds_1_to_10_mean,epistemic,-0.23172532025505177
+cluster,deep_ensemble,KSOL,7,RMSE,final_round_10,epistemic,-1.3067641646275376
+cluster,deep_ensemble,KSOL,7,RMSE,rounds_1_to_10_mean,epistemic,0.09130188379023707
+cluster,deep_ensemble,KSOL,8,MAE,final_round_10,epistemic,-3.324752965164933
+cluster,deep_ensemble,KSOL,8,MAE,rounds_1_to_10_mean,epistemic,-2.77239851592374
+cluster,deep_ensemble,KSOL,8,RMSE,final_round_10,epistemic,-4.644730890891722
+cluster,deep_ensemble,KSOL,8,RMSE,rounds_1_to_10_mean,epistemic,-2.500432323950335
+cluster,deep_ensemble,KSOL,9,MAE,final_round_10,epistemic,1.4404310926258859
+cluster,deep_ensemble,KSOL,9,MAE,rounds_1_to_10_mean,epistemic,0.2793704933056631
+cluster,deep_ensemble,KSOL,9,RMSE,final_round_10,epistemic,3.1897621198972246
+cluster,deep_ensemble,KSOL,9,RMSE,rounds_1_to_10_mean,epistemic,0.3368777954954112
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.16433693700650442
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.13012707508067933
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,0.705510181469208
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,0.3727598427931955
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.03694440439261193
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,0.01405387674473424
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.05609291322165966
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,0.028549952143102075
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.023019532846820123
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.011008286709481396
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.37048646710895916
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.11170962290740682
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.48955680695901904
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.10816679025249787
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.951796388909683
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,0.1644273358219035
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.09560123327915382
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.07427658429916861
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,-0.030816136753618384
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.023316245860697027
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,-0.011062729281022587
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,0.027592927480341256
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,0.12067506972104347
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,0.027743296648289117
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-0.2676309744740819
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.1814492157083456
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.6198870539003396
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-0.35089479041682026
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,0.021245898276215147
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,0.0030379657120003234
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.11942175138638422
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.05807439975473283
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,0.014749035320562598
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,0.044109076220604226
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,-0.08522200215713482
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,0.11249626804930202
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,0.04988478160969345
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,-0.02479825761475629
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.004343680687163953
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.09453287760163409
+cluster,mc_dropout,HLM CLint,0,MAE,final_round_10,epistemic,-0.2717552992750356
+cluster,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,-0.6128344923747235
+cluster,mc_dropout,HLM CLint,0,RMSE,final_round_10,epistemic,0.24127171191254604
+cluster,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,-1.276442317045749
+cluster,mc_dropout,HLM CLint,1,MAE,final_round_10,epistemic,0.8861153969017863
+cluster,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,0.7350334635819848
+cluster,mc_dropout,HLM CLint,1,RMSE,final_round_10,epistemic,1.9866975319704068
+cluster,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,1.6594139235808996
+cluster,mc_dropout,HLM CLint,2,MAE,final_round_10,epistemic,2.236236242954007
+cluster,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.86661769474442
+cluster,mc_dropout,HLM CLint,2,RMSE,final_round_10,epistemic,1.122176600043673
+cluster,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,2.4427925085905144
+cluster,mc_dropout,HLM CLint,3,MAE,final_round_10,epistemic,-0.9575991301548221
+cluster,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.5422068979562482
+cluster,mc_dropout,HLM CLint,3,RMSE,final_round_10,epistemic,1.8748070086595163
+cluster,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,0.9855052926626939
+cluster,mc_dropout,HLM CLint,4,MAE,final_round_10,epistemic,-0.9043843676649743
+cluster,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.20238311869108827
+cluster,mc_dropout,HLM CLint,4,RMSE,final_round_10,epistemic,-0.29198874973474176
+cluster,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.6953106969947669
+cluster,mc_dropout,HLM CLint,5,MAE,final_round_10,epistemic,-0.08628725252627589
+cluster,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,-0.32695533733625837
+cluster,mc_dropout,HLM CLint,5,RMSE,final_round_10,epistemic,0.4981978790527819
+cluster,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,-0.9572401612982446
+cluster,mc_dropout,HLM CLint,6,MAE,final_round_10,epistemic,-1.1768126857695194
+cluster,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.4278265030305306
+cluster,mc_dropout,HLM CLint,6,RMSE,final_round_10,epistemic,-1.5004801856059942
+cluster,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-1.7856453004806667
+cluster,mc_dropout,HLM CLint,7,MAE,final_round_10,epistemic,1.947050706647964
+cluster,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,2.4797002764648255
+cluster,mc_dropout,HLM CLint,7,RMSE,final_round_10,epistemic,7.3331954970076225
+cluster,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,3.8619495220959976
+cluster,mc_dropout,HLM CLint,8,MAE,final_round_10,epistemic,0.7321095368834136
+cluster,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.7723637202458775
+cluster,mc_dropout,HLM CLint,8,RMSE,final_round_10,epistemic,5.570506805604765
+cluster,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,3.5989543167863474
+cluster,mc_dropout,HLM CLint,9,MAE,final_round_10,epistemic,0.0912848974087197
+cluster,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,-0.021620388121540657
+cluster,mc_dropout,HLM CLint,9,RMSE,final_round_10,epistemic,2.345471513254523
+cluster,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,1.2232506389465527
+cluster,mc_dropout,KSOL,0,MAE,final_round_10,epistemic,-15.344946516593367
+cluster,mc_dropout,KSOL,0,MAE,rounds_1_to_10_mean,epistemic,-6.968051960314995
+cluster,mc_dropout,KSOL,0,RMSE,final_round_10,epistemic,-24.47839330932048
+cluster,mc_dropout,KSOL,0,RMSE,rounds_1_to_10_mean,epistemic,-10.794492834618836
+cluster,mc_dropout,KSOL,1,MAE,final_round_10,epistemic,-3.2576393563195722
+cluster,mc_dropout,KSOL,1,MAE,rounds_1_to_10_mean,epistemic,0.3201831692809236
+cluster,mc_dropout,KSOL,1,RMSE,final_round_10,epistemic,-2.530567320655962
+cluster,mc_dropout,KSOL,1,RMSE,rounds_1_to_10_mean,epistemic,-1.0709325849423124
+cluster,mc_dropout,KSOL,2,MAE,final_round_10,epistemic,1.2127377882281536
+cluster,mc_dropout,KSOL,2,MAE,rounds_1_to_10_mean,epistemic,1.9711962428416996
+cluster,mc_dropout,KSOL,2,RMSE,final_round_10,epistemic,-3.6248066783754496
+cluster,mc_dropout,KSOL,2,RMSE,rounds_1_to_10_mean,epistemic,3.602744506636853
+cluster,mc_dropout,KSOL,3,MAE,final_round_10,epistemic,-5.90023632121536
+cluster,mc_dropout,KSOL,3,MAE,rounds_1_to_10_mean,epistemic,-2.836021588019605
+cluster,mc_dropout,KSOL,3,RMSE,final_round_10,epistemic,-5.710711399692329
+cluster,mc_dropout,KSOL,3,RMSE,rounds_1_to_10_mean,epistemic,-3.1673489773538535
+cluster,mc_dropout,KSOL,4,MAE,final_round_10,epistemic,11.004039233418496
+cluster,mc_dropout,KSOL,4,MAE,rounds_1_to_10_mean,epistemic,8.583316413672534
+cluster,mc_dropout,KSOL,4,RMSE,final_round_10,epistemic,7.514722120912992
+cluster,mc_dropout,KSOL,4,RMSE,rounds_1_to_10_mean,epistemic,3.7585497546576505
+cluster,mc_dropout,KSOL,5,MAE,final_round_10,epistemic,-8.731355335359225
+cluster,mc_dropout,KSOL,5,MAE,rounds_1_to_10_mean,epistemic,-9.819269286966886
+cluster,mc_dropout,KSOL,5,RMSE,final_round_10,epistemic,-5.252406607787279
+cluster,mc_dropout,KSOL,5,RMSE,rounds_1_to_10_mean,epistemic,-5.8678789890183225
+cluster,mc_dropout,KSOL,6,MAE,final_round_10,epistemic,-3.0047365628755784
+cluster,mc_dropout,KSOL,6,MAE,rounds_1_to_10_mean,epistemic,0.18462049865721042
+cluster,mc_dropout,KSOL,6,RMSE,final_round_10,epistemic,-1.0100014943199085
+cluster,mc_dropout,KSOL,6,RMSE,rounds_1_to_10_mean,epistemic,-1.1018915319748288
+cluster,mc_dropout,KSOL,7,MAE,final_round_10,epistemic,-4.715740438526197
+cluster,mc_dropout,KSOL,7,MAE,rounds_1_to_10_mean,epistemic,-7.4818843273200315
+cluster,mc_dropout,KSOL,7,RMSE,final_round_10,epistemic,4.4668239018732265
+cluster,mc_dropout,KSOL,7,RMSE,rounds_1_to_10_mean,epistemic,0.4677681423328863
+cluster,mc_dropout,KSOL,8,MAE,final_round_10,epistemic,2.5197675779716633
+cluster,mc_dropout,KSOL,8,MAE,rounds_1_to_10_mean,epistemic,5.75667565216412
+cluster,mc_dropout,KSOL,8,RMSE,final_round_10,epistemic,-0.8753136458966111
+cluster,mc_dropout,KSOL,8,RMSE,rounds_1_to_10_mean,epistemic,2.6422545793617616
+cluster,mc_dropout,KSOL,9,MAE,final_round_10,epistemic,0.36097740886879137
+cluster,mc_dropout,KSOL,9,MAE,rounds_1_to_10_mean,epistemic,-1.5278885019425985
+cluster,mc_dropout,KSOL,9,RMSE,final_round_10,epistemic,-0.37215674947373145
+cluster,mc_dropout,KSOL,9,RMSE,rounds_1_to_10_mean,epistemic,-0.18994474863899313
+random,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,-0.16952616447424118
+random,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,-0.06629815476279655
+random,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,-0.4581655742987616
+random,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,-0.2841163591147122
+random,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.0716307933267073
+random,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.3005671348674568
+random,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.020041041284079242
+random,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-5.0544639619993
+random,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,0.16506355477037848
+random,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,0.03489018195274296
+random,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,1.2622304551777601
+random,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,0.3010562443159941
+random,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.09551037283106156
+random,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.07278546982686462
+random,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.04487487402307799
+random,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,0.7527482643746737
+random,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.031592248032144
+random,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.003952434630572821
+random,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.21429095735035553
+random,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.05252516638590876
+random,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,-0.12213108048709875
+random,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,-0.06022269365681643
+random,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,-0.33920717570120384
+random,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.23466054168408768
+random,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,0.022643529754146297
+random,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,0.04804588219685968
+random,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,0.37437399567865093
+random,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,0.21663438279096958
+random,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.10129125811919826
+random,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,0.024594011900519686
+random,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-1.147634738920826
+random,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.28306509222573606
+random,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,-0.050805610847169724
+random,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.06735785320450072
+random,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,-0.6060397524254002
+random,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,-1.2367152195458333
+random,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.11858486881793029
+random,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,0.03852570762736329
+random,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.5947626663892702
+random,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.004344515364454793
+random,deep_ensemble,HLM CLint,0,MAE,final_round_10,epistemic,1.5691260407506462
+random,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,0.79643590515618
+random,deep_ensemble,HLM CLint,0,RMSE,final_round_10,epistemic,0.7604249668992225
+random,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,1.3131443370277225
+random,deep_ensemble,HLM CLint,1,MAE,final_round_10,epistemic,-0.21263985941748587
+random,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,0.06301587166172595
+random,deep_ensemble,HLM CLint,1,RMSE,final_round_10,epistemic,-0.007260236898474659
+random,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,-0.35286228264010333
+random,deep_ensemble,HLM CLint,2,MAE,final_round_10,epistemic,0.3826449282005129
+random,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,0.5832193354365955
+random,deep_ensemble,HLM CLint,2,RMSE,final_round_10,epistemic,-1.094016178947939
+random,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,0.4406301755804378
+random,deep_ensemble,HLM CLint,3,MAE,final_round_10,epistemic,-0.2843774876604712
+random,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,-0.45503190778239855
+random,deep_ensemble,HLM CLint,3,RMSE,final_round_10,epistemic,-4.157782647828043
+random,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,-1.8179918041151524
+random,deep_ensemble,HLM CLint,4,MAE,final_round_10,epistemic,0.4479597233120529
+random,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.6649552403252628
+random,deep_ensemble,HLM CLint,4,RMSE,final_round_10,epistemic,-1.3225187210787084
+random,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.6164573151557562
+random,deep_ensemble,HLM CLint,5,MAE,final_round_10,epistemic,-0.07886849106943572
+random,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.5244726094115606
+random,deep_ensemble,HLM CLint,5,RMSE,final_round_10,epistemic,2.4904851560218475
+random,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,1.1974287115350535
+random,deep_ensemble,HLM CLint,6,MAE,final_round_10,epistemic,0.7343005285978563
+random,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,0.28348629466847797
+random,deep_ensemble,HLM CLint,6,RMSE,final_round_10,epistemic,-1.8848602157852241
+random,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-0.04763722715269125
+random,deep_ensemble,HLM CLint,7,MAE,final_round_10,epistemic,-0.1725836962015066
+random,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.17655103786623982
+random,deep_ensemble,HLM CLint,7,RMSE,final_round_10,epistemic,1.5609988211681838
+random,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,2.114220631571399
+random,deep_ensemble,HLM CLint,8,MAE,final_round_10,epistemic,0.18942260092224927
+random,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.6078814452379149
+random,deep_ensemble,HLM CLint,8,RMSE,final_round_10,epistemic,-0.9133034701869178
+random,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,1.0138378014003138
+random,deep_ensemble,HLM CLint,9,MAE,final_round_10,epistemic,-0.22278081595163002
+random,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,-0.3612646485495077
+random,deep_ensemble,HLM CLint,9,RMSE,final_round_10,epistemic,0.8981809842581328
+random,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,-1.6970095891968668
+random,deep_ensemble,KSOL,0,MAE,final_round_10,epistemic,6.734892149390248
+random,deep_ensemble,KSOL,0,MAE,rounds_1_to_10_mean,epistemic,4.829603403082132
+random,deep_ensemble,KSOL,0,RMSE,final_round_10,epistemic,1.2528187517369105
+random,deep_ensemble,KSOL,0,RMSE,rounds_1_to_10_mean,epistemic,1.1316289379690403
+random,deep_ensemble,KSOL,1,MAE,final_round_10,epistemic,0.9868984315453417
+random,deep_ensemble,KSOL,1,MAE,rounds_1_to_10_mean,epistemic,0.856019759313071
+random,deep_ensemble,KSOL,1,RMSE,final_round_10,epistemic,0.1033134756052192
+random,deep_ensemble,KSOL,1,RMSE,rounds_1_to_10_mean,epistemic,-0.12288812394194792
+random,deep_ensemble,KSOL,2,MAE,final_round_10,epistemic,4.473023961509156
+random,deep_ensemble,KSOL,2,MAE,rounds_1_to_10_mean,epistemic,1.731222015529724
+random,deep_ensemble,KSOL,2,RMSE,final_round_10,epistemic,1.1867902469390827
+random,deep_ensemble,KSOL,2,RMSE,rounds_1_to_10_mean,epistemic,0.9543853563702385
+random,deep_ensemble,KSOL,3,MAE,final_round_10,epistemic,1.901633288871949
+random,deep_ensemble,KSOL,3,MAE,rounds_1_to_10_mean,epistemic,1.623987060546881
+random,deep_ensemble,KSOL,3,RMSE,final_round_10,epistemic,3.0851628396143553
+random,deep_ensemble,KSOL,3,RMSE,rounds_1_to_10_mean,epistemic,1.6287401035739464
+random,deep_ensemble,KSOL,4,MAE,final_round_10,epistemic,-0.8916225181021389
+random,deep_ensemble,KSOL,4,MAE,rounds_1_to_10_mean,epistemic,0.7203857508336569
+random,deep_ensemble,KSOL,4,RMSE,final_round_10,epistemic,-2.0551061970494118
+random,deep_ensemble,KSOL,4,RMSE,rounds_1_to_10_mean,epistemic,-0.4277358279728247
+random,deep_ensemble,KSOL,5,MAE,final_round_10,epistemic,-0.8632885742187426
+random,deep_ensemble,KSOL,5,MAE,rounds_1_to_10_mean,epistemic,1.631727840367759
+random,deep_ensemble,KSOL,5,RMSE,final_round_10,epistemic,-1.8234006583110869
+random,deep_ensemble,KSOL,5,RMSE,rounds_1_to_10_mean,epistemic,-0.4553889956608259
+random,deep_ensemble,KSOL,6,MAE,final_round_10,epistemic,1.6349649390243854
+random,deep_ensemble,KSOL,6,MAE,rounds_1_to_10_mean,epistemic,0.5257508860518243
+random,deep_ensemble,KSOL,6,RMSE,final_round_10,epistemic,2.508430951853285
+random,deep_ensemble,KSOL,6,RMSE,rounds_1_to_10_mean,epistemic,1.5065691053526393
+random,deep_ensemble,KSOL,7,MAE,final_round_10,epistemic,3.2713574695121963
+random,deep_ensemble,KSOL,7,MAE,rounds_1_to_10_mean,epistemic,0.9161734375000066
+random,deep_ensemble,KSOL,7,RMSE,final_round_10,epistemic,1.3869932728213286
+random,deep_ensemble,KSOL,7,RMSE,rounds_1_to_10_mean,epistemic,-0.8689651962211258
+random,deep_ensemble,KSOL,8,MAE,final_round_10,epistemic,4.499837676257634
+random,deep_ensemble,KSOL,8,MAE,rounds_1_to_10_mean,epistemic,-0.06246116020388115
+random,deep_ensemble,KSOL,8,RMSE,final_round_10,epistemic,3.449296621055794
+random,deep_ensemble,KSOL,8,RMSE,rounds_1_to_10_mean,epistemic,0.47312207808590756
+random,deep_ensemble,KSOL,9,MAE,final_round_10,epistemic,-0.9662142959222422
+random,deep_ensemble,KSOL,9,MAE,rounds_1_to_10_mean,epistemic,-0.8588155690262909
+random,deep_ensemble,KSOL,9,RMSE,final_round_10,epistemic,-0.048642690804399535
+random,deep_ensemble,KSOL,9,RMSE,rounds_1_to_10_mean,epistemic,0.16841602145687773
+random,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.05391196986147184
+random,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.02063229201770511
+random,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,0.03347278676689669
+random,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,-0.041199550418982156
+random,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-2.51580061719833
+random,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.2366919418030058
+random,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-45.44502672492689
+random,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-4.377569118988534
+random,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,0.11834284911586712
+random,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,0.07642012945562549
+random,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,0.36957712916791596
+random,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,0.13115741799648628
+random,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,-3.8871410140683063
+random,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,-232.36676402058163
+random,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,-75.73319544586883
+random,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-4826.6151722502245
+random,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.07416489616820154
+random,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.05040487088356027
+random,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.23238748643780127
+random,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,-0.1379984551284874
+random,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,0.04172922771975873
+random,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,0.07002152439366727
+random,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,0.09318671504257914
+random,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,0.19788507345411332
+random,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-0.18241622792124268
+random,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.01280891376930171
+random,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.9501319899555636
+random,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-0.16360988388615105
+random,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.28173244056041247
+random,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,-0.0826917537355154
+random,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-3.2939997894033946
+random,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-1.318357641317049
+random,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,0.1801926610313913
+random,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.13443545140514734
+random,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,2.431013962829491
+random,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,-1.5884131792781488
+random,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.007279536878380011
+random,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,0.0013785115572577666
+random,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.030356395810986925
+random,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.04994144348518148
+random,mc_dropout,HLM CLint,0,MAE,final_round_10,epistemic,0.9626344710260142
+random,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,0.5056783214595839
+random,mc_dropout,HLM CLint,0,RMSE,final_round_10,epistemic,0.9282942711284932
+random,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,1.5039082022800727
+random,mc_dropout,HLM CLint,1,MAE,final_round_10,epistemic,-2.639573377549297
+random,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,-1.9569177469605776
+random,mc_dropout,HLM CLint,1,RMSE,final_round_10,epistemic,-5.137903076058393
+random,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,-2.6052773073351005
+random,mc_dropout,HLM CLint,2,MAE,final_round_10,epistemic,1.7804700979155683
+random,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.087813172530801
+random,mc_dropout,HLM CLint,2,RMSE,final_round_10,epistemic,6.121560787893571
+random,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,2.801735456482106
+random,mc_dropout,HLM CLint,3,MAE,final_round_10,epistemic,0.785746373343585
+random,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,-0.05342327992300966
+random,mc_dropout,HLM CLint,3,RMSE,final_round_10,epistemic,6.771313057442043
+random,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,4.014677456456184
+random,mc_dropout,HLM CLint,4,MAE,final_round_10,epistemic,0.7878030655778332
+random,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.4688906868284093
+random,mc_dropout,HLM CLint,4,RMSE,final_round_10,epistemic,-1.9350263253588906
+random,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,-0.05336781202674956
+random,mc_dropout,HLM CLint,5,MAE,final_round_10,epistemic,1.3512898206004635
+random,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.6691708262258373
+random,mc_dropout,HLM CLint,5,RMSE,final_round_10,epistemic,4.092793978363844
+random,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,2.1015518848551835
+random,mc_dropout,HLM CLint,6,MAE,final_round_10,epistemic,1.3427275486751498
+random,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,1.4047967982526615
+random,mc_dropout,HLM CLint,6,RMSE,final_round_10,epistemic,5.641042920437684
+random,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,3.45738064485073
+random,mc_dropout,HLM CLint,7,MAE,final_round_10,epistemic,0.08037611976989467
+random,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.2967897805131372
+random,mc_dropout,HLM CLint,7,RMSE,final_round_10,epistemic,0.1715935591299882
+random,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,-0.18935727842800532
+random,mc_dropout,HLM CLint,8,MAE,final_round_10,epistemic,1.194576897569462
+random,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,1.1992467533167357
+random,mc_dropout,HLM CLint,8,RMSE,final_round_10,epistemic,1.7177330370987818
+random,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,2.733404049967845
+random,mc_dropout,HLM CLint,9,MAE,final_round_10,epistemic,1.831224881667147
+random,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,1.0727484538497905
+random,mc_dropout,HLM CLint,9,RMSE,final_round_10,epistemic,11.6984071164417
+random,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,3.7937075237980906
+random,mc_dropout,KSOL,0,MAE,final_round_10,epistemic,-2.177549661775913
+random,mc_dropout,KSOL,0,MAE,rounds_1_to_10_mean,epistemic,2.1469336521055737
+random,mc_dropout,KSOL,0,RMSE,final_round_10,epistemic,-2.831233343143097
+random,mc_dropout,KSOL,0,RMSE,rounds_1_to_10_mean,epistemic,-0.06653384308815191
+random,mc_dropout,KSOL,1,MAE,final_round_10,epistemic,-2.6441944667188153
+random,mc_dropout,KSOL,1,MAE,rounds_1_to_10_mean,epistemic,-1.5892053644366513
+random,mc_dropout,KSOL,1,RMSE,final_round_10,epistemic,-3.687575806403615
+random,mc_dropout,KSOL,1,RMSE,rounds_1_to_10_mean,epistemic,-1.4672304810217298
+random,mc_dropout,KSOL,2,MAE,final_round_10,epistemic,-0.4479456295850781
+random,mc_dropout,KSOL,2,MAE,rounds_1_to_10_mean,epistemic,-1.41483208379978
+random,mc_dropout,KSOL,2,RMSE,final_round_10,epistemic,0.5341195672877888
+random,mc_dropout,KSOL,2,RMSE,rounds_1_to_10_mean,epistemic,0.7669225472422454
+random,mc_dropout,KSOL,3,MAE,final_round_10,epistemic,8.599171178250415
+random,mc_dropout,KSOL,3,MAE,rounds_1_to_10_mean,epistemic,2.2540879010815615
+random,mc_dropout,KSOL,3,RMSE,final_round_10,epistemic,4.436516985090634
+random,mc_dropout,KSOL,3,RMSE,rounds_1_to_10_mean,epistemic,1.984877867269887
+random,mc_dropout,KSOL,4,MAE,final_round_10,epistemic,-0.9489698939439819
+random,mc_dropout,KSOL,4,MAE,rounds_1_to_10_mean,epistemic,-0.923863189328614
+random,mc_dropout,KSOL,4,RMSE,final_round_10,epistemic,-3.4558899959775147
+random,mc_dropout,KSOL,4,RMSE,rounds_1_to_10_mean,epistemic,-2.466902298200452
+random,mc_dropout,KSOL,5,MAE,final_round_10,epistemic,-5.158644583976397
+random,mc_dropout,KSOL,5,MAE,rounds_1_to_10_mean,epistemic,-2.2961816423015193
+random,mc_dropout,KSOL,5,RMSE,final_round_10,epistemic,-1.9854564510309274
+random,mc_dropout,KSOL,5,RMSE,rounds_1_to_10_mean,epistemic,-0.7823012740965964
+random,mc_dropout,KSOL,6,MAE,final_round_10,epistemic,3.6855791372903894
+random,mc_dropout,KSOL,6,MAE,rounds_1_to_10_mean,epistemic,1.5268728527534279
+random,mc_dropout,KSOL,6,RMSE,final_round_10,epistemic,3.3947401327596083
+random,mc_dropout,KSOL,6,RMSE,rounds_1_to_10_mean,epistemic,1.7052513375865033
+random,mc_dropout,KSOL,7,MAE,final_round_10,epistemic,3.8788623776929114
+random,mc_dropout,KSOL,7,MAE,rounds_1_to_10_mean,epistemic,-0.5987713663389229
+random,mc_dropout,KSOL,7,RMSE,final_round_10,epistemic,2.583484606248348
+random,mc_dropout,KSOL,7,RMSE,rounds_1_to_10_mean,epistemic,-0.9346626487972713
+random,mc_dropout,KSOL,8,MAE,final_round_10,epistemic,5.828769886854232
+random,mc_dropout,KSOL,8,MAE,rounds_1_to_10_mean,epistemic,3.276450794420029
+random,mc_dropout,KSOL,8,RMSE,final_round_10,epistemic,3.0149498634206395
+random,mc_dropout,KSOL,8,RMSE,rounds_1_to_10_mean,epistemic,2.1767076639183927
+random,mc_dropout,KSOL,9,MAE,final_round_10,epistemic,-6.350665548217293
+random,mc_dropout,KSOL,9,MAE,rounds_1_to_10_mean,epistemic,-2.888671462867066
+random,mc_dropout,KSOL,9,RMSE,final_round_10,epistemic,-4.817842209624459
+random,mc_dropout,KSOL,9,RMSE,rounds_1_to_10_mean,epistemic,-1.7059360755582986
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,-0.003686619952236292
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.021594536687635557
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,-0.06610465925040465
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,0.01812451627731626
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.37940359734376505
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.33733709121034394
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-1.5519049597677697
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-1.3195712726543753
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,0.010931604164020836
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,0.01506576280633043
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,0.006096353271200172
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,0.08993268955760136
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.04252526719933192
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.013689762375685088
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.0988379341941581
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-0.01799098533617638
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,-0.011914938704926215
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.002118728274409065
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.11414566928483794
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.05810092759065277
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,0.0012413342210493283
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,0.008338901193899684
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,-0.07452046522739764
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.019613655703066613
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-0.7508841091671883
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.10446859450244217
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-10.049504794525527
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-1.2268019085547657
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.035672169105463336
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,0.008710819325915331
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.22301218449129223
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.010355111699514197
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,0.009113758291014795
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.018154261761491597
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,0.05521241385530207
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,0.0009735020152126239
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,0.05986604483814517
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,0.001453677585761426
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,0.15375926392529138
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.02931393788928993
+scaffold,deep_ensemble,HLM CLint,0,MAE,final_round_10,epistemic,0.1101557268694151
+scaffold,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,-0.247216722228373
+scaffold,deep_ensemble,HLM CLint,0,RMSE,final_round_10,epistemic,-0.042032278225718755
+scaffold,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,-0.9361060965837851
+scaffold,deep_ensemble,HLM CLint,1,MAE,final_round_10,epistemic,0.07039152304259488
+scaffold,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,0.1011184755404031
+scaffold,deep_ensemble,HLM CLint,1,RMSE,final_round_10,epistemic,0.9086714753183855
+scaffold,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,0.5531076665717336
+scaffold,deep_ensemble,HLM CLint,2,MAE,final_round_10,epistemic,-0.43325331066448314
+scaffold,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,-0.09604507435139453
+scaffold,deep_ensemble,HLM CLint,2,RMSE,final_round_10,epistemic,-0.4272421745827444
+scaffold,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,-0.25518334559399136
+scaffold,deep_ensemble,HLM CLint,3,MAE,final_round_10,epistemic,0.03891322366014549
+scaffold,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.32190794163033587
+scaffold,deep_ensemble,HLM CLint,3,RMSE,final_round_10,epistemic,-2.1495342366358727
+scaffold,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,-2.602822009415007
+scaffold,deep_ensemble,HLM CLint,4,MAE,final_round_10,epistemic,-0.6038317210087101
+scaffold,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,-0.0035761871941843992
+scaffold,deep_ensemble,HLM CLint,4,RMSE,final_round_10,epistemic,-3.9766735981596213
+scaffold,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,-0.9579370303357138
+scaffold,deep_ensemble,HLM CLint,5,MAE,final_round_10,epistemic,0.36608108242150195
+scaffold,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.5518479752706682
+scaffold,deep_ensemble,HLM CLint,5,RMSE,final_round_10,epistemic,2.518331784707044
+scaffold,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,3.0630283355318113
+scaffold,deep_ensemble,HLM CLint,6,MAE,final_round_10,epistemic,0.759065287576405
+scaffold,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,0.20827949107237487
+scaffold,deep_ensemble,HLM CLint,6,RMSE,final_round_10,epistemic,-0.6275390731783688
+scaffold,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-0.1910501295627398
+scaffold,deep_ensemble,HLM CLint,7,MAE,final_round_10,epistemic,0.06406577544393599
+scaffold,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.425944507725049
+scaffold,deep_ensemble,HLM CLint,7,RMSE,final_round_10,epistemic,-0.8941610259544461
+scaffold,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,-1.0303396106923088
+scaffold,deep_ensemble,HLM CLint,8,MAE,final_round_10,epistemic,0.0765089343097145
+scaffold,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,-0.0005585823324167905
+scaffold,deep_ensemble,HLM CLint,8,RMSE,final_round_10,epistemic,-1.9814623021667614
+scaffold,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,-1.456334416113151
+scaffold,deep_ensemble,HLM CLint,9,MAE,final_round_10,epistemic,0.05566820169061515
+scaffold,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,0.6875828075355486
+scaffold,deep_ensemble,HLM CLint,9,RMSE,final_round_10,epistemic,3.009834168659552
+scaffold,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,2.2121517159625057
+scaffold,deep_ensemble,KSOL,0,MAE,final_round_10,epistemic,4.87552288162513
+scaffold,deep_ensemble,KSOL,0,MAE,rounds_1_to_10_mean,epistemic,3.7860527873154695
+scaffold,deep_ensemble,KSOL,0,RMSE,final_round_10,epistemic,2.3763249938447615
+scaffold,deep_ensemble,KSOL,0,RMSE,rounds_1_to_10_mean,epistemic,3.665723637318976
+scaffold,deep_ensemble,KSOL,1,MAE,final_round_10,epistemic,-7.420111661585366
+scaffold,deep_ensemble,KSOL,1,MAE,rounds_1_to_10_mean,epistemic,-3.554263309832322
+scaffold,deep_ensemble,KSOL,1,RMSE,final_round_10,epistemic,-4.767046048118857
+scaffold,deep_ensemble,KSOL,1,RMSE,rounds_1_to_10_mean,epistemic,-3.189222117442668
+scaffold,deep_ensemble,KSOL,2,MAE,final_round_10,epistemic,2.642163026391003
+scaffold,deep_ensemble,KSOL,2,MAE,rounds_1_to_10_mean,epistemic,1.2141694085841976
+scaffold,deep_ensemble,KSOL,2,RMSE,final_round_10,epistemic,0.14633911164600022
+scaffold,deep_ensemble,KSOL,2,RMSE,rounds_1_to_10_mean,epistemic,-0.44857627776229947
+scaffold,deep_ensemble,KSOL,3,MAE,final_round_10,epistemic,0.16618283155486324
+scaffold,deep_ensemble,KSOL,3,MAE,rounds_1_to_10_mean,epistemic,4.0366641149009155
+scaffold,deep_ensemble,KSOL,3,RMSE,final_round_10,epistemic,-2.8150071090265385
+scaffold,deep_ensemble,KSOL,3,RMSE,rounds_1_to_10_mean,epistemic,0.9003444478489087
+scaffold,deep_ensemble,KSOL,4,MAE,final_round_10,epistemic,1.957881485317472
+scaffold,deep_ensemble,KSOL,4,MAE,rounds_1_to_10_mean,epistemic,0.5586533204612039
+scaffold,deep_ensemble,KSOL,4,RMSE,final_round_10,epistemic,2.152721293890579
+scaffold,deep_ensemble,KSOL,4,RMSE,rounds_1_to_10_mean,epistemic,-0.1028160319994953
+scaffold,deep_ensemble,KSOL,5,MAE,final_round_10,epistemic,6.473966607940056
+scaffold,deep_ensemble,KSOL,5,MAE,rounds_1_to_10_mean,epistemic,1.6517393053821934
+scaffold,deep_ensemble,KSOL,5,RMSE,final_round_10,epistemic,4.236343414792216
+scaffold,deep_ensemble,KSOL,5,RMSE,rounds_1_to_10_mean,epistemic,1.6906705466223144
+scaffold,deep_ensemble,KSOL,6,MAE,final_round_10,epistemic,-0.07447860501694947
+scaffold,deep_ensemble,KSOL,6,MAE,rounds_1_to_10_mean,epistemic,0.9782086676196968
+scaffold,deep_ensemble,KSOL,6,RMSE,final_round_10,epistemic,0.40845508465240243
+scaffold,deep_ensemble,KSOL,6,RMSE,rounds_1_to_10_mean,epistemic,0.6038193595619248
+scaffold,deep_ensemble,KSOL,7,MAE,final_round_10,epistemic,-1.2811295731707304
+scaffold,deep_ensemble,KSOL,7,MAE,rounds_1_to_10_mean,epistemic,-1.1581530868902377
+scaffold,deep_ensemble,KSOL,7,RMSE,final_round_10,epistemic,-1.6964134038172602
+scaffold,deep_ensemble,KSOL,7,RMSE,rounds_1_to_10_mean,epistemic,-1.1529412315322105
+scaffold,deep_ensemble,KSOL,8,MAE,final_round_10,epistemic,0.6032435213414828
+scaffold,deep_ensemble,KSOL,8,MAE,rounds_1_to_10_mean,epistemic,3.1306034536966365
+scaffold,deep_ensemble,KSOL,8,RMSE,final_round_10,epistemic,-1.9042515314873327
+scaffold,deep_ensemble,KSOL,8,RMSE,rounds_1_to_10_mean,epistemic,0.8988982052563586
+scaffold,deep_ensemble,KSOL,9,MAE,final_round_10,epistemic,1.9418849085365935
+scaffold,deep_ensemble,KSOL,9,MAE,rounds_1_to_10_mean,epistemic,2.604375762195133
+scaffold,deep_ensemble,KSOL,9,RMSE,final_round_10,epistemic,-1.0878449616625403
+scaffold,deep_ensemble,KSOL,9,RMSE,rounds_1_to_10_mean,epistemic,1.202633898071653
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,-0.4702759987266787
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,-0.015071668662300919
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,-2.7145104643366
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,-0.19073674295682252
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.05363792042111459
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.006737229015713719
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.28124474557266943
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-0.10367646629751093
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,0.0405725594684716
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.014753433902238378
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,0.2584269345774928
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,0.05770601243727391
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.07243424177600533
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.024145394251568586
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.1269435301484343
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,0.014070891186218404
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.011846247523264353
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,-0.0060906083137135525
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,-0.001254341332073139
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.09561982639117339
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,0.12897749895376043
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,0.02442142540014025
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,0.07246114418022209
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.00267366767294952
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-1.0446048734416138
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.13212766718517832
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-13.393002234696969
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-1.4878194261376887
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.11953156714760027
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,-0.02971103561812294
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.16130642771700998
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.04313315111018845
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,-0.05872625599543957
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.019063800239994766
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,0.1557769369227131
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,-0.031951353105498015
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.434466423348399
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,-0.08732114596015528
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-3.7426297737816476
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.5211995579891004
+scaffold,mc_dropout,HLM CLint,0,MAE,final_round_10,epistemic,1.089178825024831
+scaffold,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,1.2584294667527658
+scaffold,mc_dropout,HLM CLint,0,RMSE,final_round_10,epistemic,-1.9323142995793603
+scaffold,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,1.0293900600563575
+scaffold,mc_dropout,HLM CLint,1,MAE,final_round_10,epistemic,1.852668497797893
+scaffold,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,0.7568459103038094
+scaffold,mc_dropout,HLM CLint,1,RMSE,final_round_10,epistemic,-1.0079597658763646
+scaffold,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,0.09785904075208407
+scaffold,mc_dropout,HLM CLint,2,MAE,final_round_10,epistemic,-0.490147025435995
+scaffold,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,-0.056768699569758496
+scaffold,mc_dropout,HLM CLint,2,RMSE,final_round_10,epistemic,-0.8663614409884133
+scaffold,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,0.13650122701852752
+scaffold,mc_dropout,HLM CLint,3,MAE,final_round_10,epistemic,1.8774702507734276
+scaffold,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,1.310490262198833
+scaffold,mc_dropout,HLM CLint,3,RMSE,final_round_10,epistemic,1.7530639393347514
+scaffold,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,1.6268723686487903
+scaffold,mc_dropout,HLM CLint,4,MAE,final_round_10,epistemic,-1.7953029789409243
+scaffold,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,-1.249867071618418
+scaffold,mc_dropout,HLM CLint,4,RMSE,final_round_10,epistemic,-8.103565644813699
+scaffold,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,-3.9990817560804572
+scaffold,mc_dropout,HLM CLint,5,MAE,final_round_10,epistemic,-0.2680097561977348
+scaffold,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.04528555149249058
+scaffold,mc_dropout,HLM CLint,5,RMSE,final_round_10,epistemic,4.517113760015803
+scaffold,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,0.5140907535526367
+scaffold,mc_dropout,HLM CLint,6,MAE,final_round_10,epistemic,-0.589069117150359
+scaffold,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.5924480716463449
+scaffold,mc_dropout,HLM CLint,6,RMSE,final_round_10,epistemic,-4.45121317484994
+scaffold,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-1.2671250820409483
+scaffold,mc_dropout,HLM CLint,7,MAE,final_round_10,epistemic,0.9266642135899659
+scaffold,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.5574239048334206
+scaffold,mc_dropout,HLM CLint,7,RMSE,final_round_10,epistemic,1.9790815714363106
+scaffold,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,0.6183754121701242
+scaffold,mc_dropout,HLM CLint,8,MAE,final_round_10,epistemic,1.2242502798923809
+scaffold,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,1.9114539080200927
+scaffold,mc_dropout,HLM CLint,8,RMSE,final_round_10,epistemic,0.9001064921835678
+scaffold,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,2.488378537988666
+scaffold,mc_dropout,HLM CLint,9,MAE,final_round_10,epistemic,-0.20588954830518702
+scaffold,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,0.17315654001943415
+scaffold,mc_dropout,HLM CLint,9,RMSE,final_round_10,epistemic,-7.212666341029859
+scaffold,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,-1.0560503707439182
+scaffold,mc_dropout,KSOL,0,MAE,final_round_10,epistemic,-2.102315199963698
+scaffold,mc_dropout,KSOL,0,MAE,rounds_1_to_10_mean,epistemic,-0.3135311479005338
+scaffold,mc_dropout,KSOL,0,RMSE,final_round_10,epistemic,2.957150137083019
+scaffold,mc_dropout,KSOL,0,RMSE,rounds_1_to_10_mean,epistemic,0.7847139284628355
+scaffold,mc_dropout,KSOL,1,MAE,final_round_10,epistemic,-10.471547534721651
+scaffold,mc_dropout,KSOL,1,MAE,rounds_1_to_10_mean,epistemic,-4.389484437848907
+scaffold,mc_dropout,KSOL,1,RMSE,final_round_10,epistemic,-9.322635583608374
+scaffold,mc_dropout,KSOL,1,RMSE,rounds_1_to_10_mean,epistemic,-3.3690057185014695
+scaffold,mc_dropout,KSOL,2,MAE,final_round_10,epistemic,-3.111738044188428
+scaffold,mc_dropout,KSOL,2,MAE,rounds_1_to_10_mean,epistemic,1.3293772077723247
+scaffold,mc_dropout,KSOL,2,RMSE,final_round_10,epistemic,-5.697653533387609
+scaffold,mc_dropout,KSOL,2,RMSE,rounds_1_to_10_mean,epistemic,-1.2990127976682686
+scaffold,mc_dropout,KSOL,3,MAE,final_round_10,epistemic,4.318442344107282
+scaffold,mc_dropout,KSOL,3,MAE,rounds_1_to_10_mean,epistemic,4.902268340022417
+scaffold,mc_dropout,KSOL,3,RMSE,final_round_10,epistemic,4.464943715512305
+scaffold,mc_dropout,KSOL,3,RMSE,rounds_1_to_10_mean,epistemic,2.1093116750238607
+scaffold,mc_dropout,KSOL,4,MAE,final_round_10,epistemic,3.7679871387411055
+scaffold,mc_dropout,KSOL,4,MAE,rounds_1_to_10_mean,epistemic,3.595844375630193
+scaffold,mc_dropout,KSOL,4,RMSE,final_round_10,epistemic,0.3768417649870912
+scaffold,mc_dropout,KSOL,4,RMSE,rounds_1_to_10_mean,epistemic,-0.5920524717501081
+scaffold,mc_dropout,KSOL,5,MAE,final_round_10,epistemic,-8.022465293071477
+scaffold,mc_dropout,KSOL,5,MAE,rounds_1_to_10_mean,epistemic,-3.5219928707884094
+scaffold,mc_dropout,KSOL,5,RMSE,final_round_10,epistemic,-6.414926994079849
+scaffold,mc_dropout,KSOL,5,RMSE,rounds_1_to_10_mean,epistemic,-2.5406526719966678
+scaffold,mc_dropout,KSOL,6,MAE,final_round_10,epistemic,0.7403000784926377
+scaffold,mc_dropout,KSOL,6,MAE,rounds_1_to_10_mean,epistemic,0.22891637089054484
+scaffold,mc_dropout,KSOL,6,RMSE,final_round_10,epistemic,-0.06093485584304403
+scaffold,mc_dropout,KSOL,6,RMSE,rounds_1_to_10_mean,epistemic,-1.1899667563400556
+scaffold,mc_dropout,KSOL,7,MAE,final_round_10,epistemic,-3.331750436178069
+scaffold,mc_dropout,KSOL,7,MAE,rounds_1_to_10_mean,epistemic,-2.9699829799745032
+scaffold,mc_dropout,KSOL,7,RMSE,final_round_10,epistemic,-4.4021806441177915
+scaffold,mc_dropout,KSOL,7,RMSE,rounds_1_to_10_mean,epistemic,-3.940389080358969
+scaffold,mc_dropout,KSOL,8,MAE,final_round_10,epistemic,8.327543925410367
+scaffold,mc_dropout,KSOL,8,MAE,rounds_1_to_10_mean,epistemic,3.0479590592895534
+scaffold,mc_dropout,KSOL,8,RMSE,final_round_10,epistemic,6.255731560744309
+scaffold,mc_dropout,KSOL,8,RMSE,rounds_1_to_10_mean,epistemic,3.3128887182669615
+scaffold,mc_dropout,KSOL,9,MAE,final_round_10,epistemic,-1.42987840605943
+scaffold,mc_dropout,KSOL,9,MAE,rounds_1_to_10_mean,epistemic,1.9755944907583967
+scaffold,mc_dropout,KSOL,9,RMSE,final_round_10,epistemic,-4.15009303015357
+scaffold,mc_dropout,KSOL,9,RMSE,rounds_1_to_10_mean,epistemic,-1.5031177960701427
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.05028498008737081
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.007272044706883918
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-0.2364535472155147
+cluster,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,-0.020861332005509325
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.07702194431357356
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.03797197046381107
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.04975472478099352
+cluster,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.03828837082286629
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.02685450696526681
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.009445538391662733
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.19743230789535993
+cluster,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.07854785955355403
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.2747615370023624
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,0.04244601293203676
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.5323739958074487
+cluster,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.01351882337745991
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.029070861167613593
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,-0.003408979256779743
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.08400909268829615
+cluster,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.07229674719395796
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.012692689201052598
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.007403639673765561
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,-0.034144433699502486
+cluster,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.02459972682860645
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.13022204632246837
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,-0.06010275742185156
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-0.3039990356327724
+cluster,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-0.07452604262722673
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.027427367014085657
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,-0.023147822640699145
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.07188461076969066
+cluster,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.12039547962702457
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.002906645386813178
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.02023993467994245
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,-0.13491228478769202
+cluster,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.04334943010035097
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.00021123542234957604
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,0.00395384004557342
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.134128794178765
+cluster,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.04115209416982246
+cluster,deep_ensemble,HLM CLint,0,MAE,final_round_10,coreset,1.193658394672731
+cluster,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-0.04295608996317668
+cluster,deep_ensemble,HLM CLint,0,RMSE,final_round_10,coreset,3.823542721548094
+cluster,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.5497868425038916
+cluster,deep_ensemble,HLM CLint,1,MAE,final_round_10,coreset,0.6030506378879466
+cluster,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,0.06857790419960708
+cluster,deep_ensemble,HLM CLint,1,RMSE,final_round_10,coreset,1.1335040535161056
+cluster,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.32270808857279576
+cluster,deep_ensemble,HLM CLint,2,MAE,final_round_10,coreset,1.3182681129320315
+cluster,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,1.3770233182112435
+cluster,deep_ensemble,HLM CLint,2,RMSE,final_round_10,coreset,1.8891296517731746
+cluster,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,2.651486994443843
+cluster,deep_ensemble,HLM CLint,3,MAE,final_round_10,coreset,0.991625639927058
+cluster,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.8342518505157699
+cluster,deep_ensemble,HLM CLint,3,RMSE,final_round_10,coreset,1.0854637885351508
+cluster,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,0.6298902582423693
+cluster,deep_ensemble,HLM CLint,4,MAE,final_round_10,coreset,0.1302069027900501
+cluster,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.5438696148093385
+cluster,deep_ensemble,HLM CLint,4,RMSE,final_round_10,coreset,-3.3790799954102653
+cluster,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-0.9573227646212814
+cluster,deep_ensemble,HLM CLint,5,MAE,final_round_10,coreset,0.9002103833659731
+cluster,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.2040679226268196
+cluster,deep_ensemble,HLM CLint,5,RMSE,final_round_10,coreset,-3.125720528670996
+cluster,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-1.2962445820372466
+cluster,deep_ensemble,HLM CLint,6,MAE,final_round_10,coreset,0.7318860651043764
+cluster,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.3184747241298993
+cluster,deep_ensemble,HLM CLint,6,RMSE,final_round_10,coreset,-1.8516408122643213
+cluster,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-2.3606540965968748
+cluster,deep_ensemble,HLM CLint,7,MAE,final_round_10,coreset,1.984288018231581
+cluster,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,1.457520715873443
+cluster,deep_ensemble,HLM CLint,7,RMSE,final_round_10,coreset,5.051927259823728
+cluster,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,3.293581021036104
+cluster,deep_ensemble,HLM CLint,8,MAE,final_round_10,coreset,-0.4228206672524806
+cluster,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,-0.13080765355899615
+cluster,deep_ensemble,HLM CLint,8,RMSE,final_round_10,coreset,-2.7193771318762714
+cluster,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,-0.8276984073999785
+cluster,deep_ensemble,HLM CLint,9,MAE,final_round_10,coreset,1.079719592178506
+cluster,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.5283416442845734
+cluster,deep_ensemble,HLM CLint,9,RMSE,final_round_10,coreset,2.480090912714701
+cluster,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,0.8112868682099759
+cluster,deep_ensemble,KSOL,0,MAE,final_round_10,coreset,-1.7938575765959968
+cluster,deep_ensemble,KSOL,0,MAE,rounds_1_to_10_mean,coreset,-2.6491767660036345
+cluster,deep_ensemble,KSOL,0,RMSE,final_round_10,coreset,-1.925994023600822
+cluster,deep_ensemble,KSOL,0,RMSE,rounds_1_to_10_mean,coreset,-2.1055105505621867
+cluster,deep_ensemble,KSOL,1,MAE,final_round_10,coreset,4.950921920377553
+cluster,deep_ensemble,KSOL,1,MAE,rounds_1_to_10_mean,coreset,2.9653267561108407
+cluster,deep_ensemble,KSOL,1,RMSE,final_round_10,coreset,-1.933494932742292
+cluster,deep_ensemble,KSOL,1,RMSE,rounds_1_to_10_mean,coreset,0.9673115073439931
+cluster,deep_ensemble,KSOL,2,MAE,final_round_10,coreset,-0.761039375379255
+cluster,deep_ensemble,KSOL,2,MAE,rounds_1_to_10_mean,coreset,0.16918502066899066
+cluster,deep_ensemble,KSOL,2,RMSE,final_round_10,coreset,0.3981540753671311
+cluster,deep_ensemble,KSOL,2,RMSE,rounds_1_to_10_mean,coreset,-0.3042004663526967
+cluster,deep_ensemble,KSOL,3,MAE,final_round_10,coreset,2.071136497641504
+cluster,deep_ensemble,KSOL,3,MAE,rounds_1_to_10_mean,coreset,0.020471255896254092
+cluster,deep_ensemble,KSOL,3,RMSE,final_round_10,coreset,2.0119757130847518
+cluster,deep_ensemble,KSOL,3,RMSE,rounds_1_to_10_mean,coreset,-0.15745572200899005
+cluster,deep_ensemble,KSOL,4,MAE,final_round_10,coreset,-1.8690183340180653
+cluster,deep_ensemble,KSOL,4,MAE,rounds_1_to_10_mean,coreset,-0.32602467645850197
+cluster,deep_ensemble,KSOL,4,RMSE,final_round_10,coreset,-4.5042258546217795
+cluster,deep_ensemble,KSOL,4,RMSE,rounds_1_to_10_mean,coreset,-0.6274107621749607
+cluster,deep_ensemble,KSOL,5,MAE,final_round_10,coreset,-4.187258357295292
+cluster,deep_ensemble,KSOL,5,MAE,rounds_1_to_10_mean,coreset,-1.466784357141563
+cluster,deep_ensemble,KSOL,5,RMSE,final_round_10,coreset,-4.809357247995564
+cluster,deep_ensemble,KSOL,5,RMSE,rounds_1_to_10_mean,coreset,-1.4753748730246201
+cluster,deep_ensemble,KSOL,6,MAE,final_round_10,coreset,-1.2024188291109397
+cluster,deep_ensemble,KSOL,6,MAE,rounds_1_to_10_mean,coreset,0.027964167081393043
+cluster,deep_ensemble,KSOL,6,RMSE,final_round_10,coreset,2.1020465241903423
+cluster,deep_ensemble,KSOL,6,RMSE,rounds_1_to_10_mean,coreset,0.782410291949688
+cluster,deep_ensemble,KSOL,7,MAE,final_round_10,coreset,-1.011600629021146
+cluster,deep_ensemble,KSOL,7,MAE,rounds_1_to_10_mean,coreset,0.028955975700839076
+cluster,deep_ensemble,KSOL,7,RMSE,final_round_10,coreset,3.0130245703397946
+cluster,deep_ensemble,KSOL,7,RMSE,rounds_1_to_10_mean,coreset,1.3845758529471368
+cluster,deep_ensemble,KSOL,8,MAE,final_round_10,coreset,-0.5549246385038202
+cluster,deep_ensemble,KSOL,8,MAE,rounds_1_to_10_mean,coreset,0.8846080679373927
+cluster,deep_ensemble,KSOL,8,RMSE,final_round_10,coreset,-0.12475817405490375
+cluster,deep_ensemble,KSOL,8,RMSE,rounds_1_to_10_mean,coreset,0.3042012866756494
+cluster,deep_ensemble,KSOL,9,MAE,final_round_10,coreset,-3.1836499550359747
+cluster,deep_ensemble,KSOL,9,MAE,rounds_1_to_10_mean,coreset,-1.0627229335153743
+cluster,deep_ensemble,KSOL,9,RMSE,final_round_10,coreset,-2.867777753418565
+cluster,deep_ensemble,KSOL,9,RMSE,rounds_1_to_10_mean,coreset,-1.6762981989345889
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,0.1402415674329931
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.14329408231204788
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,0.7240177537417374
+cluster,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.4316107477860527
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.07901350819642428
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.0007118697087604708
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.13335221497523797
+cluster,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.0076833474863784446
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.034751312047283545
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.017109504322198266
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.18058440109936136
+cluster,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.03359262519512107
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.31578432548179514
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,0.020850850624244188
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.5217666443838045
+cluster,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.18439898485982553
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.026870803167018842
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,0.039301869719476024
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.04908881799294873
+cluster,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.03236964352612981
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.027510096928816452
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,0.009727884360613448
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.01164552804481822
+cluster,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,0.02088101587640878
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.14057217173632708
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,-0.17561890105597522
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-0.4208771830000506
+cluster,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-0.3563863613932927
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.00299528849221109
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.005455701361569254
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.007475505763256507
+cluster,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.06459405365302118
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.041830325036196214
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.02404184276714405
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,-0.19604523365837068
+cluster,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.0810955494757355
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,0.021136140663239766
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.02839567544268906
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.13529304202734505
+cluster,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.08941682220641756
+cluster,mc_dropout,HLM CLint,0,MAE,final_round_10,coreset,-2.711363152058908
+cluster,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-1.8458918146615986
+cluster,mc_dropout,HLM CLint,0,RMSE,final_round_10,coreset,-6.013223272187986
+cluster,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,-4.385193362527161
+cluster,mc_dropout,HLM CLint,1,MAE,final_round_10,coreset,-0.0952426169307401
+cluster,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,-0.9081104704674914
+cluster,mc_dropout,HLM CLint,1,RMSE,final_round_10,coreset,-0.380548556231588
+cluster,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.08014491570676796
+cluster,mc_dropout,HLM CLint,2,MAE,final_round_10,coreset,0.7337397715027905
+cluster,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.8194096172556371
+cluster,mc_dropout,HLM CLint,2,RMSE,final_round_10,coreset,1.8826606981208585
+cluster,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,3.6369903587909107
+cluster,mc_dropout,HLM CLint,3,MAE,final_round_10,coreset,3.304805052142946
+cluster,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,1.0676593493383173
+cluster,mc_dropout,HLM CLint,3,RMSE,final_round_10,coreset,0.3612788192042302
+cluster,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,1.1461566425543595
+cluster,mc_dropout,HLM CLint,4,MAE,final_round_10,coreset,-1.3786148261843962
+cluster,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,-0.05253571262220902
+cluster,mc_dropout,HLM CLint,4,RMSE,final_round_10,coreset,0.9990203761046956
+cluster,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,1.1075407946090081
+cluster,mc_dropout,HLM CLint,5,MAE,final_round_10,coreset,-0.6579328758527794
+cluster,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,-0.7299995374509933
+cluster,mc_dropout,HLM CLint,5,RMSE,final_round_10,coreset,-1.0366471917707258
+cluster,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-1.0165439346843357
+cluster,mc_dropout,HLM CLint,6,MAE,final_round_10,coreset,-2.8955640660458712
+cluster,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.827714894714191
+cluster,mc_dropout,HLM CLint,6,RMSE,final_round_10,coreset,-9.773440623964035
+cluster,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-2.3343920975691503
+cluster,mc_dropout,HLM CLint,7,MAE,final_round_10,coreset,1.7483396171885062
+cluster,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,1.5820906808640132
+cluster,mc_dropout,HLM CLint,7,RMSE,final_round_10,coreset,9.16022131286573
+cluster,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,3.566701273518447
+cluster,mc_dropout,HLM CLint,8,MAE,final_round_10,coreset,0.15115636604173943
+cluster,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.6476123966767986
+cluster,mc_dropout,HLM CLint,8,RMSE,final_round_10,coreset,3.93705876183256
+cluster,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,0.9174833864574339
+cluster,mc_dropout,HLM CLint,9,MAE,final_round_10,coreset,-0.5671599206284341
+cluster,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,-0.20233902708956464
+cluster,mc_dropout,HLM CLint,9,RMSE,final_round_10,coreset,0.7517942762954419
+cluster,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,0.30404244792984514
+cluster,mc_dropout,KSOL,0,MAE,final_round_10,coreset,-11.322015159016772
+cluster,mc_dropout,KSOL,0,MAE,rounds_1_to_10_mean,coreset,-4.324357598438979
+cluster,mc_dropout,KSOL,0,RMSE,final_round_10,coreset,-17.205350317497192
+cluster,mc_dropout,KSOL,0,RMSE,rounds_1_to_10_mean,coreset,-6.383864625304739
+cluster,mc_dropout,KSOL,1,MAE,final_round_10,coreset,1.3745834956210814
+cluster,mc_dropout,KSOL,1,MAE,rounds_1_to_10_mean,coreset,1.8409460153792168
+cluster,mc_dropout,KSOL,1,RMSE,final_round_10,coreset,1.626982385703215
+cluster,mc_dropout,KSOL,1,RMSE,rounds_1_to_10_mean,coreset,1.9323614955776236
+cluster,mc_dropout,KSOL,2,MAE,final_round_10,coreset,-5.023156404587823
+cluster,mc_dropout,KSOL,2,MAE,rounds_1_to_10_mean,coreset,-2.5732719928662675
+cluster,mc_dropout,KSOL,2,RMSE,final_round_10,coreset,-3.5890054402557467
+cluster,mc_dropout,KSOL,2,RMSE,rounds_1_to_10_mean,coreset,-0.8396989620832045
+cluster,mc_dropout,KSOL,3,MAE,final_round_10,coreset,-2.959219711591629
+cluster,mc_dropout,KSOL,3,MAE,rounds_1_to_10_mean,coreset,-2.222945231311712
+cluster,mc_dropout,KSOL,3,RMSE,final_round_10,coreset,-2.2032930465320675
+cluster,mc_dropout,KSOL,3,RMSE,rounds_1_to_10_mean,coreset,-3.547952208908484
+cluster,mc_dropout,KSOL,4,MAE,final_round_10,coreset,5.845829578609681
+cluster,mc_dropout,KSOL,4,MAE,rounds_1_to_10_mean,coreset,5.0444771488788405
+cluster,mc_dropout,KSOL,4,RMSE,final_round_10,coreset,3.012761599126364
+cluster,mc_dropout,KSOL,4,RMSE,rounds_1_to_10_mean,coreset,1.5196610805023738
+cluster,mc_dropout,KSOL,5,MAE,final_round_10,coreset,2.816382887098513
+cluster,mc_dropout,KSOL,5,MAE,rounds_1_to_10_mean,coreset,1.3606399750886027
+cluster,mc_dropout,KSOL,5,RMSE,final_round_10,coreset,3.3867048394640733
+cluster,mc_dropout,KSOL,5,RMSE,rounds_1_to_10_mean,coreset,5.144922964368092
+cluster,mc_dropout,KSOL,6,MAE,final_round_10,coreset,-2.9380023017296253
+cluster,mc_dropout,KSOL,6,MAE,rounds_1_to_10_mean,coreset,-1.7841376078679048
+cluster,mc_dropout,KSOL,6,RMSE,final_round_10,coreset,2.2066485955350004
+cluster,mc_dropout,KSOL,6,RMSE,rounds_1_to_10_mean,coreset,-0.64155923404644
+cluster,mc_dropout,KSOL,7,MAE,final_round_10,coreset,2.572600016874432
+cluster,mc_dropout,KSOL,7,MAE,rounds_1_to_10_mean,coreset,-5.392212699441359
+cluster,mc_dropout,KSOL,7,RMSE,final_round_10,coreset,0.5061363441208471
+cluster,mc_dropout,KSOL,7,RMSE,rounds_1_to_10_mean,coreset,-4.75448806874067
+cluster,mc_dropout,KSOL,8,MAE,final_round_10,coreset,0.28889717463080444
+cluster,mc_dropout,KSOL,8,MAE,rounds_1_to_10_mean,coreset,7.816521947435149
+cluster,mc_dropout,KSOL,8,RMSE,final_round_10,coreset,-3.2905367931458045
+cluster,mc_dropout,KSOL,8,RMSE,rounds_1_to_10_mean,coreset,2.1161848930236573
+cluster,mc_dropout,KSOL,9,MAE,final_round_10,coreset,-0.15292015350124188
+cluster,mc_dropout,KSOL,9,MAE,rounds_1_to_10_mean,coreset,-2.5543498120205044
+cluster,mc_dropout,KSOL,9,RMSE,final_round_10,coreset,2.096419778550114
+cluster,mc_dropout,KSOL,9,RMSE,rounds_1_to_10_mean,coreset,-1.0600746416938875
+random,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.016179752021117544
+random,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,-0.020038323461067264
+random,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-0.007635840185622911
+random,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,-0.06987341088862031
+random,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.106049625569971
+random,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.3339571790123901
+random,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,0.03708715047213573
+random,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-5.203739707270813
+random,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,0.25757925355173317
+random,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,0.056487260864074074
+random,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,1.8198090121907997
+random,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,0.3794642926876186
+random,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,-0.34177205793520127
+random,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,-0.007847756311435194
+random,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,-5.051156312441691
+random,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.20088850882196496
+random,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,-0.039601820715851055
+random,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,-0.01612090979857106
+random,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.10784709900520362
+random,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.024498826130210816
+random,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.057804387242492705
+random,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.055303491986672615
+random,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,-0.060336719564229924
+random,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.09208491713482836
+random,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.0001814616522453072
+random,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,0.056148813254651486
+random,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,0.20357682542835054
+random,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,0.2009804522100449
+random,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.10646729319868165
+random,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.10362769980541264
+random,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.3244801543231137
+random,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,0.12234669711121704
+random,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.03567750552845128
+random,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,0.35207463103574943
+random,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,-0.10063129253981451
+random,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,7.779268574776134
+random,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.12505274139951306
+random,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.00621022695134954
+random,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.5944031629584448
+random,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.06751992152308617
+random,deep_ensemble,HLM CLint,0,MAE,final_round_10,coreset,0.7174277416253148
+random,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,0.5545362357720123
+random,deep_ensemble,HLM CLint,0,RMSE,final_round_10,coreset,0.07626322230747462
+random,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.694028504281448
+random,deep_ensemble,HLM CLint,1,MAE,final_round_10,coreset,0.0167185321853367
+random,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,0.31050163126169394
+random,deep_ensemble,HLM CLint,1,RMSE,final_round_10,coreset,-0.27174353018823183
+random,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,-0.02407467426075982
+random,deep_ensemble,HLM CLint,2,MAE,final_round_10,coreset,1.054203872733126
+random,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.5609385958990103
+random,deep_ensemble,HLM CLint,2,RMSE,final_round_10,coreset,1.2767828925003784
+random,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,0.31601299834602514
+random,deep_ensemble,HLM CLint,3,MAE,final_round_10,coreset,1.5308595266958136
+random,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,-0.03695748338326865
+random,deep_ensemble,HLM CLint,3,RMSE,final_round_10,coreset,-1.3921143569613577
+random,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,-1.472401453941714
+random,deep_ensemble,HLM CLint,4,MAE,final_round_10,coreset,0.8780655469630148
+random,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.3427014763579237
+random,deep_ensemble,HLM CLint,4,RMSE,final_round_10,coreset,-1.0099209811306906
+random,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-0.03668274826554807
+random,deep_ensemble,HLM CLint,5,MAE,final_round_10,coreset,0.211070115550271
+random,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.5095618655388279
+random,deep_ensemble,HLM CLint,5,RMSE,final_round_10,coreset,0.3881921876906915
+random,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-0.06078933733459735
+random,deep_ensemble,HLM CLint,6,MAE,final_round_10,coreset,0.17809517622636406
+random,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,0.1872679933290442
+random,deep_ensemble,HLM CLint,6,RMSE,final_round_10,coreset,-2.169971070151135
+random,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,0.6543957761398644
+random,deep_ensemble,HLM CLint,7,MAE,final_round_10,coreset,-0.42426450898370405
+random,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,-0.05878474795823507
+random,deep_ensemble,HLM CLint,7,RMSE,final_round_10,coreset,-1.466545643006583
+random,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,0.110337463146152
+random,deep_ensemble,HLM CLint,8,MAE,final_round_10,coreset,0.7222597401287629
+random,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,1.173442561143581
+random,deep_ensemble,HLM CLint,8,RMSE,final_round_10,coreset,-1.3496456825906478
+random,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,0.5849365082730458
+random,deep_ensemble,HLM CLint,9,MAE,final_round_10,coreset,-0.6293159637396144
+random,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,-0.6439651795054644
+random,deep_ensemble,HLM CLint,9,RMSE,final_round_10,coreset,-1.7008046788004236
+random,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,-2.5082624908078373
+random,deep_ensemble,KSOL,0,MAE,final_round_10,coreset,1.8119182545731718
+random,deep_ensemble,KSOL,0,MAE,rounds_1_to_10_mean,coreset,1.7316430687881166
+random,deep_ensemble,KSOL,0,RMSE,final_round_10,coreset,0.5490424331146784
+random,deep_ensemble,KSOL,0,RMSE,rounds_1_to_10_mean,coreset,-0.4306674803319481
+random,deep_ensemble,KSOL,1,MAE,final_round_10,coreset,-1.3613762921589228
+random,deep_ensemble,KSOL,1,MAE,rounds_1_to_10_mean,coreset,-0.25365363650438155
+random,deep_ensemble,KSOL,1,RMSE,final_round_10,coreset,-1.2345426734716511
+random,deep_ensemble,KSOL,1,RMSE,rounds_1_to_10_mean,coreset,-1.1114411853288715
+random,deep_ensemble,KSOL,2,MAE,final_round_10,coreset,1.7444641291920675
+random,deep_ensemble,KSOL,2,MAE,rounds_1_to_10_mean,coreset,2.471386306688231
+random,deep_ensemble,KSOL,2,RMSE,final_round_10,coreset,-0.7954619466580795
+random,deep_ensemble,KSOL,2,RMSE,rounds_1_to_10_mean,coreset,0.7127660455747957
+random,deep_ensemble,KSOL,3,MAE,final_round_10,coreset,-0.3694150152439164
+random,deep_ensemble,KSOL,3,MAE,rounds_1_to_10_mean,coreset,0.8831954315929949
+random,deep_ensemble,KSOL,3,RMSE,final_round_10,coreset,2.169481985050311
+random,deep_ensemble,KSOL,3,RMSE,rounds_1_to_10_mean,coreset,1.5327119834482517
+random,deep_ensemble,KSOL,4,MAE,final_round_10,coreset,-1.1130841625381152
+random,deep_ensemble,KSOL,4,MAE,rounds_1_to_10_mean,coreset,-0.20900201917396544
+random,deep_ensemble,KSOL,4,RMSE,final_round_10,coreset,-1.1544969253071145
+random,deep_ensemble,KSOL,4,RMSE,rounds_1_to_10_mean,coreset,-0.23734548447899328
+random,deep_ensemble,KSOL,5,MAE,final_round_10,coreset,-3.6740711818788157
+random,deep_ensemble,KSOL,5,MAE,rounds_1_to_10_mean,coreset,-0.3115312154630203
+random,deep_ensemble,KSOL,5,RMSE,final_round_10,coreset,-1.5606151544546805
+random,deep_ensemble,KSOL,5,RMSE,rounds_1_to_10_mean,coreset,-0.09719137797992516
+random,deep_ensemble,KSOL,6,MAE,final_round_10,coreset,-1.628430961794976
+random,deep_ensemble,KSOL,6,MAE,rounds_1_to_10_mean,coreset,-1.0168427770102824
+random,deep_ensemble,KSOL,6,RMSE,final_round_10,coreset,1.613410261191845
+random,deep_ensemble,KSOL,6,RMSE,rounds_1_to_10_mean,coreset,1.2025806237954555
+random,deep_ensemble,KSOL,7,MAE,final_round_10,coreset,1.4435805183968853
+random,deep_ensemble,KSOL,7,MAE,rounds_1_to_10_mean,coreset,-1.897376468453757
+random,deep_ensemble,KSOL,7,RMSE,final_round_10,coreset,0.2344468252636318
+random,deep_ensemble,KSOL,7,RMSE,rounds_1_to_10_mean,coreset,-1.5827189277659386
+random,deep_ensemble,KSOL,8,MAE,final_round_10,coreset,0.6498047589557885
+random,deep_ensemble,KSOL,8,MAE,rounds_1_to_10_mean,coreset,0.0040701267149358955
+random,deep_ensemble,KSOL,8,RMSE,final_round_10,coreset,-0.5222209301004597
+random,deep_ensemble,KSOL,8,RMSE,rounds_1_to_10_mean,coreset,-0.6053078915718544
+random,deep_ensemble,KSOL,9,MAE,final_round_10,coreset,-0.9404337723894685
+random,deep_ensemble,KSOL,9,MAE,rounds_1_to_10_mean,coreset,-1.1694369354992347
+random,deep_ensemble,KSOL,9,RMSE,final_round_10,coreset,1.052221336189163
+random,deep_ensemble,KSOL,9,RMSE,rounds_1_to_10_mean,coreset,0.21641407127427215
+random,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.03697484376851312
+random,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,-0.11587144034133745
+random,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-0.24381230021425893
+random,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,-0.6529574545985373
+random,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-2.6308709518708846
+random,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.21533610059936414
+random,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-45.83572559663446
+random,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-4.269435863196934
+random,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,0.0515849588866133
+random,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,0.004625890070433236
+random,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,0.10670729610476126
+random,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.06953998655381444
+random,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,-3.880626582964699
+random,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,-232.43618709409083
+random,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,-76.17931270768734
+random,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-4827.729321493721
+random,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.08790542287230663
+random,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,0.003585643899855384
+random,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,0.3350908209913932
+random,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.1706641022352553
+random,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,0.001581869047308171
+random,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,0.11085731045993263
+random,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.12764088637443294
+random,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,0.3824655435735256
+random,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.16781969296578758
+random,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,0.023534565569304
+random,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-0.8920107242109214
+random,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-0.057502823834655103
+random,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,-0.07738610867292017
+random,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,-0.000295872288589738
+random,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-2.669062639657832
+random,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.9994498656312203
+random,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,0.16685999219260816
+random,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.00832483722286792
+random,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,0.6519115988964215
+random,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.8329045964225923
+random,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.11445014537465337
+random,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.009811041886553795
+random,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.28801621236108943
+random,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.066656916925254
+random,mc_dropout,HLM CLint,0,MAE,final_round_10,coreset,0.5561591963591113
+random,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,0.28642440737085195
+random,mc_dropout,HLM CLint,0,RMSE,final_round_10,coreset,-2.652412652924312
+random,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,-0.11641092743833781
+random,mc_dropout,HLM CLint,1,MAE,final_round_10,coreset,-2.5481972298068243
+random,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,-1.4848975919251188
+random,mc_dropout,HLM CLint,1,RMSE,final_round_10,coreset,-5.887943984682124
+random,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,-2.2867843643231254
+random,mc_dropout,HLM CLint,2,MAE,final_round_10,coreset,2.16245170227846
+random,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,1.0840173220445024
+random,mc_dropout,HLM CLint,2,RMSE,final_round_10,coreset,3.06595257534147
+random,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,2.7240247415906254
+random,mc_dropout,HLM CLint,3,MAE,final_round_10,coreset,-1.8032117548051403
+random,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,-1.2899904072391308
+random,mc_dropout,HLM CLint,3,RMSE,final_round_10,coreset,-11.02447183957429
+random,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,-1.6801935424558394
+random,mc_dropout,HLM CLint,4,MAE,final_round_10,coreset,0.18065746863800314
+random,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.4496892132493926
+random,mc_dropout,HLM CLint,4,RMSE,final_round_10,coreset,-2.24038015677732
+random,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-0.03174284369872282
+random,mc_dropout,HLM CLint,5,MAE,final_round_10,coreset,0.08718868859764939
+random,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.28467557004977095
+random,mc_dropout,HLM CLint,5,RMSE,final_round_10,coreset,1.2156049416120567
+random,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,0.8027158318252106
+random,mc_dropout,HLM CLint,6,MAE,final_round_10,coreset,0.1757623054170523
+random,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.10562364330043295
+random,mc_dropout,HLM CLint,6,RMSE,final_round_10,coreset,-1.9120747871879331
+random,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-1.0115909669944898
+random,mc_dropout,HLM CLint,7,MAE,final_round_10,coreset,-0.5074998480435013
+random,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,-0.2764151037100575
+random,mc_dropout,HLM CLint,7,RMSE,final_round_10,coreset,-2.747912064726762
+random,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,-0.960954620394773
+random,mc_dropout,HLM CLint,8,MAE,final_round_10,coreset,0.03548393806646288
+random,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.5621575755633259
+random,mc_dropout,HLM CLint,8,RMSE,final_round_10,coreset,-1.3431510306416214
+random,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,-0.4668584920038086
+random,mc_dropout,HLM CLint,9,MAE,final_round_10,coreset,-0.012303328953436221
+random,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.5624614284678984
+random,mc_dropout,HLM CLint,9,RMSE,final_round_10,coreset,5.758637700830349
+random,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,1.959610391036179
+random,mc_dropout,KSOL,0,MAE,final_round_10,coreset,-0.5991242139862862
+random,mc_dropout,KSOL,0,MAE,rounds_1_to_10_mean,coreset,1.7364207340891653
+random,mc_dropout,KSOL,0,RMSE,final_round_10,coreset,-1.761650496735129
+random,mc_dropout,KSOL,0,RMSE,rounds_1_to_10_mean,coreset,0.28207351222741295
+random,mc_dropout,KSOL,1,MAE,final_round_10,coreset,-7.3938763584974225
+random,mc_dropout,KSOL,1,MAE,rounds_1_to_10_mean,coreset,-3.025331929583672
+random,mc_dropout,KSOL,1,RMSE,final_round_10,coreset,-6.127503407519953
+random,mc_dropout,KSOL,1,RMSE,rounds_1_to_10_mean,coreset,-3.4659743980176643
+random,mc_dropout,KSOL,2,MAE,final_round_10,coreset,-7.36837666837414
+random,mc_dropout,KSOL,2,MAE,rounds_1_to_10_mean,coreset,-3.8142361499963044
+random,mc_dropout,KSOL,2,RMSE,final_round_10,coreset,-4.70577008909639
+random,mc_dropout,KSOL,2,RMSE,rounds_1_to_10_mean,coreset,-1.653172278112379
+random,mc_dropout,KSOL,3,MAE,final_round_10,coreset,4.382979665172456
+random,mc_dropout,KSOL,3,MAE,rounds_1_to_10_mean,coreset,1.730734713653689
+random,mc_dropout,KSOL,3,RMSE,final_round_10,coreset,7.142094506487624
+random,mc_dropout,KSOL,3,RMSE,rounds_1_to_10_mean,coreset,1.7442832536923305
+random,mc_dropout,KSOL,4,MAE,final_round_10,coreset,-1.2602291229992346
+random,mc_dropout,KSOL,4,MAE,rounds_1_to_10_mean,coreset,-1.91612387099849
+random,mc_dropout,KSOL,4,RMSE,final_round_10,coreset,-2.0867381564520855
+random,mc_dropout,KSOL,4,RMSE,rounds_1_to_10_mean,coreset,-3.2263476499808093
+random,mc_dropout,KSOL,5,MAE,final_round_10,coreset,-3.523054573794113
+random,mc_dropout,KSOL,5,MAE,rounds_1_to_10_mean,coreset,0.27861169403850283
+random,mc_dropout,KSOL,5,RMSE,final_round_10,coreset,1.9146942123408195
+random,mc_dropout,KSOL,5,RMSE,rounds_1_to_10_mean,coreset,0.9097519816226054
+random,mc_dropout,KSOL,6,MAE,final_round_10,coreset,2.3236337771531907
+random,mc_dropout,KSOL,6,MAE,rounds_1_to_10_mean,coreset,3.766986400771728
+random,mc_dropout,KSOL,6,RMSE,final_round_10,coreset,-0.3718958293129049
+random,mc_dropout,KSOL,6,RMSE,rounds_1_to_10_mean,coreset,0.7794890739274507
+random,mc_dropout,KSOL,7,MAE,final_round_10,coreset,8.664199475848974
+random,mc_dropout,KSOL,7,MAE,rounds_1_to_10_mean,coreset,3.8219806326960963
+random,mc_dropout,KSOL,7,RMSE,final_round_10,coreset,3.370804180077698
+random,mc_dropout,KSOL,7,RMSE,rounds_1_to_10_mean,coreset,-0.4875862560595863
+random,mc_dropout,KSOL,8,MAE,final_round_10,coreset,-0.1819523814639723
+random,mc_dropout,KSOL,8,MAE,rounds_1_to_10_mean,coreset,-2.8029631729609576
+random,mc_dropout,KSOL,8,RMSE,final_round_10,coreset,-0.25875613417409227
+random,mc_dropout,KSOL,8,RMSE,rounds_1_to_10_mean,coreset,-1.7139362388624448
+random,mc_dropout,KSOL,9,MAE,final_round_10,coreset,-8.05035394390454
+random,mc_dropout,KSOL,9,MAE,rounds_1_to_10_mean,coreset,-3.2900589497935187
+random,mc_dropout,KSOL,9,RMSE,final_round_10,coreset,-7.201585478511419
+random,mc_dropout,KSOL,9,RMSE,rounds_1_to_10_mean,coreset,-2.7490782387099273
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,0.006922456515983999
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.054507400605432466
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,0.016473853503491398
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.08629495200108295
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.03912841696594915
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.0780298391553691
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.005758316001211128
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.22364618600549058
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,0.03688704784779606
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,0.029673619951120944
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,0.3151805272468895
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,0.22264015021855954
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.055534798357338655
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,0.021389143795375265
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.05288552686974057
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.03281880857379704
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,-0.07628245441056514
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,-0.0225910508722591
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.016463652598302403
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.007443708774911073
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,0.034349275532159496
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.015527953127234984
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.01709857296643147
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.10570277667773986
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.8295493983515021
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,-0.12260300190518114
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-10.093551412692822
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-1.1623968762936432
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.07420160267092912
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.0426234252698956
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,0.08078505401656777
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,0.05830419157845945
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,0.01553748164476243
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.05140125226023429
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,0.03030668072294862
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.04024638568880157
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,0.02251380166082262
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,0.017779425982140218
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,0.050260146611627476
+scaffold,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.0010347697953729806
+scaffold,deep_ensemble,HLM CLint,0,MAE,final_round_10,coreset,-0.6237513229005884
+scaffold,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-0.07618237527274374
+scaffold,deep_ensemble,HLM CLint,0,RMSE,final_round_10,coreset,0.8924885827844093
+scaffold,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.09437515153837239
+scaffold,deep_ensemble,HLM CLint,1,MAE,final_round_10,coreset,0.5635797058089338
+scaffold,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,0.4331826583484144
+scaffold,deep_ensemble,HLM CLint,1,RMSE,final_round_10,coreset,-2.4653625512592185
+scaffold,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,-2.458081192048354
+scaffold,deep_ensemble,HLM CLint,2,MAE,final_round_10,coreset,-1.0576175881394434
+scaffold,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,-0.20012913581191327
+scaffold,deep_ensemble,HLM CLint,2,RMSE,final_round_10,coreset,-2.4536928813720635
+scaffold,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,-0.218577435601361
+scaffold,deep_ensemble,HLM CLint,3,MAE,final_round_10,coreset,0.8647309555028855
+scaffold,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.5441910748852052
+scaffold,deep_ensemble,HLM CLint,3,RMSE,final_round_10,coreset,0.38697662608836936
+scaffold,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,-0.17434050552961367
+scaffold,deep_ensemble,HLM CLint,4,MAE,final_round_10,coreset,-0.6514091249324778
+scaffold,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,-0.3678670768695653
+scaffold,deep_ensemble,HLM CLint,4,RMSE,final_round_10,coreset,-2.495526692746253
+scaffold,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-0.9592005913224284
+scaffold,deep_ensemble,HLM CLint,5,MAE,final_round_10,coreset,0.48599133111955695
+scaffold,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.6947076305449187
+scaffold,deep_ensemble,HLM CLint,5,RMSE,final_round_10,coreset,1.4731689145402527
+scaffold,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,2.2089250518390315
+scaffold,deep_ensemble,HLM CLint,6,MAE,final_round_10,coreset,0.1283574623532786
+scaffold,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.026952604389940404
+scaffold,deep_ensemble,HLM CLint,6,RMSE,final_round_10,coreset,-1.8097896173977404
+scaffold,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-1.358939444822326
+scaffold,deep_ensemble,HLM CLint,7,MAE,final_round_10,coreset,0.6182611031380603
+scaffold,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,0.6649899436105073
+scaffold,deep_ensemble,HLM CLint,7,RMSE,final_round_10,coreset,0.8312537955754635
+scaffold,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,-0.001744014303326935
+scaffold,deep_ensemble,HLM CLint,8,MAE,final_round_10,coreset,-0.5669454582285312
+scaffold,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,-0.36702945782131025
+scaffold,deep_ensemble,HLM CLint,8,RMSE,final_round_10,coreset,-3.8273244957543113
+scaffold,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,-2.8601028610065384
+scaffold,deep_ensemble,HLM CLint,9,MAE,final_round_10,coreset,-1.3589289849464592
+scaffold,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.10395546400854982
+scaffold,deep_ensemble,HLM CLint,9,RMSE,final_round_10,coreset,-2.0270174908588103
+scaffold,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,-0.0428914866299408
+scaffold,deep_ensemble,KSOL,0,MAE,final_round_10,coreset,0.87817179558931
+scaffold,deep_ensemble,KSOL,0,MAE,rounds_1_to_10_mean,coreset,0.3078806383958437
+scaffold,deep_ensemble,KSOL,0,RMSE,final_round_10,coreset,1.9630797532865643
+scaffold,deep_ensemble,KSOL,0,RMSE,rounds_1_to_10_mean,coreset,1.1352415646088474
+scaffold,deep_ensemble,KSOL,1,MAE,final_round_10,coreset,-6.601506478658536
+scaffold,deep_ensemble,KSOL,1,MAE,rounds_1_to_10_mean,coreset,-5.862060272961145
+scaffold,deep_ensemble,KSOL,1,RMSE,final_round_10,coreset,-5.186650383245976
+scaffold,deep_ensemble,KSOL,1,RMSE,rounds_1_to_10_mean,coreset,-4.572819238914363
+scaffold,deep_ensemble,KSOL,2,MAE,final_round_10,coreset,-4.111523598275554
+scaffold,deep_ensemble,KSOL,2,MAE,rounds_1_to_10_mean,coreset,-2.356939543040241
+scaffold,deep_ensemble,KSOL,2,RMSE,final_round_10,coreset,-2.0692783387717952
+scaffold,deep_ensemble,KSOL,2,RMSE,rounds_1_to_10_mean,coreset,-1.9685085182171633
+scaffold,deep_ensemble,KSOL,3,MAE,final_round_10,coreset,-1.2041120426829366
+scaffold,deep_ensemble,KSOL,3,MAE,rounds_1_to_10_mean,coreset,0.5586149676067009
+scaffold,deep_ensemble,KSOL,3,RMSE,final_round_10,coreset,-1.648554623548904
+scaffold,deep_ensemble,KSOL,3,RMSE,rounds_1_to_10_mean,coreset,-0.7482564496303326
+scaffold,deep_ensemble,KSOL,4,MAE,final_round_10,coreset,-0.4491936200111013
+scaffold,deep_ensemble,KSOL,4,MAE,rounds_1_to_10_mean,coreset,0.30629566853517076
+scaffold,deep_ensemble,KSOL,4,RMSE,final_round_10,coreset,-0.4759025190559498
+scaffold,deep_ensemble,KSOL,4,RMSE,rounds_1_to_10_mean,coreset,-0.6953091764265622
+scaffold,deep_ensemble,KSOL,5,MAE,final_round_10,coreset,8.607404145901654
+scaffold,deep_ensemble,KSOL,5,MAE,rounds_1_to_10_mean,coreset,3.6129736462167443
+scaffold,deep_ensemble,KSOL,5,RMSE,final_round_10,coreset,5.146025344893971
+scaffold,deep_ensemble,KSOL,5,RMSE,rounds_1_to_10_mean,coreset,2.2901075293209345
+scaffold,deep_ensemble,KSOL,6,MAE,final_round_10,coreset,1.2713739700391358
+scaffold,deep_ensemble,KSOL,6,MAE,rounds_1_to_10_mean,coreset,-2.4097175657344536
+scaffold,deep_ensemble,KSOL,6,RMSE,final_round_10,coreset,-1.0217719347711949
+scaffold,deep_ensemble,KSOL,6,RMSE,rounds_1_to_10_mean,coreset,-1.8205569456881676
+scaffold,deep_ensemble,KSOL,7,MAE,final_round_10,coreset,-5.5305640243902445
+scaffold,deep_ensemble,KSOL,7,MAE,rounds_1_to_10_mean,coreset,-2.0901974663711087
+scaffold,deep_ensemble,KSOL,7,RMSE,final_round_10,coreset,-0.1273565252376443
+scaffold,deep_ensemble,KSOL,7,RMSE,rounds_1_to_10_mean,coreset,-0.5815800062211594
+scaffold,deep_ensemble,KSOL,8,MAE,final_round_10,coreset,0.2293655678353872
+scaffold,deep_ensemble,KSOL,8,MAE,rounds_1_to_10_mean,coreset,0.5844177924923741
+scaffold,deep_ensemble,KSOL,8,RMSE,final_round_10,coreset,-0.7995947725121795
+scaffold,deep_ensemble,KSOL,8,RMSE,rounds_1_to_10_mean,coreset,-0.5679778042059525
+scaffold,deep_ensemble,KSOL,9,MAE,final_round_10,coreset,-0.8134066310975641
+scaffold,deep_ensemble,KSOL,9,MAE,rounds_1_to_10_mean,coreset,0.7042901676829274
+scaffold,deep_ensemble,KSOL,9,RMSE,final_round_10,coreset,-2.3776475276068396
+scaffold,deep_ensemble,KSOL,9,RMSE,rounds_1_to_10_mean,coreset,-0.595643564572157
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.42982676046444723
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.005014972112174831
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-2.588712528229072
+scaffold,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,-0.14976350323869347
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.09595542132092882
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.05080146874862379
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.4008291269150348
+scaffold,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.1829773692457497
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,0.17230311793444208
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.010315757903909262
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,1.4416470768400789
+scaffold,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,0.18673022390940552
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.06221629642762494
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,0.014352891832716708
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,-0.13175192771086408
+scaffold,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.05941933512981379
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,-0.002447625428004585
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,-0.03960628036502811
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.05170271105777502
+scaffold,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.011224055090456986
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,0.25915083266774985
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,0.04225353800167886
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.7954078000282339
+scaffold,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,0.13129859683135514
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-1.1488660119707905
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,-0.1553942592117914
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-13.678351701974446
+scaffold,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-1.5721297227208337
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,-0.06825303992116805
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,-0.04237497962498038
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.09457745921368499
+scaffold,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.07127211180495863
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.16706204652284273
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.08680968168858127
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,-0.193683106832653
+scaffold,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.15102973147650012
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.4124061308917488
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.07074770593917723
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-3.7449737072329023
+scaffold,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.4777200919152813
+scaffold,mc_dropout,HLM CLint,0,MAE,final_round_10,coreset,0.38403266390972846
+scaffold,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-0.3545029448759749
+scaffold,mc_dropout,HLM CLint,0,RMSE,final_round_10,coreset,2.798787815117663
+scaffold,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.05892597432659841
+scaffold,mc_dropout,HLM CLint,1,MAE,final_round_10,coreset,1.8172722963425088
+scaffold,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,0.5488812116756492
+scaffold,mc_dropout,HLM CLint,1,RMSE,final_round_10,coreset,-0.32581347822420526
+scaffold,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.3712141690775326
+scaffold,mc_dropout,HLM CLint,2,MAE,final_round_10,coreset,-0.18092390535692005
+scaffold,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.1856971905193845
+scaffold,mc_dropout,HLM CLint,2,RMSE,final_round_10,coreset,-0.04150713973737652
+scaffold,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,0.5152382940852647
+scaffold,mc_dropout,HLM CLint,3,MAE,final_round_10,coreset,1.8997831449375155
+scaffold,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.6397526578106394
+scaffold,mc_dropout,HLM CLint,3,RMSE,final_round_10,coreset,1.9856256480406813
+scaffold,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,0.252600369572221
+scaffold,mc_dropout,HLM CLint,4,MAE,final_round_10,coreset,-0.5987385344877723
+scaffold,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,-1.3736037203322482
+scaffold,mc_dropout,HLM CLint,4,RMSE,final_round_10,coreset,-12.016803037943447
+scaffold,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-5.727905046765613
+scaffold,mc_dropout,HLM CLint,5,MAE,final_round_10,coreset,0.7877755239849549
+scaffold,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.36405385291266157
+scaffold,mc_dropout,HLM CLint,5,RMSE,final_round_10,coreset,2.3728483490187102
+scaffold,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,0.4685120552400406
+scaffold,mc_dropout,HLM CLint,6,MAE,final_round_10,coreset,-0.8740056032156716
+scaffold,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.863492574348264
+scaffold,mc_dropout,HLM CLint,6,RMSE,final_round_10,coreset,-4.761590222090575
+scaffold,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-1.7417348514474895
+scaffold,mc_dropout,HLM CLint,7,MAE,final_round_10,coreset,-2.6237009759756873
+scaffold,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,-0.3823985024893801
+scaffold,mc_dropout,HLM CLint,7,RMSE,final_round_10,coreset,3.0236149068201
+scaffold,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,1.32264213287975
+scaffold,mc_dropout,HLM CLint,8,MAE,final_round_10,coreset,-0.5727497682995875
+scaffold,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.6694549864720329
+scaffold,mc_dropout,HLM CLint,8,RMSE,final_round_10,coreset,-3.261677343848987
+scaffold,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,0.13215170599625026
+scaffold,mc_dropout,HLM CLint,9,MAE,final_round_10,coreset,0.04826290576024661
+scaffold,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.3423463638695452
+scaffold,mc_dropout,HLM CLint,9,RMSE,final_round_10,coreset,-4.6926811291132395
+scaffold,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,-2.1219191309183714
+scaffold,mc_dropout,KSOL,0,MAE,final_round_10,coreset,-7.986239233875551
+scaffold,mc_dropout,KSOL,0,MAE,rounds_1_to_10_mean,coreset,-3.275408290021076
+scaffold,mc_dropout,KSOL,0,RMSE,final_round_10,coreset,-0.1971393634936618
+scaffold,mc_dropout,KSOL,0,RMSE,rounds_1_to_10_mean,coreset,-0.572559787535539
+scaffold,mc_dropout,KSOL,1,MAE,final_round_10,coreset,-8.991093919719134
+scaffold,mc_dropout,KSOL,1,MAE,rounds_1_to_10_mean,coreset,-6.166032659978413
+scaffold,mc_dropout,KSOL,1,RMSE,final_round_10,coreset,-10.667467833749157
+scaffold,mc_dropout,KSOL,1,RMSE,rounds_1_to_10_mean,coreset,-5.3490817567391105
+scaffold,mc_dropout,KSOL,2,MAE,final_round_10,coreset,0.02927563506882791
+scaffold,mc_dropout,KSOL,2,MAE,rounds_1_to_10_mean,coreset,-1.159931108612625
+scaffold,mc_dropout,KSOL,2,RMSE,final_round_10,coreset,0.8680227603231856
+scaffold,mc_dropout,KSOL,2,RMSE,rounds_1_to_10_mean,coreset,-0.8419876138772651
+scaffold,mc_dropout,KSOL,3,MAE,final_round_10,coreset,0.16715151684458363
+scaffold,mc_dropout,KSOL,3,MAE,rounds_1_to_10_mean,coreset,0.862162676318107
+scaffold,mc_dropout,KSOL,3,RMSE,final_round_10,coreset,1.403949676319371
+scaffold,mc_dropout,KSOL,3,RMSE,rounds_1_to_10_mean,coreset,0.2787384647437676
+scaffold,mc_dropout,KSOL,4,MAE,final_round_10,coreset,5.391893679423873
+scaffold,mc_dropout,KSOL,4,MAE,rounds_1_to_10_mean,coreset,0.19724148291612664
+scaffold,mc_dropout,KSOL,4,RMSE,final_round_10,coreset,2.6016444646384826
+scaffold,mc_dropout,KSOL,4,RMSE,rounds_1_to_10_mean,coreset,-1.009884608197595
+scaffold,mc_dropout,KSOL,5,MAE,final_round_10,coreset,-5.044787058074931
+scaffold,mc_dropout,KSOL,5,MAE,rounds_1_to_10_mean,coreset,1.618184649538847
+scaffold,mc_dropout,KSOL,5,RMSE,final_round_10,coreset,-6.650772725206764
+scaffold,mc_dropout,KSOL,5,RMSE,rounds_1_to_10_mean,coreset,-1.3560089853847046
+scaffold,mc_dropout,KSOL,6,MAE,final_round_10,coreset,-4.94157056122684
+scaffold,mc_dropout,KSOL,6,MAE,rounds_1_to_10_mean,coreset,-1.273364577464264
+scaffold,mc_dropout,KSOL,6,RMSE,final_round_10,coreset,-4.973394595167079
+scaffold,mc_dropout,KSOL,6,RMSE,rounds_1_to_10_mean,coreset,-2.600789460973388
+scaffold,mc_dropout,KSOL,7,MAE,final_round_10,coreset,-3.6471940065011808
+scaffold,mc_dropout,KSOL,7,MAE,rounds_1_to_10_mean,coreset,-3.017030732533698
+scaffold,mc_dropout,KSOL,7,RMSE,final_round_10,coreset,-4.272206764050381
+scaffold,mc_dropout,KSOL,7,RMSE,rounds_1_to_10_mean,coreset,-3.899746273192946
+scaffold,mc_dropout,KSOL,8,MAE,final_round_10,coreset,3.5137447057671665
+scaffold,mc_dropout,KSOL,8,MAE,rounds_1_to_10_mean,coreset,-0.9034898675337644
+scaffold,mc_dropout,KSOL,8,RMSE,final_round_10,coreset,4.291897310842032
+scaffold,mc_dropout,KSOL,8,RMSE,rounds_1_to_10_mean,coreset,-0.38079374752747697
+scaffold,mc_dropout,KSOL,9,MAE,final_round_10,coreset,-5.582607005049539
+scaffold,mc_dropout,KSOL,9,MAE,rounds_1_to_10_mean,coreset,0.6167806688262232
+scaffold,mc_dropout,KSOL,9,RMSE,final_round_10,coreset,-6.506856335258007
+scaffold,mc_dropout,KSOL,9,RMSE,rounds_1_to_10_mean,coreset,-2.5723711433326883

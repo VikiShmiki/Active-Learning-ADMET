@@ -1,0 +1,36 @@
+{
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.16\linewidth}p{0.07\linewidth}p{0.07\linewidth}p{0.11\linewidth}p{0.10\linewidth}p{0.10\linewidth}p{0.08\linewidth}p{0.10\linewidth}@{}}
+\caption{Aggregate compute by backend and acquisition method.}\label{tab:supp_compute_by_method}\\
+\toprule
+Backend & Method & Endpoints & Rounds & Trained models & Eval passes & Acq passes & Wall h & Mean s/round \\
+\midrule
+\endfirsthead
+\caption[]{Aggregate compute by backend and acquisition method. (continued)}\\
+\toprule
+Backend & Method & Endpoints & Rounds & Trained models & Eval passes & Acq passes & Wall h & Mean s/round \\
+\midrule
+\endhead
+\midrule
+\multicolumn{9}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Deep Ensemble & BADGE & 8 & 877 & 4385 & 4385 & 7970 & 12.02 & 49.3 \\
+Deep Ensemble & NN-Cov & 8 & 877 & 4385 & 4385 & 3985 & 11.38 & 46.7 \\
+Deep Ensemble & Core-set & 8 & 877 & 4385 & 4385 & 7970 & 12.22 & 50.1 \\
+Deep Ensemble & COVDROP & 8 & 877 & 4385 & 4385 & 3985 & 11.40 & 46.8 \\
+Deep Ensemble & Epistemic Top-k & 8 & 877 & 4385 & 4385 & 3985 & 11.36 & 46.6 \\
+Deep Ensemble & Noise-Aware & 8 & 877 & 4385 & 4385 & 3985 & 11.42 & 46.8 \\
+Deep Ensemble & Random & 8 & 877 & 4385 & 4385 & 0 & 11.19 & 45.9 \\
+MC Dropout & BADGE & 8 & 877 & 877 & 112256 & 84192 & 10.10 & 41.4 \\
+MC Dropout & NN-Cov & 8 & 877 & 877 & 112256 & 84192 & 14.31 & 58.6 \\
+MC Dropout & Core-set & 8 & 877 & 877 & 112256 & 84192 & 10.81 & 44.3 \\
+MC Dropout & COVDROP & 8 & 877 & 877 & 112256 & 84192 & 13.10 & 53.7 \\
+MC Dropout & Epistemic Top-k & 8 & 877 & 877 & 112256 & 84192 & 14.71 & 60.3 \\
+MC Dropout & Noise-Aware & 8 & 877 & 877 & 112256 & 84192 & 14.42 & 59.1 \\
+MC Dropout & Random & 8 & 877 & 877 & 112256 & 0 & 12.02 & 49.2 \\
+\end{longtable}
+}

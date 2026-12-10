@@ -1,0 +1,45 @@
+{
+  "root_a": "out_mc_dropout_paper_ready",
+  "root_b": "out_ensemble_paper_ready",
+  "name_a": "mc_dropout",
+  "name_b": "deep_ensemble",
+  "split_mode": "cluster",
+  "endpoints": [
+    "LogD",
+    "KSOL",
+    "HLM CLint",
+    "MLM CLint",
+    "Caco-2 Papp A->B",
+    "Caco-2 Permeability Efflux",
+    "MPPB",
+    "MBPB"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "methods": null,
+  "baseline_method": "random",
+  "round": "final",
+  "n_seed_resamples": 10000,
+  "n_molecule_bootstrap_resamples": 0,
+  "alpha": 0.05,
+  "chunk_size": 512,
+  "bootstrap_seed": 12345,
+  "metric_directions": {
+    "RMSE": "lower_is_better",
+    "MAE": "lower_is_better",
+    "PICP95": "closer_to_0.95_is_better",
+    "AvgIntWidth": "lower_is_better_conditional_on_coverage",
+    "NLL": "lower_is_better_may_be_unstable",
+    "ACE95": "lower_is_better"
+  }
+}

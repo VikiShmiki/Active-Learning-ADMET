@@ -1,0 +1,136 @@
+\begin{landscape}
+{
+\tiny
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}p{0.10\linewidth}p{0.15\linewidth}p{0.11\linewidth}p{0.05\linewidth}p{0.06\linewidth}p{0.10\linewidth}p{0.10\linewidth}p{0.09\linewidth}p{0.07\linewidth}p{0.08\linewidth}@{}}
+\caption{Endpoint-by-method compute summary.}\label{tab:supp_compute_endpoint_method}\\
+\toprule
+Backend & Endpoint & Method & Seeds & Rounds & Trained models & Eval passes & Acq passes & Wall h & Mean s/round \\
+\midrule
+\endfirsthead
+\caption[]{Endpoint-by-method compute summary. (continued)}\\
+\toprule
+Backend & Endpoint & Method & Seeds & Rounds & Trained models & Eval passes & Acq passes & Wall h & Mean s/round \\
+\midrule
+\endhead
+\midrule
+\multicolumn{10}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Deep Ensemble & Caco-2 Papp A->B & BADGE & 10 & 110 & 550 & 550 & 1000 & 1.31 & 42.8 \\
+Deep Ensemble & Caco-2 Papp A->B & NN-Cov & 10 & 110 & 550 & 550 & 500 & 1.29 & 42.1 \\
+Deep Ensemble & Caco-2 Papp A->B & Core-set & 10 & 110 & 550 & 550 & 1000 & 1.33 & 43.7 \\
+Deep Ensemble & Caco-2 Papp A->B & COVDROP & 10 & 110 & 550 & 550 & 500 & 1.27 & 41.7 \\
+Deep Ensemble & Caco-2 Papp A->B & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 1.29 & 42.1 \\
+Deep Ensemble & Caco-2 Papp A->B & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 1.28 & 41.8 \\
+Deep Ensemble & Caco-2 Papp A->B & Random & 10 & 110 & 550 & 550 & 0 & 1.26 & 41.4 \\
+Deep Ensemble & Caco-2 Permeability Efflux & BADGE & 10 & 110 & 550 & 550 & 1000 & 2.48 & 81.2 \\
+Deep Ensemble & Caco-2 Permeability Efflux & NN-Cov & 10 & 110 & 550 & 550 & 500 & 2.44 & 79.9 \\
+Deep Ensemble & Caco-2 Permeability Efflux & Core-set & 10 & 110 & 550 & 550 & 1000 & 2.57 & 84.0 \\
+Deep Ensemble & Caco-2 Permeability Efflux & COVDROP & 10 & 110 & 550 & 550 & 500 & 2.43 & 79.4 \\
+Deep Ensemble & Caco-2 Permeability Efflux & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 2.40 & 78.6 \\
+Deep Ensemble & Caco-2 Permeability Efflux & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 2.39 & 78.2 \\
+Deep Ensemble & Caco-2 Permeability Efflux & Random & 10 & 110 & 550 & 550 & 0 & 2.38 & 77.8 \\
+Deep Ensemble & HLM CLint & BADGE & 10 & 110 & 550 & 550 & 1000 & 1.23 & 40.2 \\
+Deep Ensemble & HLM CLint & NN-Cov & 10 & 110 & 550 & 550 & 500 & 1.18 & 38.5 \\
+Deep Ensemble & HLM CLint & Core-set & 10 & 110 & 550 & 550 & 1000 & 1.27 & 41.4 \\
+Deep Ensemble & HLM CLint & COVDROP & 10 & 110 & 550 & 550 & 500 & 1.16 & 37.8 \\
+Deep Ensemble & HLM CLint & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 1.17 & 38.4 \\
+Deep Ensemble & HLM CLint & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 1.17 & 38.2 \\
+Deep Ensemble & HLM CLint & Random & 10 & 110 & 550 & 550 & 0 & 1.13 & 36.9 \\
+Deep Ensemble & KSOL & BADGE & 10 & 110 & 550 & 550 & 1000 & 2.01 & 65.9 \\
+Deep Ensemble & KSOL & NN-Cov & 10 & 110 & 550 & 550 & 500 & 1.79 & 58.5 \\
+Deep Ensemble & KSOL & Core-set & 10 & 110 & 550 & 550 & 1000 & 2.00 & 65.6 \\
+Deep Ensemble & KSOL & COVDROP & 10 & 110 & 550 & 550 & 500 & 1.80 & 59.0 \\
+Deep Ensemble & KSOL & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 1.83 & 59.7 \\
+Deep Ensemble & KSOL & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 1.88 & 61.4 \\
+Deep Ensemble & KSOL & Random & 10 & 110 & 550 & 550 & 0 & 1.86 & 60.8 \\
+Deep Ensemble & LogD & BADGE & 10 & 110 & 550 & 550 & 1000 & 1.54 & 50.4 \\
+Deep Ensemble & LogD & NN-Cov & 10 & 110 & 550 & 550 & 500 & 1.40 & 45.7 \\
+Deep Ensemble & LogD & Core-set & 10 & 110 & 550 & 550 & 1000 & 1.57 & 51.5 \\
+Deep Ensemble & LogD & COVDROP & 10 & 110 & 550 & 550 & 500 & 1.45 & 47.4 \\
+Deep Ensemble & LogD & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 1.41 & 46.1 \\
+Deep Ensemble & LogD & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 1.40 & 45.7 \\
+Deep Ensemble & LogD & Random & 10 & 110 & 550 & 550 & 0 & 1.37 & 44.9 \\
+Deep Ensemble & MBPB & BADGE & 10 & 107 & 535 & 535 & 970 & 1.00 & 33.7 \\
+Deep Ensemble & MBPB & NN-Cov & 10 & 107 & 535 & 535 & 485 & 0.98 & 32.8 \\
+Deep Ensemble & MBPB & Core-set & 10 & 107 & 535 & 535 & 970 & 1.01 & 33.9 \\
+Deep Ensemble & MBPB & COVDROP & 10 & 107 & 535 & 535 & 485 & 0.98 & 33.1 \\
+Deep Ensemble & MBPB & Epistemic Top-k & 10 & 107 & 535 & 535 & 485 & 0.96 & 32.4 \\
+Deep Ensemble & MBPB & Noise-Aware & 10 & 107 & 535 & 535 & 485 & 0.98 & 33.1 \\
+Deep Ensemble & MBPB & Random & 10 & 107 & 535 & 535 & 0 & 0.97 & 32.5 \\
+Deep Ensemble & MLM CLint & BADGE & 10 & 110 & 550 & 550 & 1000 & 1.32 & 43.3 \\
+Deep Ensemble & MLM CLint & NN-Cov & 10 & 110 & 550 & 550 & 500 & 1.23 & 40.2 \\
+Deep Ensemble & MLM CLint & Core-set & 10 & 110 & 550 & 550 & 1000 & 1.34 & 43.8 \\
+Deep Ensemble & MLM CLint & COVDROP & 10 & 110 & 550 & 550 & 500 & 1.24 & 40.7 \\
+Deep Ensemble & MLM CLint & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 1.25 & 40.7 \\
+Deep Ensemble & MLM CLint & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 1.25 & 41.0 \\
+Deep Ensemble & MLM CLint & Random & 10 & 110 & 550 & 550 & 0 & 1.18 & 38.6 \\
+Deep Ensemble & MPPB & BADGE & 10 & 110 & 550 & 550 & 1000 & 1.12 & 36.7 \\
+Deep Ensemble & MPPB & NN-Cov & 10 & 110 & 550 & 550 & 500 & 1.08 & 35.5 \\
+Deep Ensemble & MPPB & Core-set & 10 & 110 & 550 & 550 & 1000 & 1.13 & 36.9 \\
+Deep Ensemble & MPPB & COVDROP & 10 & 110 & 550 & 550 & 500 & 1.07 & 35.0 \\
+Deep Ensemble & MPPB & Epistemic Top-k & 10 & 110 & 550 & 550 & 500 & 1.06 & 34.7 \\
+Deep Ensemble & MPPB & Noise-Aware & 10 & 110 & 550 & 550 & 500 & 1.08 & 35.4 \\
+Deep Ensemble & MPPB & Random & 10 & 110 & 550 & 550 & 0 & 1.05 & 34.3 \\
+MC Dropout & Caco-2 Papp A->B & BADGE & 10 & 110 & 110 & 14080 & 10560 & 0.97 & 31.8 \\
+MC Dropout & Caco-2 Papp A->B & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 1.53 & 50.2 \\
+MC Dropout & Caco-2 Papp A->B & Core-set & 10 & 110 & 110 & 14080 & 10560 & 0.98 & 32.0 \\
+MC Dropout & Caco-2 Papp A->B & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 1.27 & 41.7 \\
+MC Dropout & Caco-2 Papp A->B & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 1.25 & 40.9 \\
+MC Dropout & Caco-2 Papp A->B & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 1.26 & 41.1 \\
+MC Dropout & Caco-2 Papp A->B & Random & 10 & 110 & 110 & 14080 & 0 & 0.95 & 31.1 \\
+MC Dropout & Caco-2 Permeability Efflux & BADGE & 10 & 110 & 110 & 14080 & 10560 & 0.92 & 30.3 \\
+MC Dropout & Caco-2 Permeability Efflux & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 1.48 & 48.5 \\
+MC Dropout & Caco-2 Permeability Efflux & Core-set & 10 & 110 & 110 & 14080 & 10560 & 1.54 & 50.4 \\
+MC Dropout & Caco-2 Permeability Efflux & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 2.06 & 67.5 \\
+MC Dropout & Caco-2 Permeability Efflux & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 3.74 & 122.5 \\
+MC Dropout & Caco-2 Permeability Efflux & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 3.51 & 114.8 \\
+MC Dropout & Caco-2 Permeability Efflux & Random & 10 & 110 & 110 & 14080 & 0 & 2.87 & 93.8 \\
+MC Dropout & HLM CLint & BADGE & 10 & 110 & 110 & 14080 & 10560 & 1.42 & 46.3 \\
+MC Dropout & HLM CLint & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 1.99 & 65.0 \\
+MC Dropout & HLM CLint & Core-set & 10 & 110 & 110 & 14080 & 10560 & 1.42 & 46.6 \\
+MC Dropout & HLM CLint & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 1.70 & 55.7 \\
+MC Dropout & HLM CLint & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 1.69 & 55.5 \\
+MC Dropout & HLM CLint & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 1.68 & 55.0 \\
+MC Dropout & HLM CLint & Random & 10 & 110 & 110 & 14080 & 0 & 1.44 & 47.1 \\
+MC Dropout & KSOL & BADGE & 10 & 110 & 110 & 14080 & 10560 & 1.99 & 65.3 \\
+MC Dropout & KSOL & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 2.60 & 85.0 \\
+MC Dropout & KSOL & Core-set & 10 & 110 & 110 & 14080 & 10560 & 2.02 & 66.0 \\
+MC Dropout & KSOL & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 2.30 & 75.2 \\
+MC Dropout & KSOL & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 2.31 & 75.7 \\
+MC Dropout & KSOL & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 2.28 & 74.7 \\
+MC Dropout & KSOL & Random & 10 & 110 & 110 & 14080 & 0 & 2.01 & 65.7 \\
+MC Dropout & LogD & BADGE & 10 & 110 & 110 & 14080 & 10560 & 1.85 & 60.6 \\
+MC Dropout & LogD & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 2.39 & 78.3 \\
+MC Dropout & LogD & Core-set & 10 & 110 & 110 & 14080 & 10560 & 1.90 & 62.0 \\
+MC Dropout & LogD & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 2.13 & 69.8 \\
+MC Dropout & LogD & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 2.11 & 69.0 \\
+MC Dropout & LogD & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 2.11 & 69.0 \\
+MC Dropout & LogD & Random & 10 & 110 & 110 & 14080 & 0 & 1.82 & 59.4 \\
+MC Dropout & MBPB & BADGE & 10 & 107 & 107 & 13696 & 10272 & 0.54 & 18.2 \\
+MC Dropout & MBPB & NN-Cov & 10 & 107 & 107 & 13696 & 10272 & 0.83 & 28.0 \\
+MC Dropout & MBPB & Core-set & 10 & 107 & 107 & 13696 & 10272 & 0.54 & 18.2 \\
+MC Dropout & MBPB & COVDROP & 10 & 107 & 107 & 13696 & 10272 & 0.69 & 23.1 \\
+MC Dropout & MBPB & Epistemic Top-k & 10 & 107 & 107 & 13696 & 10272 & 0.68 & 23.0 \\
+MC Dropout & MBPB & Noise-Aware & 10 & 107 & 107 & 13696 & 10272 & 0.68 & 22.7 \\
+MC Dropout & MBPB & Random & 10 & 107 & 107 & 13696 & 0 & 0.54 & 18.3 \\
+MC Dropout & MLM CLint & BADGE & 10 & 110 & 110 & 14080 & 10560 & 1.70 & 55.6 \\
+MC Dropout & MLM CLint & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 2.29 & 75.0 \\
+MC Dropout & MLM CLint & Core-set & 10 & 110 & 110 & 14080 & 10560 & 1.72 & 56.4 \\
+MC Dropout & MLM CLint & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 2.00 & 65.5 \\
+MC Dropout & MLM CLint & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 1.98 & 64.9 \\
+MC Dropout & MLM CLint & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 1.98 & 64.8 \\
+MC Dropout & MLM CLint & Random & 10 & 110 & 110 & 14080 & 0 & 1.71 & 56.1 \\
+MC Dropout & MPPB & BADGE & 10 & 110 & 110 & 14080 & 10560 & 0.70 & 22.9 \\
+MC Dropout & MPPB & NN-Cov & 10 & 110 & 110 & 14080 & 10560 & 1.19 & 39.0 \\
+MC Dropout & MPPB & Core-set & 10 & 110 & 110 & 14080 & 10560 & 0.69 & 22.7 \\
+MC Dropout & MPPB & COVDROP & 10 & 110 & 110 & 14080 & 10560 & 0.94 & 30.8 \\
+MC Dropout & MPPB & Epistemic Top-k & 10 & 110 & 110 & 14080 & 10560 & 0.93 & 30.6 \\
+MC Dropout & MPPB & Noise-Aware & 10 & 110 & 110 & 14080 & 10560 & 0.93 & 30.4 \\
+MC Dropout & MPPB & Random & 10 & 110 & 110 & 14080 & 0 & 0.68 & 22.4 \\
+\end{longtable}
+}
+\end{landscape}
