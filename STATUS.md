@@ -11,11 +11,11 @@ The locked benchmark protocol and scientific invariants remain defined in `AGENT
 The user asked for a point-by-point review response and careful verification of disputed comments. This manuscript-only work supersedes the task queue while Task 10's GPU array is running; no running code or model artifacts were changed.
 
 - Corrected the prior-work characterization of Bailey, Masood, Yang, Yin, and Chen against their primary publications. The reviewer is right that the old two-strategy/two-endpoint generalization was false; the review's separate count of five datasets for Masood is not supported by Masood's paper, which reports Tox21 and ClinTox.
-- Clarified that the original benchmark fits target transforms on all training-pool labels, including not-yet-acquired labels, but not validation or test labels. This is retrospective pool-label leakage and remains a scientific limitation until a corrected eight-endpoint rerun. The ongoing similarity study uses initial-label-only fitting. Added per-seed power parameters and a seed-0 before/after distribution figure to the supplement.
+- Clarified that the original benchmark fits target transforms on all training-pool labels, including not-yet-acquired labels, but not validation or test labels. This is retrospective pool-label leakage and remains a scientific limitation until a corrected eight-endpoint rerun. The completed similarity study uses initial-label-only fitting. Added per-seed power parameters and a seed-0 before/after distribution figure to the supplement.
 - Clarified the organizer blind-test distinction, fixed hyperparameters, batch-size choice, single-task rationale, descriptor choices, and NLL equation. Added acquisition-signal and mean-rank summaries. Qualified the released `covdrop` implementation as a greedy COVDROP-style variant rather than Bailey's exact optimizer. Replaced Figure 1's molecule icon and the ambiguous UMAP panel; regenerated the remaining KSOL cluster-size figure from locked split artifacts.
 - Wrote `jcim_review_response.tex` as a local, Git-excluded confidential response map. It distinguishes completed manuscript edits from open RF-AL, fusion/single-head, training-error, independent-dataset, policy-schedule, and original-transform-rerun experiments. It must not be published or submitted as a completed rebuttal while those points remain open.
 
-## User-Directed Task 10 Similarity Gradient — ACTIVE 2026-12-02
+## User-Directed Task 10 Similarity Gradient — COMPLETED 2026-12-10
 
 The user selected the random → Bemis–Murcko scaffold → strict cluster
 sensitivity study as the next task. This explicit direction supersedes the
@@ -43,18 +43,33 @@ queue order while Task 9 remains blocked.
   for reproduction of the original benchmark. This avoids fitting on labels
   of unacquired pool molecules in the new study.
 - Prepared `slurm/similarity/run_cell.sbatch` and seed-paired learning-curve,
-  final-round, and split-interaction analysis. The 180-task GPU array was
-  submitted as job 3861 on 2026-12-02; it is still running as of 2026-12-03.
-  Full study completion requires all 180 model cells, backend joint validation,
-  acquisition-identity checks, and the final statistical analysis.
+  final-round, and split-interaction analysis. The original array and recovery
+  arrays completed all 180 model cells by 2026-12-10. The full joint validator
+  passed all 90 paired split/seed/endpoint cells, including acquisition identity.
+  All 540 method trajectories reached round 10. The analysis produced 11,880
+  curve rows, 2,160 per-seed summaries, and 288 paired tests.
+- The prespecified primary RMSE rounds-1--10 analysis found no BH-significant
+  split interaction among 36 comparisons (minimum q=0.650). Three of 36
+  within-split acquisition comparisons beat matched random after correction:
+  Deep-Ensemble Core-set and Epistemic on cluster Efflux (q=0.035 each) and
+  MC-Dropout Core-set on scaffold KSOL (q=0.047). These do not establish
+  similarity-dependent acquisition benefit.
+- A single MC-Dropout random-split Efflux seed-3, random-policy round-6 test
+  prediction was capped at 1,000,000 during inverse Box--Cox transformation;
+  round RMSE reached 48,112.24. This dominates the corresponding mean AL-minus-
+  random effects. The manuscript/supplement disclose it and the full-scale
+  curve includes an ordinary-range inset. The original locked benchmark was
+  not changed. Figures and generated CSVs remain Git-ignored by policy.
+- Added the completed study to `paper.tex`, `supplementary.tex`, and the local
+  confidential response map. All three TeX sources compile with Tectonic.
 - A one-seed, one-endpoint, one-round CPU smoke for both backends passed on the
   HLM CLint scaffold split with initial-label-only transform fitting. Both
   output schemas and the joint backend validator passed; run metadata records
   the transform fit scope and the 200 → 232 labeled-count change. Focused
   split tests (3), analysis arithmetic tests (1), existing paired-analysis
   tests (6), Python compilation, shell syntax, and `sbatch --test-only` passed.
-  The smoke used a two-member ensemble and fast mode; paper-mode CUDA cells
-  remain unrun.
+  The smoke used a two-member ensemble and fast mode; the later full paper-mode
+  CUDA cells all completed as described above.
 
 ## User-Directed Manuscript Revision — Completed 2026-09-18
 
@@ -402,7 +417,7 @@ wave  array_job  regime         backend         tasks   dependency
 
 Task 9 remains active but blocked pending recovery authorization. After all jobs complete: validate both regimes jointly, independently confirm random-acquisition identity for every matched round, run `initialization_ablation_analysis.py`, update manuscript/supplement if warranted, and only then mark Task 9 complete.
 
-### Task 10 — Run a distribution-shift sensitivity study (**ACTIVE — SUBMITTED, AWAITING RESULTS**)
+### Task 10 — Run a distribution-shift sensitivity study (**COMPLETED 2026-12-10**)
 
 Test whether acquisition effectiveness changes across:
 

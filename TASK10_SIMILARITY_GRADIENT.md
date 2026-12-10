@@ -1,4 +1,4 @@
-# Task 10: chemical-similarity gradient
+# Task 10: chemical-similarity gradient — completed 2026-12-10
 
 This study asks whether Epistemic Top-k and Core-set change their advantage over
 matched random acquisition as the test molecules become less similar to the
@@ -194,3 +194,34 @@ singularity exec -B "$PWD:/work" images/active-learning.sif \
 `similarity_analysis.py` requires complete rounds 0–10 for all cells and
 verifies test-set alignment across methods before calculating effects. Figures
 and machine-readable analysis files stay under the ignored analysis root.
+
+## Final run and interpretation
+
+The original job 3861 and recovery arrays 4076, 4101, 4133, and 4293 produced
+all 180 split/backend/endpoint/seed cells. The final recovery group ended on
+2026-12-10 at 09:09 CET. All 540 method-level trajectories contain rounds
+0–10. The full Singularity validation command above passed all 90 paired
+cells, including random-acquisition identity across backends. The prescribed
+analysis command completed with 11,880 learning-curve rows, 2,160 per-seed
+summaries, and 288 tests. Its outputs are under ignored
+`analysis/similarity_study/`.
+
+For the prespecified primary outcome, 36 seed-paired split interactions were
+tested and none survived BH adjustment (minimum q=0.650). Of the separate 36
+within-split acquisition-versus-random tests, three survived: Deep-Ensemble
+Core-set and Epistemic Top-k in cluster Efflux (effects -0.053 and -0.071 RMSE;
+q=0.035 each), and MC-Dropout Core-set in scaffold KSOL (effect -1.830;
+q=0.047). These are not evidence that an acquisition effect changes across
+split regimes. The study has limited resolution with ten seeds and remains
+restricted to one source dataset, three endpoints, and one predictor
+architecture per backend.
+
+One numerical outlier must accompany any summary of the Efflux random split:
+MC-Dropout seed 3, random acquisition, round 6 has a test prediction capped
+at 1,000,000 by the inverse Box–Cox implementation; the observed value is
+5.94 and round RMSE is 48,112.24. The resulting roughly -483 mean
+acquisition-minus-random effects in that split are dominated by this one
+prediction. Exploratory median seed effects are -0.412 (Core-set) and -0.151
+(Epistemic), and no post-hoc value replaces the prespecified analysis. The
+published curve preserves the spike and adds an ordinary-range inset. The
+main manuscript and supplement disclose this limitation.

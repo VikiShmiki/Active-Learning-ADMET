@@ -145,11 +145,32 @@ def plot_curves(curves: pd.DataFrame, out_dir: Path, endpoints: list[str]) -> No
                 ax.set_xlabel("Acquisition round")
                 ax.set_ylabel("Test RMSE (original units)")
                 ax.set_xticks(range(0, 11, 2))
+                if (backend == "mc_dropout" and endpoint == "Caco-2 Permeability Efflux"
+                        and mode == "random"):
+                    # Keep the capped inverse-transform prediction visible in the
+                    # main panel while showing the ordinary range in an inset.
+                    inset = ax.inset_axes([0.10, 0.42, 0.58, 0.46])
+                    for line in ax.lines:
+                        detail_y = np.asarray(line.get_ydata(), dtype=float).copy()
+                        detail_y[detail_y > 20] = np.nan
+                        inset.plot(line.get_xdata(), detail_y,
+                                   color=line.get_color(), linewidth=1.2)
+                    inset.set_xlim(0, 10)
+                    inset.set_ylim(5, 20)
+                    inset.set_xticks([0, 5, 10])
+                    inset.set_title("5--20 RMSE detail", fontsize=8)
+                    inset.tick_params(labelsize=7)
+                    ax.text(0.98, 0.98, "Round 6: one capped\nprediction at $10^6$",
+                            transform=ax.transAxes, ha="right", va="top", fontsize=8)
         handles, names = axes[0, 0].get_legend_handles_labels()
-        fig.legend(handles, names, loc="upper center", ncol=3, frameon=False)
-        fig.suptitle(f"{backend}: seed mean and 10th–90th percentile", y=1.02)
-        fig.tight_layout()
+        backend_label = {"mc_dropout": "MC Dropout", "deep_ensemble": "Deep Ensemble"}[backend]
+        fig.suptitle(f"{backend_label}: seed mean and 10th–90th percentile", y=0.995)
+        fig.legend(handles, names, loc="upper center", ncol=3, frameon=False,
+                   bbox_to_anchor=(0.5, 0.962))
+        fig.tight_layout(rect=(0, 0, 1, 0.925))
         fig.savefig(out_dir / f"learning_curves_{backend}.pdf", bbox_inches="tight")
+        fig.savefig(out_dir / f"learning_curves_{backend}.png", dpi=180,
+                    bbox_inches="tight")
         plt.close(fig)
 
 

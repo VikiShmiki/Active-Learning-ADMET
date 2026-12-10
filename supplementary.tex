@@ -53,7 +53,7 @@
 \renewcommand{\thesection}{S\arabic{section}}
 \setcounter{secnumdepth}{0}
 
-\title{Supplementary Materials\\[0.3em]\large When Does Active Learning Improve ADMET Prediction?\\[0.2em]\large A Stress Test under Strict Chemotype-Cluster Extrapolation}
+\title{Supplementary Materials\\[0.3em]\large When Does Active Learning Improve ADMET Prediction?\\[0.2em]\large A Multi-Endpoint Benchmark}
 \author{Viktor Najdovski, Jana Hristova, Viktorija Vodilovska, Ilinka Ivanoska}
 \date{}
 
@@ -62,9 +62,9 @@
 
 \section{Overview}
 
-This concise supplement documents a controlled stress test under strict chemotype-cluster extrapolation. Whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. It contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report for the eight-endpoint, protocol-matched benchmark. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
+This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a separate three-endpoint chemical-similarity sensitivity study. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
 
-All results use the final validated paper-ready roots. No training, acquisition, split, calibration, or result-filtering inputs were changed to prepare these materials. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters here, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
+The eight-endpoint results use the final validated paper-ready roots; the similarity study uses a separate validated output root and leaves those original artifacts unchanged. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters in the original benchmark, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
 
 \section{Locked Protocol}
 
@@ -233,6 +233,63 @@ For RMSE, the seven BH discoveries all favor Deep Ensemble: KSOL under Random, E
 \end{figure}
 
 Full per-cell records report the effect size, seed-bootstrap interval, exact sign-flip p-value, BH q-value, raw and adjusted decisions, exact sign-test sensitivity result, seed identifiers and differences, family size, $B$, and actual round range. They are regenerated in the accompanying machine-readable supplementary artifact set.
+
+\section{Chemical-Similarity Gradient Sensitivity Study}
+\label{sec:supp_similarity_gradient}
+
+This separate study retains the same molecular predictor and ten acquisition rounds but evaluates three partitions for each of KSOL, HLM CLint, and Caco-2 Efflux Ratio. Each partition uses ten paired seeds, both backends, and random, Epistemic Top-$k$, and Core-set acquisition. The 200 initial molecules are chosen uniformly without target labels. Target-transform parameters are fitted on those initial labels only and held fixed over subsequent rounds. The original eight-endpoint benchmark used target-stratified initialization and training-pool transform fitting, so its numerical results cannot be pooled with this study. All 180 split--backend--endpoint--seed runs and 540 method trajectories reached round 10 and passed the joint backend and acquisition-identity validator.
+
+The median over seeds of each test molecule's nearest-training-pool ECFP Tanimoto similarity shows the intended ordered separation for all 30 endpoint--seed combinations:
+
+\begin{table}[H]
+\centering
+\caption{Median test-to-nearest-training-pool ECFP similarity across ten seeds. The scaffold arm excludes shared Bemis--Murcko scaffolds by construction; the strict-cluster arm can retain scaffold overlap despite lower ECFP similarity.}
+\label{tab:supp_similarity_overlap}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Endpoint & Random & Scaffold & Cluster \\
+\midrule
+KSOL & 0.775 & 0.728 & 0.598 \\
+HLM CLint & 0.770 & 0.714 & 0.595 \\
+Caco-2 Efflux Ratio & 0.765 & 0.705 & 0.568 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary quantity for each seed is mean test RMSE over rounds 1--10, in original target units. For each method and split, we subtract the matched random-acquisition value. Split interactions then subtract these within-split effects for the same seed, endpoint, and backend. Exact two-sided paired sign-flip tests use ten seeds; 10{,}000 seed-level bootstrap resamples provide 95\% intervals. Benjamini--Hochberg adjustment is applied separately to the 36 within-split and 36 split-interaction tests for each metric and summary. The final-round RMSE and analogous MAE analyses are secondary. Of the 36 primary split-interaction tests, none has $q<0.05$ (minimum $q=0.650$). Three of 36 primary within-split comparisons have $q<0.05$:
+
+\begin{table}[H]
+\centering
+\caption{Primary within-split acquisition effects that survive adjustment. Negative acquisition-minus-random effects favor acquisition. These are within-split results, not significant split interactions.}
+\label{tab:supp_similarity_discoveries}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Backend & Endpoint & Split & Method & Mean $\Delta$RMSE & BH $q$ \\
+\midrule
+Deep Ensemble & Efflux & Cluster & Core-set & $-0.053$ & 0.035 \\
+Deep Ensemble & Efflux & Cluster & Epistemic Top-$k$ & $-0.071$ & 0.035 \\
+MC Dropout & KSOL & Scaffold & Core-set & $-1.830$ & 0.047 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figures~\ref{fig:supp_similarity_mc} and~\ref{fig:supp_similarity_de} show every round for the three studied endpoints and splits. Lines are means of ten seeds; shaded bands are the 10th--90th percentile across seeds, not confidence intervals. In the MC-Dropout random-split Efflux panel, one seed's random-acquisition round-6 prediction reaches the inverse-Box--Cox cap of $10^6$ for a test molecule with observed value 5.94, causing that seed's round RMSE to reach 48{,}112.24. The full-scale panel preserves this event; an inset shows the ordinary 5--20 RMSE range. It makes the corresponding random-split mean effects (approximately $-483$ for both methods) unrepresentative of typical seeds. Exploratory medians of the ten seed effects are $-0.412$ for Core-set and $-0.151$ for Epistemic Top-$k$; these were not substituted into the prespecified tests. No claim about similarity dependence rests on that extreme mean.
+
+\begin{figure}[H]
+\centering
+\SuppFig[width=\textwidth,height=0.86\textheight,keepaspectratio]{similarity_gradient_mc_dropout.png}
+\caption{MC-Dropout test-RMSE learning curves across random, scaffold, and cluster splits. The random-split Efflux panel displays the capped-prediction spike on its full scale and includes an ordinary-range inset.}
+\label{fig:supp_similarity_mc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\SuppFig[width=\textwidth,height=0.86\textheight,keepaspectratio]{similarity_gradient_deep_ensemble.png}
+\caption{Deep-Ensemble test-RMSE learning curves across random, scaffold, and cluster splits, with the same endpoint and method layout as Figure~\ref{fig:supp_similarity_mc}.}
+\label{fig:supp_similarity_de}
+\end{figure}
+
+This study uses one source dataset, three endpoints, and one predictor architecture per backend. The split regimes also change the identities and sizes of training and test partitions. Seed-paired differences of acquisition effects control the within-split random baseline but do not isolate chemical similarity as the sole cause of a contrast. The absence of adjusted discoveries is not an equivalence test.
 
 \section{Fixed-Data Random Forest Baseline}
 
