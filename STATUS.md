@@ -6,6 +6,31 @@ Revise the ADMET active-learning manuscript in response to the mentor's major-re
 
 The locked benchmark protocol and scientific invariants remain defined in `AGENTS.md`. The new sensitivity studies are protocol extensions and must use separate split/output/analysis roots; they must not overwrite or silently modify the validated benchmark artifacts.
 
+## User-Directed Targeted Transform Sensitivity — SUBMITTED 2026-12-17
+
+The user authorized a small targeted run to assess how the original
+training-pool target-transform fit and target-informed initialization affect
+the acquisition conclusions. `TARGETED_TRANSFORM_SENSITIVITY.md` prespecifies
+two transformed endpoints (HLM CLint and Efflux), ten paired seeds, both
+backends, and Random/Epistemic/Core-set acquisition. The new 40 cells keep the
+locked strict-cluster partition and target-stratified initial 200 molecules,
+but fit transform parameters only on those 200 labels. The original benchmark
+and completed Task 10 cluster arm provide the two comparison arms. This
+isolates transform fit scope in the original-versus-new comparison; the
+new-versus-uniform comparison tests the complete initialization workflow.
+Endpoint-wide transform-family choice remains a disclosed caveat.
+
+The group script `slurm/transform_fit_sensitivity/run_group.sbatch` maps 40
+cells into five sequential eight-cell array tasks, throttled to one active
+task and capped at 24 hours per task. Split identity, availability of all
+original and Task 10 comparison prediction files, 40 empty unique output
+roots, shell/Python syntax, and `sbatch --test-only` passed. Submitted as
+SLURM array **4600** on `openlab-queue`; at submission it was pending for
+resources. New outputs are isolated under ignored
+`out_transform_fit_sensitivity/target_stratified_initial_fit/`. The paired
+analysis is implemented in `code/shared/transform_fit_sensitivity_analysis.py`;
+no result is claimed before all cells and metadata pass validation.
+
 ## User-Directed JCIM Review Response — IN PROGRESS 2026-12-03
 
 The user asked for a point-by-point review response and careful verification of disputed comments. The local confidential response map now records the completed Task 10 results as well as the remaining experiments. The manuscript and reviewer-response work remains in progress.
