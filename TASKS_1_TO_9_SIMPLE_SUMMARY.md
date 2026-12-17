@@ -22,7 +22,7 @@ and sensitivity checks around that benchmark.
 | 6 | Narrow the scientific claim | Complete |
 | 7 | Correct conformal and causal wording | Complete |
 | 8 | Add a classical Random Forest baseline | Complete |
-| 9 | Test alternative initial labeled sets | GPU runs in progress |
+| 9 | Test alternative initial labeled sets | Incomplete run; recovery pending |
 
 ---
 

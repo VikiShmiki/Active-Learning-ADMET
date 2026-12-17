@@ -8,7 +8,7 @@ The locked benchmark protocol and scientific invariants remain defined in `AGENT
 
 ## User-Directed JCIM Review Response — IN PROGRESS 2026-12-03
 
-The user asked for a point-by-point review response and careful verification of disputed comments. This manuscript-only work supersedes the task queue while Task 10's GPU array is running; no running code or model artifacts were changed.
+The user asked for a point-by-point review response and careful verification of disputed comments. The local confidential response map now records the completed Task 10 results as well as the remaining experiments. The manuscript and reviewer-response work remains in progress.
 
 - Corrected the prior-work characterization of Bailey, Masood, Yang, Yin, and Chen against their primary publications. The reviewer is right that the old two-strategy/two-endpoint generalization was false; the review's separate count of five datasets for Masood is not supported by Masood's paper, which reports Tox21 and ClinTox.
 - Clarified that the original benchmark fits target transforms on all training-pool labels, including not-yet-acquired labels, but not validation or test labels. This is retrospective pool-label leakage and remains a scientific limitation until a corrected eight-endpoint rerun. The completed similarity study uses initial-label-only fitting. Added per-seed power parameters and a seed-0 before/after distribution figure to the supplement.
@@ -59,7 +59,8 @@ queue order while Task 9 remains blocked.
   round RMSE reached 48,112.24. This dominates the corresponding mean AL-minus-
   random effects. The manuscript/supplement disclose it and the full-scale
   curve includes an ordinary-range inset. The original locked benchmark was
-  not changed. Figures and generated CSVs remain Git-ignored by policy.
+  not changed. Validated figures, CSVs, and split artifacts were subsequently
+  published to GitHub at commit `32ff359`; full raw run trees remain local.
 - Added the completed study to `paper.tex`, `supplementary.tex`, and the local
   confidential response map. All three TeX sources compile with Tectonic.
 - A one-seed, one-endpoint, one-round CPU smoke for both backends passed on the
@@ -116,9 +117,7 @@ analysis/final_paper_ready/
 
 These roots contain the eight paper endpoints under the matched final configuration (`initial_labeled_size=200`, `dropout=0.20`). Schema validation and joint-backend validation passed through the final common round. MBPB seeds 0, 5, and 6 lack round-10 artifacts for every method in both backends, so the existing analysis uses the final common available round for those matched cases.
 
-The model outputs remain valid, but the manuscript's inferential claims are now **provisional**. `code/shared/paired_analysis.py` currently bootstraps test molecules within each seed and then averages the bootstrap draws across the observed seeds. It does not resample the ten seed-level differences. Therefore, the current confidence intervals condition on the observed seeds and do not fully represent split/run variability.
-
-A preliminary, non-authoritative exact sign-flip check using the existing final RMSE seed-level differences found:
+The corrected paper-ready analysis treats the ten paired seeds as experimental replicates, uses seed-bootstrap confidence intervals and exact paired sign-flip tests, and applies Benjamini--Hochberg correction within prespecified families. For final RMSE, no acquisition-versus-random comparison survives the adjusted threshold across 48 tests per backend. The earlier molecule-bootstrap results below are historical and must not be used as current inference:
 
 ```text
                          Existing CI-significant   Raw sign-flip p<0.05   BH q<0.05/48
@@ -126,7 +125,7 @@ MC Dropout                         26                       5                  0
 Deep Ensemble                     19                       2                  0
 ```
 
-This diagnostic must not be quoted as a final result. It establishes that Tasks 1--3 are mandatory before the abstract, tables, or significance counts can be treated as paper-ready.
+The manuscript and supplement use the corrected analysis. Scientific limitations still include the original benchmark's training-pool transform fitting, target-informed initialization, one architecture and dataset, and non-identical BADGE/Core-set implementations across backends.
 
 ## Submission Assets
 
@@ -137,12 +136,13 @@ paper.tex
 supplementary.tex
 toc.tex
 supplementary/
+clusters.png
 uncertainty_quality_vs_acquisition_gain.png
 batch_diversity_vs_next_gain.png
-overleaf_upload_2026-07-29.zip
+overleaf_upload_2026-12-10.zip
 ```
 
-`umap.png` and `clusters.png` are still absent from this repository and must be retained from the existing Overleaf project or recovered from their original source. The upload ZIP predates the statistical revision and must be rebuilt after Tasks 1--7. A TeX-enabled compile and visual proof remain required after manuscript regeneration.
+The December 10 upload ZIP compiles all three TeX documents locally. The root figures, supplementary assets, split artifacts, and validated analysis snapshots are now versioned in GitHub; the ZIP and confidential internal review-response map remain local. A final author proof is still needed after any further scientific revisions.
 
 ## Ordered Task Queue
 
