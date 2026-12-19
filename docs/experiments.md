@@ -135,3 +135,10 @@ choice under random and epistemic acquisition.
   sequentially throttled to one GPU. Each group runs ten endpoint–variant
   cells for one seed. Output is under `out_architecture_ablation/`. Each
   cell includes two method trajectories and per-round architecture metadata.
+
+Array 4678 was submitted after a CPU smoke check of all five variants and
+both acquisition policies. The architecture comparison is separate from
+the older staged initialization ablation. On completion, run
+`code/shared/architecture_ablation_analysis.py` against the new run root.
+It validates the budget, metadata, test molecules, starting sets, and
+matched random selections before summarizing the paired effects.

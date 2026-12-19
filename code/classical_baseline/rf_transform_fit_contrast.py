@@ -149,8 +149,8 @@ def main() -> None:
         "n_seeds": 10, "n_boot": args.n_boot, "bootstrap_seed": args.bootstrap_seed,
         "note": ("RF acquisition backend. Statistical primitives imported verbatim from "
                  "code/shared/initialization_ablation_analysis.py, matching the GNN "
-                 "transform-fit sensitivity study. MBPB has 10 rounds (0-9) because its "
-                 "pool exhausts; its curve summary averages rounds 1-9."),
+                 "transform-fit sensitivity study. For MBPB, seeds 0, 5, and 6 end at round 9 "
+                 "and the remaining seeds end at round 10 in both fit scopes."),
     }, indent=2, sort_keys=True))
 
     pd.set_option("display.width", 200)

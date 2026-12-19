@@ -36,6 +36,7 @@ analysis/archive_pre_seed_inference_*/
 analysis/task*_tmp/
 analysis/similarity_study/
 analysis/transform_fit_sensitivity/
+analysis/architecture_ablation/
 analysis/rf_active_learning/
 analysis/rf_transform_fit_contrast/
 analysis/local_similarity/

@@ -1,0 +1,29 @@
+% Original ACS TOC schematic. Natural size is 8.10 cm by 4.17 cm.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+    line cap=round,line join=round,>=Stealth]
+\path[use as bounding box] (0,0) rectangle (8.10,4.17);
+\definecolor{TocInk}{HTML}{182B42}
+\definecolor{TocBlue}{HTML}{245C89}
+\definecolor{TocGreen}{HTML}{206C5C}
+\definecolor{TocOrange}{HTML}{99501E}
+\color{TocInk}
+\node[font=\sffamily\bfseries\small] at (4.05,3.87) {Active learning for eight ADMET assays};
+\draw[rounded corners=3pt,fill=TocBlue!6,draw=TocBlue!55] (0.17,0.98) rectangle (2.42,3.49);
+\draw[rounded corners=3pt,fill=TocGreen!6,draw=TocGreen!55] (2.94,0.98) rectangle (5.16,3.49);
+\draw[rounded corners=3pt,fill=TocOrange!6,draw=TocOrange!55] (5.68,0.98) rectangle (7.93,3.49);
+\draw[->,TocInk,thick] (2.52,2.20)--(2.84,2.20);
+\draw[->,TocInk,thick] (5.26,2.20)--(5.58,2.20);
+\node[font=\sffamily\bfseries\footnotesize] at (1.295,3.17) {Cluster split};
+\foreach \x/\y in {0.52/2.48,0.74/2.64,0.78/2.37,1.0/2.47,0.6/2.22}
+  \fill[TocBlue] (\x,\y) circle (0.065);
+\foreach \x/\y in {1.51/2.22,1.73/2.34,1.84/2.11,2.07/2.25,1.84/2.43}
+  \draw[TocBlue,line width=0.6pt] (\x,\y) circle (0.065);
+\node[align=center] at (1.295,1.53) {Pool and\\held-out test};
+\node[font=\sffamily\bfseries\footnotesize] at (4.05,3.17) {Predictors};
+\node[align=center,text=TocGreen] at (4.05,2.52) {MC Dropout\\Deep Ensemble\\Random Forest};
+\node[align=center] at (4.05,1.43) {Matched labels\\under random};
+\node[font=\sffamily\bfseries\footnotesize] at (6.805,3.17) {Acquisition};
+\node[align=center,text=TocOrange] at (6.805,2.62) {Random\\vs.\ guided};
+\node[align=center] at (6.805,1.53) {Paired test\\RMSE};
+\node[font=\sffamily\bfseries\footnotesize] at (4.05,0.49) {Random acquisition remained competitive};
+\end{tikzpicture}

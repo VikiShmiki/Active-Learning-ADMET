@@ -50,7 +50,7 @@
 
 \section{Overview}
 
-This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a three-endpoint chemical-similarity sensitivity study and a targeted two-endpoint check of transform fitting and initialization. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
+This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a three-endpoint chemical-similarity sensitivity study and a targeted two-endpoint check of transform fitting and initialization. We also report the Random Forest active-learning runs and their fit-scope sensitivity analysis. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
 
 The eight-endpoint results use the final validated paper-ready roots; the similarity study uses a separate validated output root and leaves those original artifacts unchanged. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters in the original benchmark, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
 
@@ -437,5 +437,65 @@ Efflux Ratio & -0.513 & -0.597 & -0.613 & -0.572 & -0.540 & -0.528 & -0.556 & -0
 \caption{Raw (left) and standardized power-transformed (right) target distributions for seed 0, using only the original benchmark's training-pool rows for each transformed endpoint. The fitted $\lambda$ is shown in each transformed-panel title. These are descriptive distributions, not held-out performance estimates.}
 \label{fig:supp_transform_distributions}
 \end{figure}
+
+\section{Random Forest Active Learning}
+\label{sec:supp_rf_active_learning}
+
+The RF experiment repeats active learning on the eight locked endpoint partitions with ten seeds. The point predictor refits 500 bootstrap trees each round with square-root feature sampling and minimum leaf size one. A second 500-tree forest models squared out-of-bag residuals with minimum leaf size five. Prediction features are the ECFP4 bits and nine RDKit descriptors with median imputation from the current labeled set. The RF diversity rules use fingerprints and descriptors standardized to the current labeled set. The covariance rules use per-tree deviations among candidates shortlisted by full-pool tree disagreement. The weighted Core-set variant multiplies distance by the tree variance before ranking candidates. The main RF runs fit target transforms using the original full training-pool protocol.
+
+The random acquisition selections were identical in order across all three predictors in 1{,}594 total comparisons of RF with the two GNN backends across seeds, endpoints, and rounds. The three matched MBPB seed budgets end at round 9 (seeds 0, 5, and 6); all others end at round 10. Predictor differences in Table~\ref{tab:supp_rf_active_predictor} are RF RMSE minus the corresponding GNN RMSE and use data acquired by the random policy. Nominal 95\% intervals use 10{,}000 seed bootstrap resamples. Exact two-sided seed sign-flip tests are corrected in separate families of eight endpoint comparisons for RF versus each GNN. The within-RF comparison uses 56 method-versus-random tests as one family, including the RF-only weighted Core-set. None have adjusted $q<0.05$. The repository provides all per-policy effects and intervals, adjusted inference, and the full learning curves for all three predictors. Figure~\ref{fig:supp_rf_curves} shows the RF test trajectories.
+
+\begin{figure}[p]
+\centering
+\SuppFig[width=\textwidth,height=0.82\textheight,keepaspectratio]{rf_learning_curves.pdf}
+\caption{Random Forest test-RMSE learning curves for the locked cluster splits. Lines are seed means and bands show one sample standard deviation. Round~10 of MBPB summarizes seven seeds because the other three reached their final budgets at round~9.}
+\label{fig:supp_rf_curves}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Final-budget random-acquisition predictor comparisons. Negative differences favor RF. Entries report original-unit RMSE differences and nominal 95\% seed-bootstrap intervals. The q-values use the two separate eight-endpoint families.}
+\label{tab:supp_rf_active_predictor}
+\begin{tabular}{@{}lcrcr@{}}
+\toprule
+Endpoint & RF minus MC Dropout [95\% CI] & $q$ & RF minus Deep Ensemble [95\% CI] & $q$ \\
+\midrule
+LogD & $0.214$ [$0.162$, $0.266$] & 0.002 & $0.228$ [$0.179$, $0.279$] & 0.003 \\
+KSOL & $-8.977$ [$-12.451$, $-6.075$] & 0.002 & $1.420$ [$-0.464$, $3.223$] & 0.193 \\
+HLM CLint & $3.642$ [$2.270$, $5.114$] & 0.002 & $3.510$ [$2.104$, $4.984$] & 0.003 \\
+MLM CLint & $23.155$ [$8.029$, $42.158$] & 0.012 & $28.064$ [$13.213$, $45.867$] & 0.007 \\
+Caco-2 Papp A$\to$B & $-0.639$ [$-0.774$, $-0.520$] & 0.002 & $-0.372$ [$-0.519$, $-0.227$] & 0.005 \\
+Efflux & $0.515$ [$0.196$, $0.883$] & 0.002 & $0.459$ [$0.212$, $0.784$] & 0.003 \\
+MPPB & $3.291$ [$2.492$, $4.036$] & 0.002 & $3.639$ [$3.169$, $4.174$] & 0.003 \\
+MBPB & $2.070$ [$1.416$, $2.710$] & 0.002 & $2.180$ [$1.641$, $2.741$] & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also reran all RF policies on HLM CLint, MLM CLint, Efflux, MPPB, and MBPB after restricting the transform fit to the initial labels. The partitions, initial molecules, and transform families were held fixed. For both fit scopes, we subtract the matched random outcome from the policy outcome and then compare those differences within each seed. The primary outcome is mean RMSE over acquisition rounds 1 through the last available round for each seed. The 30 primary contrasts cover the five endpoints and the six shared non-random policies. No primary contrast survives BH correction (minimum $q=0.332$). No contrast survives correction within the final-round RMSE or the two MAE families. The initial set remains target-stratified.
+
+The 95\% Gaussian raw RF interval uses the sum of tree variance and the predicted squared residual as its variance. Calibration uses validation labels and the endpoint-specific interval construction described in the main text. Table~\ref{tab:supp_rf_interval} reports test coverage and width at the final budget, averaged over ten seeds and the seven shared policies. Raw intervals cover more than 95\% on all eight endpoints. Calibration narrows intervals, with large coverage deficits for HLM CLint and MBPB. For MBPB, all 14{,}819 final-budget RF intervals from the seven shared policies have equal stored lower and upper bounds. Reapplying the fitted transform to each saved transformed upper bound with the same input clipping produced 13{,}662 nonfinite inversions before the bounded numerical fallback (92.2\%). This failure concerns interval construction. In the same audit, applying the original inverse transform to the saved transformed-scale predictive means reproduced the stored original-unit point predictions. Widths for Efflux are sensitive to inversion of the Box--Cox transform. These diagnostics apply to the evaluated interval construction and dataset split.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Final-budget empirical test coverage and average interval width for the RF runs. Coverage is a fraction with nominal target 0.95. Width is in each endpoint's original units. Raw and calibrated intervals use the same fitted models.}
+\label{tab:supp_rf_interval}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Endpoint & Raw coverage & Calibrated coverage & Raw width & Calibrated width \\
+\midrule
+LogD & 0.994 & 0.901 & 4.738 & 3.079 \\
+KSOL & 0.998 & 0.904 & 544.848 & 310.833 \\
+HLM CLint & 0.991 & 0.641 & 803.014 & 199.581 \\
+MLM CLint & 0.993 & 0.922 & 4451.450 & 2147.035 \\
+Caco-2 Papp A$\to$B & 0.988 & 0.877 & 46.875 & 30.051 \\
+Efflux & 0.993 & 0.965 & 323561.801 & 133373.723 \\
+MPPB & 0.999 & 0.869 & 90.701 & 40.089 \\
+MBPB & 0.996 & 0.001 & 66.169 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
