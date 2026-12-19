@@ -34,6 +34,7 @@ The validated result snapshots are versioned for collaborators:
 ```text
 analysis/final_paper_ready/   Original eight-endpoint tables, figures, paired inference, and diagnostics
 analysis/similarity_study/   Three-split learning curves, overlap diagnostics, and paired inference
+analysis/transform_fit_sensitivity/   Two-endpoint transform and initialization sensitivity results
 outputs_splits_final/        Locked benchmark train/validation/test and initial-set artifacts
 outputs_splits_similarity/   Random, scaffold, and cluster split artifacts for the sensitivity study
 supplementary/               Figure and table assets used by supplementary.tex
@@ -44,6 +45,8 @@ The root-level manuscript figures (`clusters.png`, `uncertainty_quality_vs_acqui
 For the completed similarity study, all 180 model cells passed validation. None of the 36 prespecified primary split-interaction tests survived BH adjustment (minimum q = 0.650). Three within-split AL-versus-random tests did, but they do not establish a change in acquisition benefit across random, scaffold, and cluster partitions. A single capped inverse-Box--Cox Efflux prediction dominates one MC-Dropout random-split mean; see `TASK10_SIMILARITY_GRADIENT.md` and the supplement before interpreting that effect.
 
 `code/run_final_commands.sh` is a helper library, not a standalone launcher. Source it from a shell and call the function you need, for example `submit_final_chunk 0` or `validate_final_roots`. It has no hard-coded email recipient; set `MAIL_USER` only when SLURM notifications are desired.
+
+The targeted transform-fit study compares three protocols for HLM CLint and Efflux on matched cluster splits. All 40 new runs passed validation. None of the 16 primary paired changes in the acquisition effect survived BH adjustment (minimum q = 0.453). See [the study plan and results](TARGETED_TRANSFORM_SENSITIVITY.md).
 
 ## Lightweight Checks
 

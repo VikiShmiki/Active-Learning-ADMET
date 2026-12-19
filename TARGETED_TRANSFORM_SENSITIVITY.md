@@ -73,7 +73,13 @@ singularity exec -B "$PWD:/work" images/active-learning.sif \
   --repo /work --out_dir /work/analysis/transform_fit_sensitivity
 ```
 
-The prediction collector was checked on all 2,640 existing-arm prediction
-files (original benchmark and completed Task 10 cluster arm), producing 5,280
-aligned RMSE/MAE rows. The new middle-arm outputs are still running; no
-cross-arm result is available yet.
+SLURM array 4600 completed all five groups on December 18, 2026. The new
+40 cells passed validation, and the three protocols yielded 7,920 curve
+rows and 96 tests. None of the 16 primary contrasts survived BH adjustment
+(minimum q = 0.453). No secondary contrast survived adjustment in its
+family. No test point prediction reached the inverse-transform cap in
+these cluster runs.
+
+The manuscript and supplement report the study. The [analysis snapshot](analysis/transform_fit_sensitivity/)
+contains the per-round metrics, per-seed effects, paired estimates and
+intervals, cap audit, and analysis configuration.

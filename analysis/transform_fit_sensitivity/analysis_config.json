@@ -1,0 +1,44 @@
+{
+  "arms": [
+    "legacy_pool_fit",
+    "target_stratified_initial_fit",
+    "uniform_initial_fit"
+  ],
+  "backends": [
+    "mc_dropout",
+    "deep_ensemble"
+  ],
+  "endpoints": [
+    "HLM CLint",
+    "Caco-2 Permeability Efflux"
+  ],
+  "methods": [
+    "random",
+    "epistemic",
+    "coreset"
+  ],
+  "contrasts": [
+    [
+      "initial_fit_minus_legacy",
+      "target_stratified_initial_fit",
+      "legacy_pool_fit"
+    ],
+    [
+      "uniform_minus_initial_fit",
+      "uniform_initial_fit",
+      "target_stratified_initial_fit"
+    ],
+    [
+      "uniform_minus_legacy",
+      "uniform_initial_fit",
+      "legacy_pool_fit"
+    ]
+  ],
+  "primary_metric": "RMSE",
+  "primary_summary": "rounds_1_to_10_mean",
+  "n_seeds": 10,
+  "n_boot": 10000,
+  "bootstrap_seed": 20261217,
+  "formal_test": "exact paired seed sign-flip",
+  "multiplicity": "BH within metric:summary:primary_pairwise family"
+}

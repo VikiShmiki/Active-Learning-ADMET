@@ -6,7 +6,7 @@ Revise the ADMET active-learning manuscript in response to the mentor's major-re
 
 The locked benchmark protocol and scientific invariants remain defined in `AGENTS.md`. The new sensitivity studies are protocol extensions and must use separate split/output/analysis roots; they must not overwrite or silently modify the validated benchmark artifacts.
 
-## User-Directed Targeted Transform Sensitivity — SUBMITTED 2026-12-17
+## User-Directed Targeted Transform Sensitivity — ANALYSIS COMPLETE 2026-12-19
 
 The user authorized a small targeted run to assess how the original
 training-pool target-transform fit and target-informed initialization affect
@@ -30,6 +30,18 @@ resources. New outputs are isolated under ignored
 `out_transform_fit_sensitivity/target_stratified_initial_fit/`. The paired
 analysis is implemented in `code/shared/transform_fit_sensitivity_analysis.py`;
 no result is claimed before all cells and metadata pass validation.
+
+All five SLURM groups finished with exit code 0 by 09:22 CET on December 18.
+The 40 cells produced 120 method metrics files and 1,320 test prediction files.
+The prespecified validation and paired analysis passed on December 19, yielding
+7,920 curve rows and 96 tests. None of the 16 primary contrasts survived BH
+correction (minimum q = 0.453). No secondary contrast survived correction in
+its family. No test prediction in the compared cluster runs reached the
+inverse-transform cap. Outputs are in `analysis/transform_fit_sensitivity/`.
+The manuscript now reports the study in Results and discusses its scope in
+Limitations. The supplement includes all 16 primary contrasts with their
+intervals and adjusted q-values. The internal response map was updated for
+the two transform comments.
 
 ## User-Directed JCIM Review Response — IN PROGRESS 2026-12-03
 

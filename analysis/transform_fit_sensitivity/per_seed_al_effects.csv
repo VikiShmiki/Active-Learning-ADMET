@@ -1,0 +1,961 @@
+arm,backend,endpoint,seed,metric,summary,compare_method,al_minus_random
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.7922567291191118
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.3198282379384132
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,4.405983009329894
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,1.9079330390291425
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.0630311417439875
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.02705693168868173
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.14042200811522054
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-0.0734897821007694
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.0030001958426750797
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.013073375490913808
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.017565292909925034
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.01521259583087975
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,-0.02961427128999361
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,-0.017591629156945565
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,-0.11427657651764989
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-0.08633454401030427
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.10796975831901445
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.04161568577723784
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.09172071598348186
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.05287955181510595
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,0.003130052478026002
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,-0.003570971219248431
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,-0.005494306430364304
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,0.010612783811129844
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,0.08348437664497954
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,0.07975944694176418
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,0.36856723488540144
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,0.2487185356313244
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.02530843654791992
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,0.00479231291783444
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.1593881558821968
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.04293815327380823
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,-0.0016009827765910423
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.04146456584575953
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,0.4051241253677613
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,0.11200194754174042
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.030665411809964516
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,0.0014640714356641826
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.13311232337793655
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.00042455160248699997
+legacy_pool_fit,deep_ensemble,HLM CLint,0,MAE,final_round_10,epistemic,0.3817394795348008
+legacy_pool_fit,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,1.1108354262836855
+legacy_pool_fit,deep_ensemble,HLM CLint,0,RMSE,final_round_10,epistemic,0.6480322064643644
+legacy_pool_fit,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,2.433871188303101
+legacy_pool_fit,deep_ensemble,HLM CLint,1,MAE,final_round_10,epistemic,0.12325648905186881
+legacy_pool_fit,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,0.13070481457534555
+legacy_pool_fit,deep_ensemble,HLM CLint,1,RMSE,final_round_10,epistemic,-1.200309302758967
+legacy_pool_fit,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,0.712889660582789
+legacy_pool_fit,deep_ensemble,HLM CLint,2,MAE,final_round_10,epistemic,3.6641718821680627
+legacy_pool_fit,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.9575070494868285
+legacy_pool_fit,deep_ensemble,HLM CLint,2,RMSE,final_round_10,epistemic,9.236743538130398
+legacy_pool_fit,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,4.040667051778684
+legacy_pool_fit,deep_ensemble,HLM CLint,3,MAE,final_round_10,epistemic,-0.2144636024536979
+legacy_pool_fit,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,-0.0006848877041107926
+legacy_pool_fit,deep_ensemble,HLM CLint,3,RMSE,final_round_10,epistemic,1.9292854255728287
+legacy_pool_fit,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,0.44884386991645897
+legacy_pool_fit,deep_ensemble,HLM CLint,4,MAE,final_round_10,epistemic,0.6546979095049998
+legacy_pool_fit,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.7263965671223858
+legacy_pool_fit,deep_ensemble,HLM CLint,4,RMSE,final_round_10,epistemic,1.2795800867078526
+legacy_pool_fit,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.9284103628704798
+legacy_pool_fit,deep_ensemble,HLM CLint,5,MAE,final_round_10,epistemic,-0.026862665797992236
+legacy_pool_fit,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.2789760841711484
+legacy_pool_fit,deep_ensemble,HLM CLint,5,RMSE,final_round_10,epistemic,0.6804396558981693
+legacy_pool_fit,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,0.723973366237999
+legacy_pool_fit,deep_ensemble,HLM CLint,6,MAE,final_round_10,epistemic,-1.1839954935401806
+legacy_pool_fit,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-1.1173186520292688
+legacy_pool_fit,deep_ensemble,HLM CLint,6,RMSE,final_round_10,epistemic,-3.391122777334232
+legacy_pool_fit,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-2.4682803624369285
+legacy_pool_fit,deep_ensemble,HLM CLint,7,MAE,final_round_10,epistemic,-0.09562505250081443
+legacy_pool_fit,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.14636381060236658
+legacy_pool_fit,deep_ensemble,HLM CLint,7,RMSE,final_round_10,epistemic,2.8698712505242128
+legacy_pool_fit,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,1.7722838071113927
+legacy_pool_fit,deep_ensemble,HLM CLint,8,MAE,final_round_10,epistemic,0.5184810554553678
+legacy_pool_fit,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.4799238366787435
+legacy_pool_fit,deep_ensemble,HLM CLint,8,RMSE,final_round_10,epistemic,4.123260643603388
+legacy_pool_fit,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,3.3085469170077886
+legacy_pool_fit,deep_ensemble,HLM CLint,9,MAE,final_round_10,epistemic,-0.7676061436821442
+legacy_pool_fit,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,-0.595191952745239
+legacy_pool_fit,deep_ensemble,HLM CLint,9,RMSE,final_round_10,epistemic,-4.024425918432854
+legacy_pool_fit,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,-2.2242735462188534
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.11536046149609636
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.20133143910098816
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,0.3610299765848879
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,0.7069275580548897
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,0.01526506677472228
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,0.0016959403772971449
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,0.032949611930755296
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,0.0002521127605819018
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.029818142962580563
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.01870604714641333
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.11337353607938638
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.1065974174539921
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.10488283902765883
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,-0.05483774414229359
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.46328190160389404
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-0.08313795734232166
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.05470362302214271
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.021988091748275984
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.18615401548956978
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.08141777172706055
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,0.02734847142246144
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,-0.023101563281170634
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,-0.04581250813211568
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.03975373526171033
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,0.07906479903564367
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,0.05294763699377025
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.07385233423950677
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,0.07743138513442105
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.019372491752652543
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,-0.023362648287458265
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.10187956429870049
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.05323564641494727
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,0.12969567328862652
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.0905282093598303
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,1.2839839659026522
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,0.009721383477170775
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,0.0313684947896502
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,0.09519326581246856
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.08927458223346019
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,0.06525534916542863
+legacy_pool_fit,mc_dropout,HLM CLint,0,MAE,final_round_10,epistemic,1.3707079429650264
+legacy_pool_fit,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,1.0996293922541867
+legacy_pool_fit,mc_dropout,HLM CLint,0,RMSE,final_round_10,epistemic,3.9742907768237643
+legacy_pool_fit,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,2.2492344772064996
+legacy_pool_fit,mc_dropout,HLM CLint,1,MAE,final_round_10,epistemic,-2.0357114036101436
+legacy_pool_fit,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,-0.44749260690404213
+legacy_pool_fit,mc_dropout,HLM CLint,1,RMSE,final_round_10,epistemic,0.9047763261133923
+legacy_pool_fit,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,0.8649452750314026
+legacy_pool_fit,mc_dropout,HLM CLint,2,MAE,final_round_10,epistemic,2.1396944656271444
+legacy_pool_fit,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,0.8852291164036359
+legacy_pool_fit,mc_dropout,HLM CLint,2,RMSE,final_round_10,epistemic,3.3615698110889696
+legacy_pool_fit,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,4.248097870404848
+legacy_pool_fit,mc_dropout,HLM CLint,3,MAE,final_round_10,epistemic,0.8118242816776977
+legacy_pool_fit,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.17946035720705567
+legacy_pool_fit,mc_dropout,HLM CLint,3,RMSE,final_round_10,epistemic,1.9530913147003304
+legacy_pool_fit,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,1.8081693809184998
+legacy_pool_fit,mc_dropout,HLM CLint,4,MAE,final_round_10,epistemic,0.6901138405796701
+legacy_pool_fit,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.5058812455828843
+legacy_pool_fit,mc_dropout,HLM CLint,4,RMSE,final_round_10,epistemic,1.1027855724811246
+legacy_pool_fit,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.9817919150260508
+legacy_pool_fit,mc_dropout,HLM CLint,5,MAE,final_round_10,epistemic,0.9823171107030717
+legacy_pool_fit,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,-0.2344451051837666
+legacy_pool_fit,mc_dropout,HLM CLint,5,RMSE,final_round_10,epistemic,1.4846933944463672
+legacy_pool_fit,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,-0.09985506761242391
+legacy_pool_fit,mc_dropout,HLM CLint,6,MAE,final_round_10,epistemic,0.6929326152509532
+legacy_pool_fit,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,0.09269795154955318
+legacy_pool_fit,mc_dropout,HLM CLint,6,RMSE,final_round_10,epistemic,-0.37712929716551
+legacy_pool_fit,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-0.7744626478084626
+legacy_pool_fit,mc_dropout,HLM CLint,7,MAE,final_round_10,epistemic,0.2973351522591656
+legacy_pool_fit,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.3956160467250385
+legacy_pool_fit,mc_dropout,HLM CLint,7,RMSE,final_round_10,epistemic,0.7548606201474826
+legacy_pool_fit,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,0.3914777065582058
+legacy_pool_fit,mc_dropout,HLM CLint,8,MAE,final_round_10,epistemic,0.7152212711259764
+legacy_pool_fit,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.07901152837794001
+legacy_pool_fit,mc_dropout,HLM CLint,8,RMSE,final_round_10,epistemic,1.958056586307606
+legacy_pool_fit,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,0.25813136780523394
+legacy_pool_fit,mc_dropout,HLM CLint,9,MAE,final_round_10,epistemic,2.4132036017144074
+legacy_pool_fit,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,0.5236483217618897
+legacy_pool_fit,mc_dropout,HLM CLint,9,RMSE,final_round_10,epistemic,5.252423907058841
+legacy_pool_fit,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,0.918312417703504
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.39072605229944024
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.25966156813152974
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,2.321665142415112
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,0.9960045773345065
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.045812684937366566
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.022431463746551028
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.0489834191078824
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-0.06003878846746158
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.018102555812379517
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.02026054212062922
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.05183629575032711
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.023990246508077462
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.08037312794034168
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,-0.017716882287420077
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.18254240412826483
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-0.04010045296396392
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.05505352641422845
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.023654318884209324
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.10669606361282113
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.06734604050995951
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,0.01473523036970148
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,0.005936759955553317
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,0.020188129773920593
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,0.024951051468022456
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,0.018772103687728414
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,0.03382796212103978
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.11541800531387647
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,0.13360131541829645
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,0.01720620304527709
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,0.03961032828148703
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,0.026661051493583443
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,0.03291828169428612
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,0.03385777746937624
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.027059824881934702
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,0.36864630902664963
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,0.09351075976768009
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.04551188562472408
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,-0.02046884425878992
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.1681384314963017
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.044666055831839024
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,MAE,final_round_10,epistemic,-0.7007954908802816
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,-0.12240559862483735
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,RMSE,final_round_10,epistemic,-1.9983013077237786
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,-0.5435861688648629
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,MAE,final_round_10,epistemic,-0.4378493229833538
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,-0.27130773103332473
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,RMSE,final_round_10,epistemic,-0.3681228241168526
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,0.811276814633402
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,MAE,final_round_10,epistemic,2.4556136812929026
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.1083328532503316
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,RMSE,final_round_10,epistemic,9.578018437034316
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,4.413379312134822
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,MAE,final_round_10,epistemic,0.2881238878956438
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.5159870468132794
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,RMSE,final_round_10,epistemic,2.023790603413218
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,0.7405687192540711
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,MAE,final_round_10,epistemic,0.08261699885686369
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.4401627297566151
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,RMSE,final_round_10,epistemic,0.03589521783577254
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.35968977345753217
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,MAE,final_round_10,epistemic,0.5623576141227957
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.577509104510149
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,RMSE,final_round_10,epistemic,0.9560894498112589
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,0.7141226255506297
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,MAE,final_round_10,epistemic,-1.0689919902350766
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.7178232152180044
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,RMSE,final_round_10,epistemic,-2.3279200100160153
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-1.1964513992737125
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,MAE,final_round_10,epistemic,0.1140238976181962
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.06092666104558475
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,RMSE,final_round_10,epistemic,4.688295077838063
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,1.7679244299758352
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,MAE,final_round_10,epistemic,0.05564230546623605
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.43206605772846274
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,RMSE,final_round_10,epistemic,-0.11281761597955153
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,0.5742658587808052
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,MAE,final_round_10,epistemic,-0.24011341111008733
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,-0.5858922798786921
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,RMSE,final_round_10,epistemic,-2.0575269583890474
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,-2.058826057973448
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.06391938923177731
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,-0.021075673683515816
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,0.5819206323261881
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,-0.05433967644836102
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,0.06551556462782226
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,0.046710272290997334
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.02257625072933589
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-0.004825619071079146
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.0030616676291512768
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.0006833413695166435
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.1102582804354828
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.06572309255908948
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,-0.015305809860483244
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.0016214718562030939
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,-0.011254336335269954
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,0.021811341741402757
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.009396242789883047
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.0227599694783156
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,0.12214339324388312
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.10358327995654415
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,-0.002849316954401271
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,-0.009119880956381277
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,0.02429388969854962
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.02559441579885835
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,0.13653019841337466
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,0.08881630356676062
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,0.3122323488027785
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,0.2649080482615531
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.05797160856011363
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,-0.012092328957517662
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.3603203161708244
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.13981887622448497
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,-0.1767891764346663
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.09785504851055649
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,-0.47423385942320984
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,-0.07130197155723295
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.001604028610171504
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,0.06563338026792254
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.12363279218301848
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.026617492015884814
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,MAE,final_round_10,epistemic,-0.19721337167467823
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,0.6906314330615047
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,RMSE,final_round_10,epistemic,-1.6077303774821274
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,0.6285584247942779
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,MAE,final_round_10,epistemic,0.6654166527490375
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,-0.37997939066307396
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,RMSE,final_round_10,epistemic,2.637200821487909
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,0.29795340550197125
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,MAE,final_round_10,epistemic,0.3206264697362897
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,0.9330172306549827
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,RMSE,final_round_10,epistemic,14.696186319118823
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,5.503940821316149
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,MAE,final_round_10,epistemic,0.6971175450419658
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.32097709277074316
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,RMSE,final_round_10,epistemic,1.447117200248826
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,2.0674488858912667
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,MAE,final_round_10,epistemic,1.4333781917573596
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.9173741443980603
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,RMSE,final_round_10,epistemic,2.467664991655951
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.9161118423527199
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,MAE,final_round_10,epistemic,0.30682984877644515
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.0007417344001225956
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,RMSE,final_round_10,epistemic,-1.4283142480623212
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,0.2993199190410962
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,MAE,final_round_10,epistemic,1.7389540615164663
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.21744349040898214
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,RMSE,final_round_10,epistemic,3.742956965780479
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-0.5676004880796199
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,MAE,final_round_10,epistemic,0.5877495882457637
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,-0.24905480022492554
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,RMSE,final_round_10,epistemic,3.8104007381521257
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,0.571762625507418
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,MAE,final_round_10,epistemic,1.1239251226174716
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.4975659042586926
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,RMSE,final_round_10,epistemic,5.652106444787336
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,2.8759314070658775
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,MAE,final_round_10,epistemic,0.7080368335153437
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,0.7754775484534875
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,RMSE,final_round_10,epistemic,-0.07230658211597074
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,1.388361375937393
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,-0.02272924477800764
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,-0.001029181902897136
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,-0.2198672714802683
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,-0.05518257609003818
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.04931784219620994
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,-0.025491936195834786
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.1089375687790044
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,-0.04222848612326757
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.006648247271003882
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.010751702088594328
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.06523591233109016
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.058177044931897015
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.127177649257459
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.04998765222848256
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.1213095734267764
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,-0.022280164797731317
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.024998443376790247
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,-0.007625976153133207
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,-0.10916536842594038
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,-0.09390481053543809
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,-0.05694327239880481
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,-0.012010295531771575
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,-0.04888173728441281
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,-0.01984459667760241
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-0.08760446138178324
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.01761140980483633
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.28353264028064906
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-0.05221883584872167
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,-0.04047502391346858
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,-0.021482807034834517
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.0792263518225349
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.13761459521748343
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,-0.16929613965987889
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,-0.04979347969199566
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,-0.8729552742872917
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,-0.21984839204124107
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,-0.018302523732781184
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,-0.004415251170637902
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.0908364972109359
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.005457233199545719
+uniform_initial_fit,deep_ensemble,HLM CLint,0,MAE,final_round_10,epistemic,1.32403195402798
+uniform_initial_fit,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,0.1050915333590936
+uniform_initial_fit,deep_ensemble,HLM CLint,0,RMSE,final_round_10,epistemic,3.7281685446217097
+uniform_initial_fit,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,0.102623174751173
+uniform_initial_fit,deep_ensemble,HLM CLint,1,MAE,final_round_10,epistemic,1.3602187798965772
+uniform_initial_fit,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,-0.24358263959431525
+uniform_initial_fit,deep_ensemble,HLM CLint,1,RMSE,final_round_10,epistemic,-0.3862231799261622
+uniform_initial_fit,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,-1.1601082621679382
+uniform_initial_fit,deep_ensemble,HLM CLint,2,MAE,final_round_10,epistemic,0.47394967487466744
+uniform_initial_fit,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.099025182437181
+uniform_initial_fit,deep_ensemble,HLM CLint,2,RMSE,final_round_10,epistemic,0.18433213524548364
+uniform_initial_fit,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,2.6448304584835114
+uniform_initial_fit,deep_ensemble,HLM CLint,3,MAE,final_round_10,epistemic,0.7320563896494932
+uniform_initial_fit,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.7341822865984398
+uniform_initial_fit,deep_ensemble,HLM CLint,3,RMSE,final_round_10,epistemic,1.3619267696555966
+uniform_initial_fit,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,0.6261603069449393
+uniform_initial_fit,deep_ensemble,HLM CLint,4,MAE,final_round_10,epistemic,-0.31020273213858474
+uniform_initial_fit,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,-0.11597100998654497
+uniform_initial_fit,deep_ensemble,HLM CLint,4,RMSE,final_round_10,epistemic,-2.665330843301817
+uniform_initial_fit,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,-1.0351788977333598
+uniform_initial_fit,deep_ensemble,HLM CLint,5,MAE,final_round_10,epistemic,-0.34859480175899193
+uniform_initial_fit,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,0.08892587808077224
+uniform_initial_fit,deep_ensemble,HLM CLint,5,RMSE,final_round_10,epistemic,-1.4254534103260141
+uniform_initial_fit,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,-0.4405258582281135
+uniform_initial_fit,deep_ensemble,HLM CLint,6,MAE,final_round_10,epistemic,-1.9485489413521506
+uniform_initial_fit,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.997238470960248
+uniform_initial_fit,deep_ensemble,HLM CLint,6,RMSE,final_round_10,epistemic,-4.572807270713412
+uniform_initial_fit,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-2.7127352148293653
+uniform_initial_fit,deep_ensemble,HLM CLint,7,MAE,final_round_10,epistemic,0.2221564294805347
+uniform_initial_fit,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,0.5698315767378119
+uniform_initial_fit,deep_ensemble,HLM CLint,7,RMSE,final_round_10,epistemic,-2.61228212753781
+uniform_initial_fit,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,-0.185273098831658
+uniform_initial_fit,deep_ensemble,HLM CLint,8,MAE,final_round_10,epistemic,1.9099991266387235
+uniform_initial_fit,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.7603386232731495
+uniform_initial_fit,deep_ensemble,HLM CLint,8,RMSE,final_round_10,epistemic,-0.6761729419817328
+uniform_initial_fit,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,0.787784821174867
+uniform_initial_fit,deep_ensemble,HLM CLint,9,MAE,final_round_10,epistemic,2.019849740998417
+uniform_initial_fit,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,1.1080585452275145
+uniform_initial_fit,deep_ensemble,HLM CLint,9,RMSE,final_round_10,epistemic,2.992446546392671
+uniform_initial_fit,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,0.7952378532668831
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,epistemic,0.16433693700650442
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,epistemic,0.13012707508067933
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,epistemic,0.705510181469208
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,epistemic,0.3727598427931955
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,epistemic,-0.03694440439261193
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,epistemic,0.01405387674473424
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,epistemic,-0.05609291322165966
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,epistemic,0.028549952143102075
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,epistemic,-0.023019532846820123
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,epistemic,-0.011008286709481396
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,epistemic,-0.37048646710895916
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,epistemic,-0.11170962290740682
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,epistemic,0.48955680695901904
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,epistemic,0.10816679025249787
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,epistemic,0.951796388909683
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,epistemic,0.1644273358219035
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,epistemic,0.09560123327915382
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,epistemic,0.07427658429916861
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,epistemic,-0.030816136753618384
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,epistemic,0.023316245860697027
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,epistemic,-0.011062729281022587
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,epistemic,0.027592927480341256
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,epistemic,0.12067506972104347
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,epistemic,0.027743296648289117
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,epistemic,-0.2676309744740819
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,epistemic,-0.1814492157083456
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,epistemic,-0.6198870539003396
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,epistemic,-0.35089479041682026
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,epistemic,0.021245898276215147
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,epistemic,0.0030379657120003234
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,epistemic,-0.11942175138638422
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,epistemic,-0.05807439975473283
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,epistemic,0.014749035320562598
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,epistemic,0.044109076220604226
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,epistemic,-0.08522200215713482
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,epistemic,0.11249626804930202
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,epistemic,0.04988478160969345
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,epistemic,-0.02479825761475629
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,epistemic,-0.004343680687163953
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,epistemic,-0.09453287760163409
+uniform_initial_fit,mc_dropout,HLM CLint,0,MAE,final_round_10,epistemic,-0.2717552992750356
+uniform_initial_fit,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,epistemic,-0.6128344923747235
+uniform_initial_fit,mc_dropout,HLM CLint,0,RMSE,final_round_10,epistemic,0.24127171191254604
+uniform_initial_fit,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,epistemic,-1.276442317045749
+uniform_initial_fit,mc_dropout,HLM CLint,1,MAE,final_round_10,epistemic,0.8861153969017863
+uniform_initial_fit,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,epistemic,0.7350334635819848
+uniform_initial_fit,mc_dropout,HLM CLint,1,RMSE,final_round_10,epistemic,1.9866975319704068
+uniform_initial_fit,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,epistemic,1.6594139235808996
+uniform_initial_fit,mc_dropout,HLM CLint,2,MAE,final_round_10,epistemic,2.236236242954007
+uniform_initial_fit,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,epistemic,1.86661769474442
+uniform_initial_fit,mc_dropout,HLM CLint,2,RMSE,final_round_10,epistemic,1.122176600043673
+uniform_initial_fit,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,epistemic,2.4427925085905144
+uniform_initial_fit,mc_dropout,HLM CLint,3,MAE,final_round_10,epistemic,-0.9575991301548221
+uniform_initial_fit,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,epistemic,0.5422068979562482
+uniform_initial_fit,mc_dropout,HLM CLint,3,RMSE,final_round_10,epistemic,1.8748070086595163
+uniform_initial_fit,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,epistemic,0.9855052926626939
+uniform_initial_fit,mc_dropout,HLM CLint,4,MAE,final_round_10,epistemic,-0.9043843676649743
+uniform_initial_fit,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,epistemic,0.20238311869108827
+uniform_initial_fit,mc_dropout,HLM CLint,4,RMSE,final_round_10,epistemic,-0.29198874973474176
+uniform_initial_fit,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,epistemic,0.6953106969947669
+uniform_initial_fit,mc_dropout,HLM CLint,5,MAE,final_round_10,epistemic,-0.08628725252627589
+uniform_initial_fit,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,epistemic,-0.32695533733625837
+uniform_initial_fit,mc_dropout,HLM CLint,5,RMSE,final_round_10,epistemic,0.4981978790527819
+uniform_initial_fit,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,epistemic,-0.9572401612982446
+uniform_initial_fit,mc_dropout,HLM CLint,6,MAE,final_round_10,epistemic,-1.1768126857695194
+uniform_initial_fit,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,epistemic,-0.4278265030305306
+uniform_initial_fit,mc_dropout,HLM CLint,6,RMSE,final_round_10,epistemic,-1.5004801856059942
+uniform_initial_fit,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,epistemic,-1.7856453004806667
+uniform_initial_fit,mc_dropout,HLM CLint,7,MAE,final_round_10,epistemic,1.947050706647964
+uniform_initial_fit,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,epistemic,2.4797002764648255
+uniform_initial_fit,mc_dropout,HLM CLint,7,RMSE,final_round_10,epistemic,7.3331954970076225
+uniform_initial_fit,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,epistemic,3.8619495220959976
+uniform_initial_fit,mc_dropout,HLM CLint,8,MAE,final_round_10,epistemic,0.7321095368834136
+uniform_initial_fit,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,epistemic,0.7723637202458775
+uniform_initial_fit,mc_dropout,HLM CLint,8,RMSE,final_round_10,epistemic,5.570506805604765
+uniform_initial_fit,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,epistemic,3.5989543167863474
+uniform_initial_fit,mc_dropout,HLM CLint,9,MAE,final_round_10,epistemic,0.0912848974087197
+uniform_initial_fit,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,epistemic,-0.021620388121540657
+uniform_initial_fit,mc_dropout,HLM CLint,9,RMSE,final_round_10,epistemic,2.345471513254523
+uniform_initial_fit,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,epistemic,1.2232506389465527
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.1257538858205529
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.10756491423471637
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-0.486718420627664
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.3737187328811036
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,0.022772878727175705
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,0.017385905411652747
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,0.025261342296913902
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.017097378785888573
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.0620388919064534
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.03701679260643198
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.07627038165341382
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,0.009664441206302499
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.008265206710847295
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,-0.02152707663316633
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.021624907931736104
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.05889139021729228
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.07482486152795698
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,0.027575551564107847
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,0.09392135501539967
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,0.037655662188383676
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,0.01910963297058066
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.001978472554004629
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.02594654494268056
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.0009186774469096548
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,0.032489682120165675
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,0.038217237883831245
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,0.14799389475403135
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,0.15664573218414013
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.03185056542392739
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.041436283096096815
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.1005357913607039
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.005186523773587304
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,0.013763800709846397
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.03440231220065204
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,0.15927736768602152
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,0.015249586295519535
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.029151463494576868
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,0.020643817596619485
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.02945849583981275
+legacy_pool_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,0.004473888548329974
+legacy_pool_fit,deep_ensemble,HLM CLint,0,MAE,final_round_10,coreset,-0.5793720290924611
+legacy_pool_fit,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,0.223884772489221
+legacy_pool_fit,deep_ensemble,HLM CLint,0,RMSE,final_round_10,coreset,-1.8542979045722632
+legacy_pool_fit,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.5851804850913851
+legacy_pool_fit,deep_ensemble,HLM CLint,1,MAE,final_round_10,coreset,0.8440309134380755
+legacy_pool_fit,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,0.07409857238521056
+legacy_pool_fit,deep_ensemble,HLM CLint,1,RMSE,final_round_10,coreset,-0.26289953935176413
+legacy_pool_fit,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,1.126563013420423
+legacy_pool_fit,deep_ensemble,HLM CLint,2,MAE,final_round_10,coreset,1.67820989337406
+legacy_pool_fit,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.39353984389904895
+legacy_pool_fit,deep_ensemble,HLM CLint,2,RMSE,final_round_10,coreset,1.7430432315962463
+legacy_pool_fit,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,1.2044200638057134
+legacy_pool_fit,deep_ensemble,HLM CLint,3,MAE,final_round_10,coreset,0.5760757898420685
+legacy_pool_fit,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.39868884843832575
+legacy_pool_fit,deep_ensemble,HLM CLint,3,RMSE,final_round_10,coreset,1.8586578298714045
+legacy_pool_fit,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,0.4183408701916278
+legacy_pool_fit,deep_ensemble,HLM CLint,4,MAE,final_round_10,coreset,0.7548723572363265
+legacy_pool_fit,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.9505924335516482
+legacy_pool_fit,deep_ensemble,HLM CLint,4,RMSE,final_round_10,coreset,0.5919294416505778
+legacy_pool_fit,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,1.2039778049178835
+legacy_pool_fit,deep_ensemble,HLM CLint,5,MAE,final_round_10,coreset,0.814786581719396
+legacy_pool_fit,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.3206228074262185
+legacy_pool_fit,deep_ensemble,HLM CLint,5,RMSE,final_round_10,coreset,0.9105903478676396
+legacy_pool_fit,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,0.38557987095012436
+legacy_pool_fit,deep_ensemble,HLM CLint,6,MAE,final_round_10,coreset,0.2015455145762033
+legacy_pool_fit,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.6522521992497161
+legacy_pool_fit,deep_ensemble,HLM CLint,6,RMSE,final_round_10,coreset,-0.9875241836078885
+legacy_pool_fit,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-1.7240619016994572
+legacy_pool_fit,deep_ensemble,HLM CLint,7,MAE,final_round_10,coreset,0.23863495386635947
+legacy_pool_fit,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,0.37831690224005854
+legacy_pool_fit,deep_ensemble,HLM CLint,7,RMSE,final_round_10,coreset,1.8089696901754593
+legacy_pool_fit,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,0.8439524575524473
+legacy_pool_fit,deep_ensemble,HLM CLint,8,MAE,final_round_10,coreset,0.6558416616236045
+legacy_pool_fit,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.6778932238385096
+legacy_pool_fit,deep_ensemble,HLM CLint,8,RMSE,final_round_10,coreset,2.406752923592279
+legacy_pool_fit,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,2.7343932874144627
+legacy_pool_fit,deep_ensemble,HLM CLint,9,MAE,final_round_10,coreset,-0.8422142352136461
+legacy_pool_fit,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,-0.9573204855882409
+legacy_pool_fit,deep_ensemble,HLM CLint,9,RMSE,final_round_10,coreset,-3.210255999185705
+legacy_pool_fit,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,-3.213086874234051
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.05815006525281685
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.06623869034809005
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-0.4940661144328402
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.3338247912249592
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,0.07415910313483476
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,0.02038508169664688
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,0.120210867340516
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,0.004109092566132233
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.03710976242839159
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.005505575331521406
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.15011783353675945
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.05112365036280586
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.1993900053723836
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,-0.049825138841022465
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.5801770000979705
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.0565749277717611
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.015145949987247498
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,-0.0036748993309725364
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,0.1078847849690674
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,0.03897819631306332
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.0172399209459857
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.016171054388717465
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.04158584361452178
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.0019199022139222421
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,0.0702387804048259
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,0.01277198095719978
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,0.1365684192278298
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,0.09013712764090442
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.0014096100593838923
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,-0.057653663846484404
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.15458539663295845
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.03011635662910539
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,0.1554662485485654
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.03643061666561653
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,1.2363323365728904
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,0.16492788454733365
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.08708602360769024
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.015360716264396501
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.34419601674763545
+legacy_pool_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.09150549663359975
+legacy_pool_fit,mc_dropout,HLM CLint,0,MAE,final_round_10,coreset,-1.2841821612440825
+legacy_pool_fit,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-0.3188291613501093
+legacy_pool_fit,mc_dropout,HLM CLint,0,RMSE,final_round_10,coreset,-4.25041457531448
+legacy_pool_fit,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,-0.7096302510891519
+legacy_pool_fit,mc_dropout,HLM CLint,1,MAE,final_round_10,coreset,-2.472408181063223
+legacy_pool_fit,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,-0.5155275381275715
+legacy_pool_fit,mc_dropout,HLM CLint,1,RMSE,final_round_10,coreset,-0.7689467190582207
+legacy_pool_fit,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.6853943423212172
+legacy_pool_fit,mc_dropout,HLM CLint,2,MAE,final_round_10,coreset,0.9255738858980038
+legacy_pool_fit,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.5392780150851735
+legacy_pool_fit,mc_dropout,HLM CLint,2,RMSE,final_round_10,coreset,4.120562995226749
+legacy_pool_fit,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,4.177502837607875
+legacy_pool_fit,mc_dropout,HLM CLint,3,MAE,final_round_10,coreset,0.6522064669326646
+legacy_pool_fit,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.4456326497803218
+legacy_pool_fit,mc_dropout,HLM CLint,3,RMSE,final_round_10,coreset,2.6928071105406985
+legacy_pool_fit,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,2.5496630155010536
+legacy_pool_fit,mc_dropout,HLM CLint,4,MAE,final_round_10,coreset,0.5973856674674209
+legacy_pool_fit,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.21875686211603806
+legacy_pool_fit,mc_dropout,HLM CLint,4,RMSE,final_round_10,coreset,-0.766135808571164
+legacy_pool_fit,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-0.5700261962407183
+legacy_pool_fit,mc_dropout,HLM CLint,5,MAE,final_round_10,coreset,0.7681728542586299
+legacy_pool_fit,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.24472603650182378
+legacy_pool_fit,mc_dropout,HLM CLint,5,RMSE,final_round_10,coreset,0.3857277920957358
+legacy_pool_fit,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,0.4242700279966698
+legacy_pool_fit,mc_dropout,HLM CLint,6,MAE,final_round_10,coreset,-0.053935465620909895
+legacy_pool_fit,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.7793227801297888
+legacy_pool_fit,mc_dropout,HLM CLint,6,RMSE,final_round_10,coreset,-2.7132543733310115
+legacy_pool_fit,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-3.2300458827713783
+legacy_pool_fit,mc_dropout,HLM CLint,7,MAE,final_round_10,coreset,-0.5999217961926249
+legacy_pool_fit,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,-0.10813317152996405
+legacy_pool_fit,mc_dropout,HLM CLint,7,RMSE,final_round_10,coreset,-5.265369536620398
+legacy_pool_fit,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,-2.166402164489
+legacy_pool_fit,mc_dropout,HLM CLint,8,MAE,final_round_10,coreset,1.135467279174165
+legacy_pool_fit,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.35372560277008347
+legacy_pool_fit,mc_dropout,HLM CLint,8,RMSE,final_round_10,coreset,5.66571070324234
+legacy_pool_fit,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,1.9486543887769017
+legacy_pool_fit,mc_dropout,HLM CLint,9,MAE,final_round_10,coreset,0.8496040748028975
+legacy_pool_fit,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.31755132526897256
+legacy_pool_fit,mc_dropout,HLM CLint,9,RMSE,final_round_10,coreset,1.3009361450824315
+legacy_pool_fit,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,0.11050552903279254
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,0.09917917222552974
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.0886729062774867
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,0.4797956296621546
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.28602994094620193
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.02621453635379245
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,0.0012302986314911557
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.04374718108745146
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.030280649509381696
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.056876354601599566
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.036853141671219
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.13150880183934177
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.03291638214836112
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,-0.05803198523296782
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,-0.05640702286518007
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,-0.09985333893719073
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.13066032737202704
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.08491331292181514
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,0.027451698524905366
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,0.10850564343383784
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,0.03762160572600637
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,0.04057341389464275
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,0.010448714281891647
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.0959740281929431
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,0.02835955884534691
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,0.0687105006322537
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,0.02419194018989801
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,0.3062564825125529
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,0.1827399610044278
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.0025719370539130093
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.018346368826015924
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.0537375599733636
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.018047099509548303
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,0.044613934172053504
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.03151378618056011
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,0.43927135479945356
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,0.09519845922932113
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.0771700619720046
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.03642719918718784
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.2900485761640814
+target_stratified_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.15847745955887582
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,MAE,final_round_10,coreset,-0.9877402298399574
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-0.755853885217519
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,RMSE,final_round_10,coreset,-3.908652524173533
+target_stratified_initial_fit,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,-2.251673539007129
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,MAE,final_round_10,coreset,-0.9126787181738507
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,-0.5017752940494944
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,RMSE,final_round_10,coreset,-1.0199590475706373
+target_stratified_initial_fit,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.631503822007403
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,MAE,final_round_10,coreset,2.973851770079108
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,1.3291270208934165
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,RMSE,final_round_10,coreset,6.748354492027843
+target_stratified_initial_fit,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,1.8849351558435075
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,MAE,final_round_10,coreset,1.2744092619597822
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.8315948382022107
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,RMSE,final_round_10,coreset,2.2529621618332385
+target_stratified_initial_fit,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,0.8524597242951586
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,MAE,final_round_10,coreset,0.9177683106995715
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.7175377726485621
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,RMSE,final_round_10,coreset,0.9579008490810281
+target_stratified_initial_fit,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,1.1162789535791546
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,MAE,final_round_10,coreset,0.8089102341585317
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.3424376543265595
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,RMSE,final_round_10,coreset,0.7914810217457955
+target_stratified_initial_fit,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-0.06691062516020452
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,MAE,final_round_10,coreset,0.07220375691841951
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.6558582898886129
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,RMSE,final_round_10,coreset,-2.2310213180309404
+target_stratified_initial_fit,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-2.265413463945947
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,MAE,final_round_10,coreset,1.1022616533817597
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,0.2764047619102783
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,RMSE,final_round_10,coreset,3.3493686559922082
+target_stratified_initial_fit,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,0.8545385794802911
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,MAE,final_round_10,coreset,-0.35917090777859784
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.03700224961320231
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,RMSE,final_round_10,coreset,-1.1089319158220547
+target_stratified_initial_fit,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,0.41200188418555683
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,MAE,final_round_10,coreset,0.3582869543590803
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,-0.023399559299178918
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,RMSE,final_round_10,coreset,-1.5510813083176345
+target_stratified_initial_fit,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,-1.367832863080281
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,0.31323145994638946
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.13578762872918038
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,1.5158862610065693
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.6429667749580759
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.04981734509249591
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.016292607557186756
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.10379658882393628
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.033119618699338105
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,0.014313512108153681
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.0005702078143317024
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.12849777499575765
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.03269316988540538
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.17552460603082487
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,-0.09736565419589382
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.43402174174561914
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.2508848506526675
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.09933140059281609
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,0.04812828263525981
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,0.26294645974448194
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,0.14720831216274766
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.00043739889556881906
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.01123526185897017
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.0669085942106662
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.03631802599859313
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,0.14216134829455296
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,0.07344894409061986
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,0.30179787320971485
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,0.24924890761914575
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.014805479299442315
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.0017458585768688195
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.05550882108350219
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,0.022541532482743598
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.012684080628911243
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.0138422670385836
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,0.09436765622800358
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,0.10645959321924714
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,0.014972580463541663
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,0.03691985688645305
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.03066499723801641
+target_stratified_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.016749331078789176
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,MAE,final_round_10,coreset,0.8324399285731587
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,0.816403803883226
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,RMSE,final_round_10,coreset,2.672260163922985
+target_stratified_initial_fit,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.9997192922470788
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,MAE,final_round_10,coreset,-0.08948647453006942
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,-1.1077518589393307
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,RMSE,final_round_10,coreset,-2.1103878104850367
+target_stratified_initial_fit,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,-1.3440874329683652
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,MAE,final_round_10,coreset,0.13558899088702958
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.9862586164292395
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,RMSE,final_round_10,coreset,14.892892135626866
+target_stratified_initial_fit,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,5.128726181694802
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,MAE,final_round_10,coreset,2.598471117793377
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,1.2882211347309358
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,RMSE,final_round_10,coreset,-2.518335393563362
+target_stratified_initial_fit,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,0.8249480880279236
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,MAE,final_round_10,coreset,0.9814588875457808
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.43359848857832617
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,RMSE,final_round_10,coreset,2.6657649525792664
+target_stratified_initial_fit,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,1.1227124124706762
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,MAE,final_round_10,coreset,-0.0020599764242135166
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,-0.017466215571467103
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,RMSE,final_round_10,coreset,-1.69657639146277
+target_stratified_initial_fit,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-0.957909336385967
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,MAE,final_round_10,coreset,-0.547455774084888
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-1.5568404857468394
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,RMSE,final_round_10,coreset,-4.183779898464309
+target_stratified_initial_fit,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-4.948183909534549
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,MAE,final_round_10,coreset,1.0925907264544747
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,0.3475291419727
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,RMSE,final_round_10,coreset,6.008924106568912
+target_stratified_initial_fit,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,2.2583764379195514
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,MAE,final_round_10,coreset,0.996643882800555
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.6435605827663409
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,RMSE,final_round_10,coreset,2.8395919331136668
+target_stratified_initial_fit,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,1.9951982714150773
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,MAE,final_round_10,coreset,-0.7059520070798797
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.43618756161680494
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,RMSE,final_round_10,coreset,-2.8757233304832255
+target_stratified_initial_fit,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,0.46103968040935683
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,-0.05028498008737081
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.007272044706883918
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,-0.2364535472155147
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,-0.020861332005509325
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.07702194431357356
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.03797197046381107
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.04975472478099352
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.03828837082286629
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.02685450696526681
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.009445538391662733
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.19743230789535993
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.07854785955355403
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.2747615370023624
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,0.04244601293203676
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.5323739958074487
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.01351882337745991
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.029070861167613593
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,-0.003408979256779743
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.08400909268829615
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.07229674719395796
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.012692689201052598
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,-0.007403639673765561
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,-0.034144433699502486
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,-0.02459972682860645
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.13022204632246837
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,-0.06010275742185156
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-0.3039990356327724
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-0.07452604262722673
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.027427367014085657
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,-0.023147822640699145
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.07188461076969066
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.12039547962702457
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.002906645386813178
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.02023993467994245
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,-0.13491228478769202
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.04334943010035097
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,-0.00021123542234957604
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,0.00395384004557342
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.134128794178765
+uniform_initial_fit,deep_ensemble,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.04115209416982246
+uniform_initial_fit,deep_ensemble,HLM CLint,0,MAE,final_round_10,coreset,1.193658394672731
+uniform_initial_fit,deep_ensemble,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-0.04295608996317668
+uniform_initial_fit,deep_ensemble,HLM CLint,0,RMSE,final_round_10,coreset,3.823542721548094
+uniform_initial_fit,deep_ensemble,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,0.5497868425038916
+uniform_initial_fit,deep_ensemble,HLM CLint,1,MAE,final_round_10,coreset,0.6030506378879466
+uniform_initial_fit,deep_ensemble,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,0.06857790419960708
+uniform_initial_fit,deep_ensemble,HLM CLint,1,RMSE,final_round_10,coreset,1.1335040535161056
+uniform_initial_fit,deep_ensemble,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.32270808857279576
+uniform_initial_fit,deep_ensemble,HLM CLint,2,MAE,final_round_10,coreset,1.3182681129320315
+uniform_initial_fit,deep_ensemble,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,1.3770233182112435
+uniform_initial_fit,deep_ensemble,HLM CLint,2,RMSE,final_round_10,coreset,1.8891296517731746
+uniform_initial_fit,deep_ensemble,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,2.651486994443843
+uniform_initial_fit,deep_ensemble,HLM CLint,3,MAE,final_round_10,coreset,0.991625639927058
+uniform_initial_fit,deep_ensemble,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,0.8342518505157699
+uniform_initial_fit,deep_ensemble,HLM CLint,3,RMSE,final_round_10,coreset,1.0854637885351508
+uniform_initial_fit,deep_ensemble,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,0.6298902582423693
+uniform_initial_fit,deep_ensemble,HLM CLint,4,MAE,final_round_10,coreset,0.1302069027900501
+uniform_initial_fit,deep_ensemble,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,0.5438696148093385
+uniform_initial_fit,deep_ensemble,HLM CLint,4,RMSE,final_round_10,coreset,-3.3790799954102653
+uniform_initial_fit,deep_ensemble,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,-0.9573227646212814
+uniform_initial_fit,deep_ensemble,HLM CLint,5,MAE,final_round_10,coreset,0.9002103833659731
+uniform_initial_fit,deep_ensemble,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,0.2040679226268196
+uniform_initial_fit,deep_ensemble,HLM CLint,5,RMSE,final_round_10,coreset,-3.125720528670996
+uniform_initial_fit,deep_ensemble,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-1.2962445820372466
+uniform_initial_fit,deep_ensemble,HLM CLint,6,MAE,final_round_10,coreset,0.7318860651043764
+uniform_initial_fit,deep_ensemble,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.3184747241298993
+uniform_initial_fit,deep_ensemble,HLM CLint,6,RMSE,final_round_10,coreset,-1.8516408122643213
+uniform_initial_fit,deep_ensemble,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-2.3606540965968748
+uniform_initial_fit,deep_ensemble,HLM CLint,7,MAE,final_round_10,coreset,1.984288018231581
+uniform_initial_fit,deep_ensemble,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,1.457520715873443
+uniform_initial_fit,deep_ensemble,HLM CLint,7,RMSE,final_round_10,coreset,5.051927259823728
+uniform_initial_fit,deep_ensemble,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,3.293581021036104
+uniform_initial_fit,deep_ensemble,HLM CLint,8,MAE,final_round_10,coreset,-0.4228206672524806
+uniform_initial_fit,deep_ensemble,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,-0.13080765355899615
+uniform_initial_fit,deep_ensemble,HLM CLint,8,RMSE,final_round_10,coreset,-2.7193771318762714
+uniform_initial_fit,deep_ensemble,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,-0.8276984073999785
+uniform_initial_fit,deep_ensemble,HLM CLint,9,MAE,final_round_10,coreset,1.079719592178506
+uniform_initial_fit,deep_ensemble,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,0.5283416442845734
+uniform_initial_fit,deep_ensemble,HLM CLint,9,RMSE,final_round_10,coreset,2.480090912714701
+uniform_initial_fit,deep_ensemble,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,0.8112868682099759
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,final_round_10,coreset,0.1402415674329931
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,MAE,rounds_1_to_10_mean,coreset,0.14329408231204788
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,final_round_10,coreset,0.7240177537417374
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,0,RMSE,rounds_1_to_10_mean,coreset,0.4316107477860527
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,final_round_10,coreset,-0.07901350819642428
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,MAE,rounds_1_to_10_mean,coreset,-0.0007118697087604708
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,final_round_10,coreset,-0.13335221497523797
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,1,RMSE,rounds_1_to_10_mean,coreset,-0.0076833474863784446
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,final_round_10,coreset,-0.034751312047283545
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,MAE,rounds_1_to_10_mean,coreset,-0.017109504322198266
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,final_round_10,coreset,-0.18058440109936136
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,2,RMSE,rounds_1_to_10_mean,coreset,-0.03359262519512107
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,final_round_10,coreset,0.31578432548179514
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,MAE,rounds_1_to_10_mean,coreset,0.020850850624244188
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,final_round_10,coreset,0.5217666443838045
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,3,RMSE,rounds_1_to_10_mean,coreset,-0.18439898485982553
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,final_round_10,coreset,0.026870803167018842
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,MAE,rounds_1_to_10_mean,coreset,0.039301869719476024
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,final_round_10,coreset,-0.04908881799294873
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,4,RMSE,rounds_1_to_10_mean,coreset,-0.03236964352612981
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,final_round_10,coreset,-0.027510096928816452
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,MAE,rounds_1_to_10_mean,coreset,0.009727884360613448
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,final_round_10,coreset,0.01164552804481822
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,5,RMSE,rounds_1_to_10_mean,coreset,0.02088101587640878
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,final_round_10,coreset,-0.14057217173632708
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,MAE,rounds_1_to_10_mean,coreset,-0.17561890105597522
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,final_round_10,coreset,-0.4208771830000506
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,6,RMSE,rounds_1_to_10_mean,coreset,-0.3563863613932927
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,final_round_10,coreset,0.00299528849221109
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,MAE,rounds_1_to_10_mean,coreset,0.005455701361569254
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,final_round_10,coreset,-0.007475505763256507
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,7,RMSE,rounds_1_to_10_mean,coreset,-0.06459405365302118
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,final_round_10,coreset,-0.041830325036196214
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,MAE,rounds_1_to_10_mean,coreset,-0.02404184276714405
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,final_round_10,coreset,-0.19604523365837068
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,8,RMSE,rounds_1_to_10_mean,coreset,-0.0810955494757355
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,final_round_10,coreset,0.021136140663239766
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,MAE,rounds_1_to_10_mean,coreset,-0.02839567544268906
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,final_round_10,coreset,-0.13529304202734505
+uniform_initial_fit,mc_dropout,Caco-2 Permeability Efflux,9,RMSE,rounds_1_to_10_mean,coreset,-0.08941682220641756
+uniform_initial_fit,mc_dropout,HLM CLint,0,MAE,final_round_10,coreset,-2.711363152058908
+uniform_initial_fit,mc_dropout,HLM CLint,0,MAE,rounds_1_to_10_mean,coreset,-1.8458918146615986
+uniform_initial_fit,mc_dropout,HLM CLint,0,RMSE,final_round_10,coreset,-6.013223272187986
+uniform_initial_fit,mc_dropout,HLM CLint,0,RMSE,rounds_1_to_10_mean,coreset,-4.385193362527161
+uniform_initial_fit,mc_dropout,HLM CLint,1,MAE,final_round_10,coreset,-0.0952426169307401
+uniform_initial_fit,mc_dropout,HLM CLint,1,MAE,rounds_1_to_10_mean,coreset,-0.9081104704674914
+uniform_initial_fit,mc_dropout,HLM CLint,1,RMSE,final_round_10,coreset,-0.380548556231588
+uniform_initial_fit,mc_dropout,HLM CLint,1,RMSE,rounds_1_to_10_mean,coreset,0.08014491570676796
+uniform_initial_fit,mc_dropout,HLM CLint,2,MAE,final_round_10,coreset,0.7337397715027905
+uniform_initial_fit,mc_dropout,HLM CLint,2,MAE,rounds_1_to_10_mean,coreset,0.8194096172556371
+uniform_initial_fit,mc_dropout,HLM CLint,2,RMSE,final_round_10,coreset,1.8826606981208585
+uniform_initial_fit,mc_dropout,HLM CLint,2,RMSE,rounds_1_to_10_mean,coreset,3.6369903587909107
+uniform_initial_fit,mc_dropout,HLM CLint,3,MAE,final_round_10,coreset,3.304805052142946
+uniform_initial_fit,mc_dropout,HLM CLint,3,MAE,rounds_1_to_10_mean,coreset,1.0676593493383173
+uniform_initial_fit,mc_dropout,HLM CLint,3,RMSE,final_round_10,coreset,0.3612788192042302
+uniform_initial_fit,mc_dropout,HLM CLint,3,RMSE,rounds_1_to_10_mean,coreset,1.1461566425543595
+uniform_initial_fit,mc_dropout,HLM CLint,4,MAE,final_round_10,coreset,-1.3786148261843962
+uniform_initial_fit,mc_dropout,HLM CLint,4,MAE,rounds_1_to_10_mean,coreset,-0.05253571262220902
+uniform_initial_fit,mc_dropout,HLM CLint,4,RMSE,final_round_10,coreset,0.9990203761046956
+uniform_initial_fit,mc_dropout,HLM CLint,4,RMSE,rounds_1_to_10_mean,coreset,1.1075407946090081
+uniform_initial_fit,mc_dropout,HLM CLint,5,MAE,final_round_10,coreset,-0.6579328758527794
+uniform_initial_fit,mc_dropout,HLM CLint,5,MAE,rounds_1_to_10_mean,coreset,-0.7299995374509933
+uniform_initial_fit,mc_dropout,HLM CLint,5,RMSE,final_round_10,coreset,-1.0366471917707258
+uniform_initial_fit,mc_dropout,HLM CLint,5,RMSE,rounds_1_to_10_mean,coreset,-1.0165439346843357
+uniform_initial_fit,mc_dropout,HLM CLint,6,MAE,final_round_10,coreset,-2.8955640660458712
+uniform_initial_fit,mc_dropout,HLM CLint,6,MAE,rounds_1_to_10_mean,coreset,-0.827714894714191
+uniform_initial_fit,mc_dropout,HLM CLint,6,RMSE,final_round_10,coreset,-9.773440623964035
+uniform_initial_fit,mc_dropout,HLM CLint,6,RMSE,rounds_1_to_10_mean,coreset,-2.3343920975691503
+uniform_initial_fit,mc_dropout,HLM CLint,7,MAE,final_round_10,coreset,1.7483396171885062
+uniform_initial_fit,mc_dropout,HLM CLint,7,MAE,rounds_1_to_10_mean,coreset,1.5820906808640132
+uniform_initial_fit,mc_dropout,HLM CLint,7,RMSE,final_round_10,coreset,9.16022131286573
+uniform_initial_fit,mc_dropout,HLM CLint,7,RMSE,rounds_1_to_10_mean,coreset,3.566701273518447
+uniform_initial_fit,mc_dropout,HLM CLint,8,MAE,final_round_10,coreset,0.15115636604173943
+uniform_initial_fit,mc_dropout,HLM CLint,8,MAE,rounds_1_to_10_mean,coreset,0.6476123966767986
+uniform_initial_fit,mc_dropout,HLM CLint,8,RMSE,final_round_10,coreset,3.93705876183256
+uniform_initial_fit,mc_dropout,HLM CLint,8,RMSE,rounds_1_to_10_mean,coreset,0.9174833864574339
+uniform_initial_fit,mc_dropout,HLM CLint,9,MAE,final_round_10,coreset,-0.5671599206284341
+uniform_initial_fit,mc_dropout,HLM CLint,9,MAE,rounds_1_to_10_mean,coreset,-0.20233902708956464
+uniform_initial_fit,mc_dropout,HLM CLint,9,RMSE,final_round_10,coreset,0.7517942762954419
+uniform_initial_fit,mc_dropout,HLM CLint,9,RMSE,rounds_1_to_10_mean,coreset,0.30404244792984514

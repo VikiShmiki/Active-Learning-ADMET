@@ -62,7 +62,7 @@
 
 \section{Overview}
 
-This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a separate three-endpoint chemical-similarity sensitivity study. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
+This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a three-endpoint chemical-similarity sensitivity study and a targeted two-endpoint check of transform fitting and initialization. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
 
 The eight-endpoint results use the final validated paper-ready roots; the similarity study uses a separate validated output root and leaves those original artifacts unchanged. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters in the original benchmark, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
 
@@ -291,6 +291,37 @@ Figures~\ref{fig:supp_similarity_mc} and~\ref{fig:supp_similarity_de} show every
 
 This study uses one source dataset, three endpoints, and one predictor architecture per backend. The split regimes also change the identities and sizes of training and test partitions. Seed-paired differences of acquisition effects control the within-split random baseline but do not isolate chemical similarity as the sole cause of a contrast. The absence of adjusted discoveries is not an equivalence test.
 
+\section{Target-Transform Fit and Initialization Sensitivity}
+\label{sec:supp_transform_fit_sensitivity}
+
+The study uses the locked strict cluster partitions for HLM CLint and Caco-2 Efflux Ratio, with ten paired seeds, both GNN backends, and random, Epistemic Top-$k$, and Core-set acquisition. Each trajectory starts with 200 labeled molecules and adds 48 per round for ten rounds. The new runs retain the original target-stratified start and fit transform parameters only on the initial labels. The two comparison arms reuse the original runs (target-stratified start, full training pool fit) and the cluster arm of the similarity study (uniform start selected without target labels, initial-label fit). All three use the same endpoint-specific transform family.
+
+For each seed, we subtract the matched random trajectory's mean test RMSE over rounds 1--10 from each acquisition policy's mean RMSE over the same rounds, in original target units. We then subtract these effects between protocols within each seed, endpoint, backend, and policy. The first contrast holds the initial molecules fixed and changes the transform fit from the full pool to the initial labels. The second compares uniform with target-stratified initialization under initial-label fitting, so the fitted parameters can also change. Negative contrasts mean the acquisition effect shifted in a favorable direction relative to random. Confidence intervals use 10{,}000 seed bootstrap replicates and are nominal 95\% intervals. Exact two-sided paired sign-flip tests use the ten seeds, with BH correction across all 16 primary contrasts in Table~\ref{tab:supp_transform_fit_effects}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Paired changes in the acquisition-minus-random effect on mean RMSE over rounds 1--10. Each cell reports the mean change and nominal 95\% seed bootstrap interval. The fit comparison switches from full-pool to initial-label fitting. The start comparison switches from target-stratified to uniform initialization with initial-label fitting in both protocols.}
+\label{tab:supp_transform_fit_effects}
+\begin{tabular}{@{}lllcrcr@{}}
+\toprule
+Endpoint & Backend & Acquisition & Fit change [95\% CI] & $q$ & Start change [95\% CI] & $q$ \\
+\midrule
+HLM CLint & MC Dropout & Epistemic Top-$k$ & $0.314$ [$-0.313$, $0.977$] & 0.726 & $-0.353$ [$-1.358$, $0.758$] & 0.773 \\
+HLM CLint & MC Dropout & Core-set & $0.232$ [$-0.929$, $1.503$] & 0.840 & $-0.252$ [$-1.584$, $0.910$] & 0.840 \\
+HLM CLint & Deep Ensemble & Epistemic Top-$k$ & $-0.409$ [$-1.277$, $0.311$] & 0.726 & $-0.616$ [$-1.430$, $0.369$] & 0.726 \\
+HLM CLint & Deep Ensemble & Core-set & $-0.377$ [$-1.200$, $0.392$] & 0.726 & $0.302$ [$-0.699$, $1.329$] & 0.773 \\
+Efflux & MC Dropout & Epistemic Top-$k$ & $-0.066$ [$-0.236$, $0.054$] & 0.786 & $0.011$ [$-0.157$, $0.154$] & 0.877 \\
+Efflux & MC Dropout & Core-set & $0.040$ [$-0.038$, $0.122$] & 0.726 & $-0.120$ [$-0.247$, $-0.019$] & 0.453 \\
+Efflux & Deep Ensemble & Epistemic Top-$k$ & $-0.093$ [$-0.287$, $0.021$] & 0.731 & $-0.189$ [$-0.406$, $-0.042$] & 0.453 \\
+Efflux & Deep Ensemble & Core-set & $-0.026$ [$-0.068$, $0.013$] & 0.726 & $-0.079$ [$-0.161$, $0.003$] & 0.573 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 40 new endpoint--backend--seed runs passed output and paired validation. No primary contrast survived correction (minimum $q=0.453$). The eight comparisons of the overall workflow change from the original to the uniform-start protocol form a separate family. Final-round RMSE and both MAE summaries are secondary outcomes with their own families. None of these secondary contrasts survived correction within its family. No test point prediction reached the inverse-transform cap in the three cluster protocols. These findings constrain the interpretation to the two tested endpoints, the acquisition policies evaluated, and the transform families retained.
+
 \section{Fixed-Data Random Forest Baseline}
 
 For each endpoint and seed, a classical Random Forest was fit to the exact final labeled set reconstructed from the random-acquisition trajectory. It uses a chiral 2{,}048-bit ECFP4 fingerprint (radius 2), nine RDKit descriptors, training-only median imputation, and prespecified hyperparameters (500 trees, bootstrap sampling, square-root feature sampling, and minimum leaf size one). Validation metrics are diagnostic only; no validation- or test-driven tuning is performed. Test molecules and labels are aligned one-to-one with each GNN random-baseline artifact. This comparison evaluates predictor competitiveness at fixed acquired data and must not be interpreted as a Random-Forest uncertainty-backend or active-learning comparison.
@@ -390,7 +421,7 @@ Both backend roots passed schema validation and the joint backend validator. Sha
 
 \section{Target-Transform Parameters}
 
-For the original benchmark, each power transform was fitted once on the complete endpoint-specific training pool for each seed; the values below were independently recomputed from the locked split artifacts with the same scikit-learn \texttt{PowerTransformer} implementation. No validation or test labels were used for fitting. Because some training-pool labels were not yet acquired in the simulated AL loop, this procedure has retrospective pool-label leakage. All Box--Cox shifts for the Efflux Ratio were zero. The separate similarity-gradient experiment fits transforms on the initial labeled set only and does not replace the original benchmark results.
+For the original benchmark, each power transform was fitted once on the complete endpoint-specific training pool for each seed; the values below were independently recomputed from the locked split artifacts with the same scikit-learn \texttt{PowerTransformer} implementation. No validation or test labels were used for fitting. Because some training-pool labels were not yet acquired in the simulated AL loop, this procedure has retrospective pool-label leakage. All Box--Cox shifts for the Efflux Ratio were zero. The sensitivity analyses use separate runs, including initial-label fitting in the similarity study and the targeted comparison in Section~\ref{sec:supp_transform_fit_sensitivity}.
 
 \begin{table}[H]
 \centering
