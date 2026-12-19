@@ -403,42 +403,57 @@ class BayesianGNN(nn.Module):
         bond_emb_dims: tuple[int, ...] = (16, 8, 2),
         aux_dim: int = AUX_DIM,
         heteroscedastic: bool = True,
+        feature_view: str = "fusion",
     ) -> None:
         super().__init__()
         self.use_pretrained = use_pretrained
         self.aux_dim = aux_dim
         self.heteroscedastic = heteroscedastic
-        self.atom_enc = AtomEncoder(ATOM_SIZES, dim=atom_emb_dim)
-        self.bond_enc = BondEncoder(BOND_SIZES, dims=bond_emb_dims)
-        self.convs: nn.ModuleList = nn.ModuleList()
-        self.gnorms: nn.ModuleList = nn.ModuleList()
-        self.vn_mlps: nn.ModuleList = nn.ModuleList()
-        in_dim_first = self.atom_enc.out_dim
-        for i in range(gnn_layers):
-            in_dim = in_dim_first if i == 0 else hidden_dim
-            self.convs.append(
-                GINEConv(
+        if feature_view not in ("fusion", "graph", "fingerprint", "descriptors"):
+            raise ValueError(f"Unknown feature view: {feature_view}")
+        if feature_view != "fusion" and use_pretrained:
+            raise ValueError("Pretrained embeddings require the fusion feature view")
+        self.feature_view = feature_view
+        self.uses_graph = feature_view in ("fusion", "graph")
+        if self.uses_graph:
+            self.atom_enc = AtomEncoder(ATOM_SIZES, dim=atom_emb_dim)
+            self.bond_enc = BondEncoder(BOND_SIZES, dims=bond_emb_dims)
+            self.convs: nn.ModuleList = nn.ModuleList()
+            self.gnorms: nn.ModuleList = nn.ModuleList()
+            self.vn_mlps: nn.ModuleList = nn.ModuleList()
+            in_dim_first = self.atom_enc.out_dim
+            for i in range(gnn_layers):
+                in_dim = in_dim_first if i == 0 else hidden_dim
+                self.convs.append(
+                    GINEConv(
+                        nn.Sequential(
+                            nn.Linear(in_dim, hidden_dim),
+                            nn.ReLU(),
+                            nn.Linear(hidden_dim, hidden_dim),
+                        ),
+                        train_eps=True,
+                        edge_dim=self.bond_enc.out_dim,
+                    )
+                )
+                self.gnorms.append(GraphNorm(hidden_dim))
+                self.vn_mlps.append(
                     nn.Sequential(
-                        nn.Linear(in_dim, hidden_dim),
+                        nn.Linear(hidden_dim, hidden_dim),
                         nn.ReLU(),
                         nn.Linear(hidden_dim, hidden_dim),
-                    ),
-                    train_eps=True,
-                    edge_dim=self.bond_enc.out_dim,
+                    )
                 )
-            )
-            self.gnorms.append(GraphNorm(hidden_dim))
-            self.vn_mlps.append(
-                nn.Sequential(
-                    nn.Linear(hidden_dim, hidden_dim),
-                    nn.ReLU(),
-                    nn.Linear(hidden_dim, hidden_dim),
-                )
-            )
         self.dropout = nn.Dropout(dropout_rate)
         self.relu = nn.ReLU()
-        self.att_pool = GlobalAttention(nn.Sequential(nn.Linear(hidden_dim, 1)))
-        final_in = hidden_dim + aux_dim + (pretrained_dim if use_pretrained else 0)
+        if self.uses_graph:
+            self.att_pool = GlobalAttention(nn.Sequential(nn.Linear(hidden_dim, 1)))
+        feature_widths = {
+            "fusion": hidden_dim + aux_dim,
+            "graph": hidden_dim,
+            "fingerprint": FP_DIM,
+            "descriptors": RD_DIM,
+        }
+        final_in = feature_widths[feature_view] + (pretrained_dim if use_pretrained else 0)
         self.mu_head = nn.Sequential(
             nn.Linear(final_in, hidden_dim),
             nn.ReLU(),
@@ -476,6 +491,8 @@ class BayesianGNN(nn.Module):
     def _feat_concat(
         self, data: Any, g_x: torch.Tensor, pretrained_emb: torch.Tensor | None = None
     ) -> torch.Tensor:
+        if self.feature_view == "graph":
+            return g_x
         aux = (
             (data.aux - data.aux_mean) / data.aux_std
             if hasattr(data, "aux")
@@ -494,8 +511,12 @@ class BayesianGNN(nn.Module):
     def forward(
         self, data: Any, pretrained_emb: torch.Tensor | None = None
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
-        g_x = self._trunk(data)
-        h = self._feat_concat(data, g_x, pretrained_emb)
+        if self.uses_graph:
+            g_x = self._trunk(data)
+            h = self._feat_concat(data, g_x, pretrained_emb)
+        else:
+            aux = (data.aux - data.aux_mean) / data.aux_std
+            h = aux[:, :FP_DIM] if self.feature_view == "fingerprint" else aux[:, FP_DIM:]
         mu = self.mu_head(h).view(-1)
         mu = torch.nan_to_num(mu, nan=0.0, posinf=0.0, neginf=0.0)
         if self.heteroscedastic and (self.logvar_head is not None):
@@ -512,6 +533,8 @@ class BayesianGNN(nn.Module):
         pretrained_emb: torch.Tensor | None = None,
         return_h: bool = False,
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        if not self.uses_graph:
+            raise ValueError("Graph embeddings require a graph feature view")
         g_x = self._trunk(data)
         if return_h:
             return g_x, self._feat_concat(data, g_x, pretrained_emb)

@@ -109,3 +109,29 @@ protocol. Code is in `make_initialization_ablation_splits.py` and
 `slurm/initialization_ablation/run_chunk.sbatch`. Array 23264 completed 29 of 30
 uniform MC Dropout cells. Seed 8 KSOL needs recovery and the dependent arms
 23265–23267 did not run. The earlier cancelled run is isolated on HPC.
+
+### Focused GNN architecture ablation
+
+This study assesses three representation components and the heteroscedastic
+head for MC Dropout on KSOL and HLM CLint. The five model variants are full
+fusion with two heads, graph only, fingerprint only, descriptors only, and
+full fusion with a single mean head trained with MSE. The fingerprint and
+descriptor models use the same two-layer prediction head and dropout, with
+only the selected normalized inputs. The single-head comparison changes
+both the variance head and the training loss. Use it to assess that modeling
+choice under random and epistemic acquisition.
+
+- The strict cluster partitions and uniform 200-molecule starts come from
+  the completed similarity study. Any fitted transform parameters use only
+  the initial labels. All variants use seeds 0–4, 48 molecules per round,
+  ten rounds, and the same warm-start schedule.
+- Compare original-unit mean test RMSE over rounds 1–10. For each seed, form
+  the epistemic-minus-random difference and compare it to the fused model
+  under the same seed. Report the individual seed differences and their
+  descriptive spread. Five seeds and two endpoints give limited inferential
+  resolution. Plot the original-unit train, validation, and test RMSE at
+  each round to show the generalization gap.
+- `slurm/architecture_ablation/run_seed.sbatch` submits five groups,
+  sequentially throttled to one GPU. Each group runs ten endpoint–variant
+  cells for one seed. Output is under `out_architecture_ablation/`. Each
+  cell includes two method trajectories and per-round architecture metadata.

@@ -291,6 +291,7 @@ def run_al_for_method(
         bond_emb_dims=(16, 8, 2),
         aux_dim=AUX_DIM,
         heteroscedastic=bool(cfg.get("heteroscedastic", True)),
+        feature_view=str(cfg.get("feature_view", "fusion")),
     ).to(device)
 
     if cfg.get("compile_model", False) and hasattr(torch, "compile"):
@@ -439,6 +440,9 @@ def run_al_for_method(
             "git_commit_if_available": git_commit,
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
+        if cfg.get("ablation_variant"):
+            run_meta["architecture_variant"] = cfg["ablation_variant"]
+            run_meta["parameter_count"] = sum(p.numel() for p in model.parameters())
         os.makedirs(meta_dir, exist_ok=True)
         with open(os.path.join(meta_dir, f"round{round_idx}_run_meta.json"), "w") as fh:
             json.dump(run_meta, fh, indent=2, sort_keys=True)
@@ -449,6 +453,21 @@ def run_al_for_method(
             "AvgIntWidth": aiw, "NLL": nll, "ACE95": ace95,
             "round": round_idx, "labeled": labeled_count,
         }
+        if cfg.get("ablation_variant"):
+            train_eval_loader = make_loader(
+                [clone_with_y(smi, y) for smi, y in zip(labeled_smiles, labeled_labels_raw)],
+                cfg["batch_size_eval"], False, device,
+            )
+            reseed(7, round_idx)
+            mean_train, _ = predict_with_mc_dropout(
+                model, train_eval_loader, device, T=int(cfg["mc_passes_test"]),
+            )
+            met["train_RMSE"] = float(np.sqrt(sk_metrics.mean_squared_error(
+                labeled_labels_raw, transformer.inverse(mean_train),
+            )))
+            met["validation_RMSE"] = float(np.sqrt(sk_metrics.mean_squared_error(
+                y_val_raw, transformer.inverse(mean_val),
+            )))
         print(
             f"[{endpoint}|{method}|s{seed}|r{round_idx}] "
             + "  ".join(
@@ -728,7 +747,15 @@ def _parse_args() -> argparse.Namespace:
     ap.add_argument("--data_root", default=None,
                     help="Unused; included for CLI compatibility.")
     ap.add_argument("--no_uncert_hist", action="store_true")
-    return ap.parse_args()
+    ap.add_argument("--ablation_variant",
+                    choices=("fusion", "graph", "fingerprint", "descriptors", "single_head"),
+                    help="Run a separate architecture sensitivity arm with per-round train/validation RMSE.")
+    args = ap.parse_args()
+    if args.ablation_variant and not {
+        method.strip() for method in args.acq_methods.split(",") if method.strip()
+    } <= {"random", "epistemic"}:
+        ap.error("Architecture ablation supports random and epistemic acquisition only")
+    return args
 
 
 def main() -> None:
@@ -740,6 +767,11 @@ def main() -> None:
     _set_torch_determinism()
 
     cfg = accuracy_config(mode=args.mode)
+    if args.ablation_variant:
+        cfg["ablation_variant"] = args.ablation_variant
+        cfg["feature_view"] = ("fusion" if args.ablation_variant == "single_head"
+                               else args.ablation_variant)
+        cfg["heteroscedastic"] = args.ablation_variant != "single_head"
     if args.max_rounds is not None:
         cfg["max_rounds"] = int(args.max_rounds)
     if args.acq_size is not None:
