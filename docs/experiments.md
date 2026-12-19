@@ -1,0 +1,111 @@
+# Experiment and reproduction guide
+
+Run commands from the repository root. Monte Carlo Dropout and Deep Ensemble
+use the runtime in `containers/active-learning.def`. The commands below that
+read raw runs need the corresponding HPC outputs. Use a fresh destination
+when rerunning an analysis.
+
+## Eight-endpoint GNN benchmark
+
+- Runner entry points are `code/mc_dropout/run_active_learning.py` and
+  `code/ensemble/run_active_learning.py`. Both read `outputs_splits_final/`.
+- `code/run_final_commands.sh` is a sourceable HPC helper. Run it with Bash to
+  see commands and path overrides. Sourcing defines functions.
+- The manuscript results come from `out_mc_dropout_paper_ready/` and
+  `out_ensemble_paper_ready/`. The matched MBPB results use round 9 for seeds
+  0, 5, and 6, and round 10 for the other seeds. The published Efflux results
+  use the 200-label runs with the corrected MC Dropout setting.
+- [Published results](../analysis/final_paper_ready/) contain paired inference,
+  actionability and compute diagnostics, and supplement tables. The fixed-data
+  RF baseline is reproduced by `code/classical_baseline/run_fixed_data_rf.py`.
+  It fits a forest to the final labeled set from matched random acquisition.
+- Validate each backend with `schema_validator.py --out_root ROOT` and the pair
+  with `joint_validator.py --root_a MC_ROOT --root_b ENSEMBLE_ROOT --max_round 10`
+  under `code/shared/`. The same directory contains `paired_analysis.py`,
+  `actionability_analysis.py`, `compute_report.py`, and
+  `make_supplementary_artifacts.py`. The supplement generator writes a full
+  asset set. Copy the figures and tables used by the paper after reviewing them.
+
+## RF acquisition backend
+
+The [RF requirements](../code/classical_baseline/requirements.txt) support the
+runner. The original snapshots used NumPy 1.26.4, pandas 2.1.4, scikit-learn
+1.7.2, and RDKit 2023.09.6 in the collaborators' environment. Record package
+versions when reproducing results.
+
+- Arm A writes `out_rf_al/` and fits the transform on the full training pool to
+  match the locked GNN runs. Arm B writes `out_rf_al_initlabel/` and fits on the
+  initial labels for HLM CLint, MLM CLint, Efflux, MPPB, and MBPB. Both arms
+  reuse the target-stratified starts. The RF-only policy `coreset_weighted` is
+  reported separately from methods shared with GNNs.
+- Run `bash code/classical_baseline/run_rf_local.sh` with `RF_PYTHON` set to the
+  environment's executable. `RF_RUN_ROOT` defaults to the checkout and
+  `SPLIT_ROOT` to its locked splits. Use `WORKERS`, `THREADS`, `SEEDS`, `METHODS`,
+  and `ARMS` to select a run. Use a fresh output root for experiments with
+  changed parameters. For a cluster run, submit `run_rf_slurm.sbatch` from the
+  repository root with the same variables. The CPU nodes need their own working
+  Python environment. The launcher writes per-shard logs to
+  `$RF_RUN_ROOT/logs_rf/` and can resume completed trajectories.
+- `verify_rf_random_match.py --mode compare --ordered --rf_root RF_ROOT` checks
+  RF selections against the locked GNN runs. `rf_al_analysis.py --rf_root RF_ROOT
+  --mc_root MC_ROOT --ens_root ENSEMBLE_ROOT --out_dir DEST` builds learning
+  curves, matched random predictor contrasts, within-RF acquisition results,
+  ranking summaries, and calibration diagnostics. Compare non-random methods
+  within backend when interpreting effects.
+- `rf_transform_fit_contrast.py --out_base RF_RUN_ROOT --out_dir DEST` compares
+  the fit scopes under matched starts. Outputs are in
+  [RF acquisition analysis](../analysis/rf_active_learning/) and
+  [RF transform analysis](../analysis/rf_transform_fit_contrast/).
+
+## GNN sensitivity studies
+
+### Chemical similarity
+
+KSOL, HLM CLint, and Efflux use random, whole Bemis–Murcko scaffold, and strict
+cluster splits, ten seeds, both GNN backends, and random, epistemic, and Core-set
+acquisition. Initial sets contain 200 uniformly selected molecules. Fit
+parameters come from the initial labels. The split generator is
+`code/shared/make_similarity_splits.py`. The canonical splits are under
+`outputs_splits_similarity/`, and the SLURM cell mapping is in
+`slurm/similarity/run_cell.sbatch`. Submit bounded task ranges according to
+the site's current limits. To validate and analyze completed raw runs:
+
+```bash
+python code/shared/validate_similarity_runs.py --run_root out_similarity
+python code/shared/similarity_analysis.py --run_root out_similarity --out_dir analysis/local_similarity
+```
+
+The 180 cells finished in job 3861 and recovery jobs 4076, 4101, 4133, and 4293.
+All 36 primary split interaction tests remained above the adjusted threshold
+(minimum q = 0.650). One random-split MC Dropout Efflux prediction hit the
+inverse-transform cap and dominates that cell's mean. See the
+[similarity results](../analysis/similarity_study/) and supplement for details.
+
+### Transform fitting and initialization
+
+HLM CLint and Efflux use identical cluster partitions across three arms. The
+original arm uses the target-stratified start and full-pool fit. The 40 new
+cells in SLURM array 4600 keep that start and fit to the initial labels. The
+third arm uses the completed similarity-study cluster runs with a uniform
+start and fits to its initial labels. Transform families remain fixed. The
+first contrast isolates fit scope. The second changes the initial set and its
+fitted transform together.
+
+The launcher is `slurm/transform_fit_sensitivity/run_group.sbatch`. The
+validator and analysis run together via
+`code/shared/transform_fit_sensitivity_analysis.py`. Its
+[analysis snapshot](../analysis/transform_fit_sensitivity/) contains 7,920
+curve rows and 96 tests. The primary outcome is the seed-paired change in
+acquisition-versus-random mean RMSE over rounds 1–10. No primary contrast
+survived BH correction across the 16 tests (minimum q = 0.453). The manuscript
+and supplement give the interpretation and intervals.
+
+### Incomplete initialization ablation
+
+The separate three-endpoint ablation was designed to compare target-stratified,
+uniform, and ECFP/Tanimoto k-center starts with the original transform fit
+protocol. Code is in `make_initialization_ablation_splits.py` and
+`initialization_ablation_analysis.py` under `code/shared/`, with job mapping in
+`slurm/initialization_ablation/run_chunk.sbatch`. Array 23264 completed 29 of 30
+uniform MC Dropout cells. Seed 8 KSOL needs recovery and the dependent arms
+23265–23267 did not run. The earlier cancelled run is isolated on HPC.

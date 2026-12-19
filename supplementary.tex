@@ -33,20 +33,8 @@
 \sloppy
 \emergencystretch=2em
 
-\newcommand{\SuppInput}[1]{%
-  \IfFileExists{supplementary/tex/#1}{%
-    \input{supplementary/tex/#1}%
-  }{%
-    \input{analysis/final_paper_ready/supplementary/tex/#1}%
-  }%
-}
-\newcommand{\SuppFig}[2][]{%
-  \IfFileExists{supplementary/figures/#2}{%
-    \includegraphics[#1]{supplementary/figures/#2}%
-  }{%
-    \includegraphics[#1]{analysis/final_paper_ready/supplementary/figures/#2}%
-  }%
-}
+\newcommand{\SuppInput}[1]{\input{supplementary/tex/#1}}
+\newcommand{\SuppFig}[2][]{\includegraphics[#1]{supplementary/figures/#2}}
 
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
@@ -340,13 +328,13 @@ The actionability analysis is post-hoc and descriptive. It uses test-set errors 
 \centering
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \SuppFig[width=\linewidth]{uncertainty_quality_vs_acquisition_gain.png}
+    \includegraphics[width=\linewidth]{uncertainty_quality_vs_acquisition_gain.png}
     \caption{Uncertainty quality versus final gain.}
 \end{subfigure}
 \hfill
 \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \SuppFig[width=\linewidth]{batch_diversity_vs_next_gain.png}
+    \includegraphics[width=\linewidth]{batch_diversity_vs_next_gain.png}
     \caption{Batch diversity versus next-round response.}
 \end{subfigure}
 \caption{Representative uncertainty--actionability diagnostics. Negative RMSE deltas favor active learning over matched random acquisition.}

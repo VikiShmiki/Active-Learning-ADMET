@@ -6,13 +6,13 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G
 #SBATCH --time=24:00:00
-#SBATCH --array=0-179%1
 #SBATCH --output=/home/hpc/users/viktor.najdovski/manu/logs/similarity/slurm/%x_%A_%a.out
 #SBATCH --error=/home/hpc/users/viktor.najdovski/manu/logs/similarity/slurm/%x_%A_%a.err
 
 set -euo pipefail
 
-: "${SLURM_ARRAY_TASK_ID:?submit as an array}"
+# Submit an explicit range sized to the site's current array limit.
+: "${SLURM_ARRAY_TASK_ID:?submit with --array START-END%1}"
 if (( SLURM_ARRAY_TASK_ID < 0 || SLURM_ARRAY_TASK_ID > 179 )); then
   echo "Array task must be between 0 and 179" >&2
   exit 2

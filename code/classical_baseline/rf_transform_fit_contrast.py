@@ -113,7 +113,7 @@ def infer(frame: pd.DataFrame, n_boot: int, bootstrap_seed: int) -> pd.DataFrame
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out_base", type=Path, default=Path("/home/hpc/users/jana.hristova/al2"))
+    ap.add_argument("--out_base", type=Path, default=REPO)
     ap.add_argument("--out_dir", type=Path,
                     default=REPO / "analysis" / "rf_transform_fit_contrast")
     ap.add_argument("--n_boot", type=int, default=10000)

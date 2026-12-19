@@ -97,11 +97,11 @@ def spearman(x: list[float], y: list[float]) -> float:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rf_root", type=Path,
-                    default=Path("/home/hpc/users/jana.hristova/al2/out_rf_al"))
+                    default=REPO / "out_rf_al")
     ap.add_argument("--mc_root", type=Path,
-                    default=Path("/home/hpc/users/viktor.najdovski/manu/out_mc_dropout_paper_ready"))
+                    default=REPO / "out_mc_dropout_paper_ready")
     ap.add_argument("--ens_root", type=Path,
-                    default=Path("/home/hpc/users/viktor.najdovski/manu/out_ensemble_paper_ready"))
+                    default=REPO / "out_ensemble_paper_ready")
     ap.add_argument("--out_dir", type=Path, default=REPO / "analysis" / "rf_active_learning")
     ap.add_argument("--n_boot", type=int, default=10000)
     ap.add_argument("--bootstrap_seed", type=int, default=20261217)
