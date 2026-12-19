@@ -1,0 +1,9 @@
+endpoint,n_methods,rho_rf_vs_mc,rho_rf_vs_ens,rho_mc_vs_ens,best_random_forest,best_mc_dropout,best_deep_ensemble
+Caco-2 Papp A->B,7,0.10714285714285714,-0.5,-0.6428571428571429,random,covdrop,batchbald
+Caco-2 Permeability Efflux,7,-0.2857142857142857,-0.7857142857142857,0.21428571428571427,epistemic,covdrop,coreset
+HLM CLint,7,-0.6785714285714286,0.0,0.4642857142857143,batchbald,random,random
+KSOL,7,0.17857142857142858,0.0,-0.32142857142857145,coreset,covdrop,coreset
+LogD,7,-0.17857142857142858,0.5714285714285714,0.25,coreset,random,coreset
+MBPB,7,-0.32142857142857145,0.7142857142857143,-0.21428571428571427,badge,noiseaware,covdrop
+MLM CLint,7,0.7142857142857143,-0.14285714285714285,0.03571428571428571,coreset,coreset,coreset
+MPPB,7,-0.75,0.32142857142857145,-0.42857142857142855,coreset,badge,epistemic
