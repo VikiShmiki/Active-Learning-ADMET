@@ -1,0 +1,20 @@
+{
+  "bootstrap_seed": 20261217,
+  "ens_root": "/home/hpc/users/viktor.najdovski/manu/out_ensemble_paper_ready",
+  "mc_root": "/home/hpc/users/viktor.najdovski/manu/out_mc_dropout_paper_ready",
+  "n_boot": 10000,
+  "note": "RF acquisition backend, Arm A (transform_fit_scope=train_pool). The random arm selects molecules identical to both GNN backends in identical order, so random_arm_predictor_contrast isolates the predictor. Non-random contrasts across backends also differ in acquired molecules and, for coreset/badge, in diversity space; interpret those within a backend.",
+  "rf_only_methods": [
+    "coreset_weighted"
+  ],
+  "rf_root": "/home/hpc/users/jana.hristova/al2/out_rf_al",
+  "shared_methods": [
+    "random",
+    "epistemic",
+    "noiseaware",
+    "covdrop",
+    "batchbald",
+    "badge",
+    "coreset"
+  ]
+}

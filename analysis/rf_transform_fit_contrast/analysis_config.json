@@ -1,0 +1,38 @@
+{
+  "arms": {
+    "legacy_pool_fit": "out_rf_al",
+    "target_stratified_initial_fit": "out_rf_al_initlabel"
+  },
+  "backends": [
+    "random_forest"
+  ],
+  "bootstrap_seed": 20261217,
+  "contrasts": [
+    [
+      "initial_fit_minus_legacy",
+      "target_stratified_initial_fit",
+      "legacy_pool_fit"
+    ]
+  ],
+  "endpoints": [
+    "Caco-2 Permeability Efflux",
+    "HLM CLint",
+    "MBPB",
+    "MLM CLint",
+    "MPPB"
+  ],
+  "methods": [
+    "random",
+    "epistemic",
+    "noiseaware",
+    "covdrop",
+    "batchbald",
+    "badge",
+    "coreset"
+  ],
+  "n_boot": 10000,
+  "n_seeds": 10,
+  "note": "RF acquisition backend. Statistical primitives imported verbatim from code/shared/initialization_ablation_analysis.py, matching the GNN transform-fit sensitivity study. MBPB has 10 rounds (0-9) because its pool exhausts; its curve summary averages rounds 1-9.",
+  "primary_metric": "RMSE",
+  "primary_summary": "rounds_1_to_last_mean"
+}
