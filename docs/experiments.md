@@ -145,7 +145,11 @@ With `ARCH_RESUME=1`, the launcher skips complete cells and archives any
 interrupted cell under `out_architecture_ablation_interrupted/` before rerunning
 it. The superseded held task was cancelled after the recovery was accepted.
 
-On completion, run the validator and analysis from the repository root:
+SLURM job 4725 runs the validator and analysis once tasks 4678_3, 4678_4,
+and 4717_1 all exit successfully. It requests one CPU and logs to
+`logs/architecture_ablation/validate_gnn_ablation_4725.out`. The complete
+analysis should validate 1,100 round records and summarize 50 paired effects.
+To rerun it from the repository root:
 
 ```bash
 singularity exec -B "$PWD:/work" --pwd /work images/active-learning.sif \
