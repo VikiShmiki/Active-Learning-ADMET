@@ -30,7 +30,7 @@ Difficulty describes the work involved and excludes queue time.
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | 1 | Verify every literature claim against its source | 5 | 2 | 8 | Done |
 | 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Done |
-| 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Open |
+| 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Done |
 | 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Open |
 | 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Open |
 | 6 | Replicate the acquisition comparison on an independent dataset | 5 | 5 | 5 | Open |
@@ -138,3 +138,20 @@ original and replayed results. The scope is Efflux point evaluation in the
 similarity study. The manuscript, Supporting Information, and confidential
 response were rebuilt. Next is item 3, the identity-transformed target
 distributions.
+
+### 3. Target distributions — complete, 21 December 2026
+
+[Figure S7](../supplementary/figures/target_transform_distributions.pdf)
+now covers all eight endpoints using the locked strict-cluster seed-0
+training pools. The identity panels show LogD (3,406 molecules), KSOL
+(3,307), and Caco-2 Papp A→B (1,416) in original units. The other five
+endpoints have both raw and standardized transformed views. All fitted
+powers match the existing seed-0 column of the parameter table.
+
+Run `python3 code/shared/plot_target_distributions.py` to regenerate the
+vector figure. The plotting code checks that each histogram includes every
+training-pool observation. Figure S7 was inspected on page 14 of the
+compiled Supporting Information. The manuscript, Supporting Information,
+and confidential response were rebuilt and the Overleaf bundle verified.
+Next is item 4, quantifying intrinsic endpoint diversity, density, and
+activity variation.

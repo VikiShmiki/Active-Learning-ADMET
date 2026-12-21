@@ -6,6 +6,7 @@
 | Chemical similarity study | Complete. All 180 cells validated. No adjusted split interaction in the primary outcome. |
 | Efflux inverse sensitivity | Complete. Replayed 1,980 matched point evaluations. The affected round RMSE fell from 48,112.24 to 14.25. The same three within-split findings survived adjustment, with zero adjusted split interactions. |
 | Target-transform and initialization sensitivity | Complete for HLM CLint and Efflux. All 40 new cells validated. No adjusted primary contrast. |
+| Target-distribution figure | Complete. Supporting Information Figure S7 shows all eight seed-0 training-pool distributions, including the three identity transforms. |
 | RF active learning | Integrated in the manuscript and supplement. Verified 1,594 ordered random-acquisition matches with the two GNN backends and audited the MBPB interval failure. |
 | Focused GNN architecture ablation | Complete and integrated. SLURM arrays 4678 and 4717 produced all 100 trajectories. CPU job 4725 validated 1,100 round records and summarized 50 paired effects. The manuscript and supplement report the endpoint, feature representation, and head comparisons. |
 | Separate initialization ablation | Incomplete. The uniform MC Dropout arm finished 29 of 30 cells. The dependent arms did not run. No results from the incomplete study enter the manuscript. |
