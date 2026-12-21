@@ -12,10 +12,8 @@
 
 The manuscript, Supporting Information, TOC graphic, and confidential
 reviewer response and cover letter are prepared for author review.
-An independent dataset and
-explore-then-exploit schedules remain outside the current comparisons.
-The original benchmark still carries its disclosed initial-set and
-transform-fit limitations.
+The [ranked follow-up backlog](docs/reviewer_followups.md) is the queue for
+“fix the next one” and records what remains to be done.
 
 The [experiment guide](docs/experiments.md) records commands, results, and
 relevant job IDs. Older task logs and the one-off launchers are available in
