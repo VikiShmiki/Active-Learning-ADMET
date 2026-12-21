@@ -162,4 +162,5 @@ figures for each acquisition method under `analysis/architecture_ablation/`.
 A negative acquisition effect favors epistemic selection. The change column
 subtracts the fusion model's matched effect and the seed range describes the
 spread of those changes. The range is descriptive and the figures use
-matching RMSE scales across splits within each endpoint.
+matching RMSE scales across data partitions and acquisition methods within
+each endpoint.

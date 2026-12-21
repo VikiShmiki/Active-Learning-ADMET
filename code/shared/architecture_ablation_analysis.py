@@ -12,6 +12,7 @@ from sklearn.preprocessing import PowerTransformer
 
 ENDPOINTS = ("KSOL", "HLM CLint")
 TARGET_TRANSFORMS = {"KSOL": "identity", "HLM CLint": "yeo_johnson"}
+RMSE_UNITS = {"KSOL": r"$\mu$M", "HLM CLint": "mL/min/kg"}
 SEEDS = tuple(range(5))
 VARIANTS = ("fusion", "graph", "fingerprint", "descriptors", "single_head")
 VARIANT_NAMES = ("Fusion", "Graph only", "Fingerprint only", "Descriptors only", "Single mean head")
@@ -115,22 +116,26 @@ def plot_curves(curves: pd.DataFrame, out: Path) -> None:
 
     colors = ("#222222", "#0072b2", "#009e73", "#d55e00", "#7e57a4")
     styles = ("-", "--", "-.", ":", "--")
+    means = curves.groupby(["endpoint", "method", "variant", "round"])[METRICS].mean()
     for method in METHODS:
         fig, axes = plt.subplots(2, 3, figsize=(9, 5.2), sharex=True, sharey="row")
         for i, endpoint in enumerate(ENDPOINTS):
-            data = curves[(curves.endpoint == endpoint) & (curves.method == method)]
-            means = data.groupby(["variant", "round"])[METRICS].mean()
+            endpoint_means = means.loc[endpoint]
+            ymin = endpoint_means.min().min()
+            ymax = endpoint_means.max().max()
+            padding = max(0.05 * (ymax - ymin), 0.05)
+            axes[i, 0].set_ylim(max(0, ymin - padding), ymax + padding)
             for j, (metric, split) in enumerate(zip(METRICS, ("Train", "Validation", "Test"))):
                 ax = axes[i, j]
                 for variant, name, color, style in zip(VARIANTS, VARIANT_NAMES, colors, styles):
-                    series = means.loc[variant, metric]
+                    series = endpoint_means.loc[(method, variant), metric]
                     ax.plot(series.index, series, label=name, color=color, linestyle=style, lw=1.5)
                 ax.set_title(f"{endpoint} · {split}", fontsize=9)
                 ax.set_xticks(range(0, 11, 2))
                 ax.grid(axis="y", color="#dedede", lw=0.5)
                 ax.set_axisbelow(True)
                 ax.spines[["top", "right"]].set_visible(False)
-            axes[i, 0].set_ylabel("RMSE (original units)")
+            axes[i, 0].set_ylabel(f"RMSE ({RMSE_UNITS[endpoint]})")
         for ax in axes[-1]:
             ax.set_xlabel("Acquisition round")
         fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center",
