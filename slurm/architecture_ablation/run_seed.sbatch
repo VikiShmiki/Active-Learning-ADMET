@@ -13,12 +13,49 @@ set -euo pipefail
 
 root="${SLURM_SUBMIT_DIR:?Submit from the repository root}"
 seed="${SLURM_ARRAY_TASK_ID:?Submit as a seed array}"
+
+cell_finished() {
+    python3 - "$1" "$seed" "$2" "$3" <<'PY'
+import csv
+import json
+import sys
+from pathlib import Path
+
+cell, seed, endpoint, variant = sys.argv[1:]
+cell = Path(cell)
+key = Path("cluster") / f"seed{seed}" / endpoint
+try:
+    for method in ("random", "epistemic"):
+        with (cell / "outputs" / key / method / "metrics.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        rounds = [(int(row["round"]), int(row["labeled"])) for row in rows]
+        if rounds != [(r, 200 + 48 * r) for r in range(11)]:
+            sys.exit(1)
+        meta = json.loads((cell / "metadata" / key / method / "round10_run_meta.json").read_text())
+        if (meta["architecture_variant"], meta["transform_fit_scope"]) != (variant, "initial_labeled"):
+            sys.exit(1)
+except (OSError, ValueError, KeyError):
+    sys.exit(1)
+PY
+}
+
 for endpoint in KSOL 'HLM CLint'; do
     for variant in fusion graph fingerprint descriptors single_head; do
         cell="$root/out_architecture_ablation/seed$seed/$endpoint/$variant"
         if [[ -e "$cell" ]]; then
-            echo "Output root already exists: $cell" >&2
-            exit 3
+            if [[ "${ARCH_RESUME:-0}" != 1 ]]; then
+                echo "Output root already exists: $cell" >&2
+                exit 3
+            fi
+            if cell_finished "$cell" "$endpoint" "$variant"; then
+                echo "[$(date -Is)] preserving completed cell: $cell"
+                continue
+            fi
+            archive="$root/out_architecture_ablation_interrupted/seed$seed/$endpoint"
+            mkdir -p "$archive"
+            saved="$(mktemp -d "$archive/$variant.XXXXXX")"
+            mv -- "$cell" "$saved/"
+            echo "[$(date -Is)] preserved interrupted cell at $saved/$variant"
         fi
         mkdir -p "$cell"
         echo "[$(date -Is)] seed=$seed endpoint=$endpoint variant=$variant"

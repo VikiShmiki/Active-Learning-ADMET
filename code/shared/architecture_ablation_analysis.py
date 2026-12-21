@@ -10,23 +10,30 @@ import numpy as np
 import pandas as pd
 
 ENDPOINTS = ("KSOL", "HLM CLint")
+SEEDS = tuple(range(5))
 VARIANTS = ("fusion", "graph", "fingerprint", "descriptors", "single_head")
 METHODS = ("random", "epistemic")
 ROUNDS = list(range(11))
 METRICS = ["train_RMSE", "validation_RMSE", "RMSE"]
 
 
-def read_ordered(path, rank):
-    return pd.read_csv(path).sort_values(rank)[["smiles"]].reset_index(drop=True)
+def read_ordered(path, rank, columns):
+    return (pd.read_csv(path, usecols=[rank, *columns]).sort_values(rank)[columns]
+            .reset_index(drop=True))
 
 
-def collect(root: Path) -> pd.DataFrame:
+def collect(root: Path, split_root: Path, seeds=SEEDS) -> pd.DataFrame:
     curves = []
-    for seed, endpoint in product(range(5), ENDPOINTS):
+    initial_columns = ["smiles", "y_true"]
+    test_columns = ["test_idx", "smiles", "y_true"]
+    for seed, endpoint in product(seeds, ENDPOINTS):
         key = Path("cluster") / f"seed{seed}" / endpoint
-        reference_initial = None
+        split = split_root / key
+        reference_initial = read_ordered(split / "initial_labeled.csv", "initial_order", initial_columns)
+        reference_test = pd.read_csv(split / "test.csv", usecols=test_columns).sort_values(
+            "test_idx"
+        ).reset_index(drop=True)[test_columns]
         reference_random = {}
-        reference_test = {}
         for variant, method in product(VARIANTS, METHODS):
             cell = root / f"seed{seed}" / endpoint / variant
             metrics = pd.read_csv(cell / "outputs" / key / method / "metrics.csv")
@@ -39,33 +46,77 @@ def collect(root: Path) -> pd.DataFrame:
                 raise ValueError(f"Nonfinite RMSE for {cell}/{method}")
 
             acquisition = cell / "outputs_acquisition" / key / method
-            initial = read_ordered(acquisition / "round0_initial_labeled.csv", "selection_rank")
-            if reference_initial is None:
-                reference_initial = initial
-            pd.testing.assert_frame_equal(reference_initial, initial)
+            initial = read_ordered(acquisition / "round0_initial_labeled.csv",
+                                   "selection_rank", initial_columns)
+            pd.testing.assert_frame_equal(reference_initial, initial, check_dtype=False)
+            parameter_counts = set()
             for r in ROUNDS:
                 name = f"round{r}_run_meta.json"
                 meta = json.loads((cell / "metadata" / key / method / name).read_text())
-                if (meta["architecture_variant"], meta["transform_fit_scope"]) != (variant, "initial_labeled"):
-                    raise ValueError(f"Protocol mismatch: {cell}/{method}/{name}")
+                expected = dict(architecture_variant=variant, transform_fit_scope="initial_labeled",
+                                seed=seed, endpoint=endpoint, method=method, split_mode="cluster",
+                                backend="mc_dropout", round=r, initial_size=200, labeled=200 + 48*r,
+                                acq_size=48, max_rounds=10, mc_passes_acq=96, mc_passes_eval=128)
+                for field, value in expected.items():
+                    if meta.get(field) != value:
+                        raise ValueError(f"Protocol mismatch for {field}: {cell}/{method}/{name}")
+                parameter_counts.add(meta["parameter_count"])
                 prediction = cell / "outputs_predictions" / key / method / f"round{r}_test_predictions.csv"
-                keys = pd.read_csv(prediction, usecols=["test_idx", "smiles", "y_true"])
-                keys = keys.sort_values("test_idx").reset_index(drop=True)
-                pd.testing.assert_frame_equal(reference_test.setdefault(r, keys), keys)
+                predictions = pd.read_csv(prediction, usecols=test_columns + ["y_pred"])
+                predictions = predictions.sort_values("test_idx").reset_index(drop=True)
+                pd.testing.assert_frame_equal(reference_test, predictions[test_columns], check_dtype=False)
+                rmse = np.sqrt(np.mean((predictions.y_pred - predictions.y_true)**2))
+                if not np.isclose(rmse, metrics.iloc[r]["RMSE"], rtol=1e-8, atol=1e-8):
+                    raise ValueError(f"Test RMSE mismatch: {prediction}")
                 if r and method == "random":
-                    batch = read_ordered(acquisition / f"round{r}_selected.csv", "selection_rank")
+                    batch = read_ordered(acquisition / f"round{r}_selected.csv", "selection_rank", ["smiles"])
                     pd.testing.assert_frame_equal(reference_random.setdefault(r, batch), batch)
-            curves.append(metrics.assign(seed=seed, endpoint=endpoint, variant=variant, method=method))
+            if len(parameter_counts) != 1 or min(parameter_counts) <= 0:
+                raise ValueError(f"Inconsistent parameter counts: {cell}/{method}")
+            curves.append(metrics.assign(seed=seed, endpoint=endpoint, variant=variant, method=method,
+                                         parameter_count=parameter_counts.pop()))
     return pd.concat(curves, ignore_index=True)
+
+
+def plot_curves(curves: pd.DataFrame, out: Path) -> None:
+    import matplotlib.pyplot as plt
+
+    names = ("Fusion", "Graph", "Fingerprint", "Descriptors", "Single head")
+    colors = ("#222222", "#0072b2", "#009e73", "#d55e00", "#7e57a4")
+    styles = ("-", "--", "-.", ":", "--")
+    for method in METHODS:
+        fig, axes = plt.subplots(2, 3, figsize=(9, 5.2), sharex=True)
+        for i, endpoint in enumerate(ENDPOINTS):
+            data = curves[(curves.endpoint == endpoint) & (curves.method == method)]
+            means = data.groupby(["variant", "round"])[METRICS].mean()
+            for j, (metric, split) in enumerate(zip(METRICS, ("Train", "Validation", "Test"))):
+                ax = axes[i, j]
+                for variant, name, color, style in zip(VARIANTS, names, colors, styles):
+                    series = means.loc[variant, metric]
+                    ax.plot(series.index, series, label=name, color=color, linestyle=style, lw=1.5)
+                ax.set_title(f"{endpoint} · {split}", fontsize=9)
+                ax.set_xticks(range(0, 11, 2))
+                ax.grid(axis="y", color="#dedede", lw=0.5)
+                ax.set_axisbelow(True)
+                ax.spines[["top", "right"]].set_visible(False)
+            axes[i, 0].set_ylabel("RMSE (original units)")
+        for ax in axes[-1]:
+            ax.set_xlabel("Acquisition round")
+        fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center",
+                   ncol=5, frameon=False, fontsize=9)
+        fig.tight_layout(rect=(0, 0.065, 1, 1))
+        fig.savefig(out / f"{method}_learning_curves.pdf", bbox_inches="tight")
+        plt.close(fig)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run_root", type=Path, default=Path("out_architecture_ablation"))
+    parser.add_argument("--split_root", type=Path, default=Path("outputs_splits_similarity"))
     parser.add_argument("--out_dir", type=Path, default=Path("analysis/architecture_ablation"))
     args = parser.parse_args()
 
-    curves = collect(args.run_root)
+    curves = collect(args.run_root, args.split_root)
     keys = ["endpoint", "seed", "variant"]
     means = (curves[curves["round"] > 0].groupby(keys + ["method"])["RMSE"].mean()
              .unstack("method"))
@@ -85,6 +136,7 @@ def main():
     curves.to_csv(args.out_dir / "learning_curves.csv", index=False)
     effects.to_csv(args.out_dir / "per_seed_effects.csv")
     summary.to_csv(args.out_dir / "descriptive_summary.csv")
+    plot_curves(curves, args.out_dir)
     print(f"Validated {len(curves)} round records and summarized {len(effects)} paired effects.")
 
 

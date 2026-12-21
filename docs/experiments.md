@@ -138,7 +138,15 @@ choice under random and epistemic acquisition.
 
 Array 4678 was submitted after a CPU smoke check of all five variants and
 both acquisition policies. The architecture comparison is separate from
-the older staged initialization ablation. On completion, run
-`code/shared/architecture_ablation_analysis.py` against the new run root.
-It validates the budget, metadata, test molecules, starting sets, and
-matched random selections before summarizing the paired effects.
+the older staged initialization ablation. On December 21, array task 4678_1
+was requeued into a held state after completing its KSOL fusion cell.
+Recovery task 4717_1 depends on the other outstanding tasks from array 4678.
+With `ARCH_RESUME=1`, the launcher skips complete cells and archives any
+interrupted cell under `out_architecture_ablation_interrupted/` before rerunning
+it. The superseded held task was cancelled after the recovery was accepted.
+
+On completion, run `code/shared/architecture_ablation_analysis.py` against the
+new run root. It validates the budget, metadata, original locked test set and
+starting sets, matching random selections and recorded test RMSE. It writes
+the paired effects and the train, validation, and test curve figures for both
+acquisition methods under `analysis/architecture_ablation/`.
