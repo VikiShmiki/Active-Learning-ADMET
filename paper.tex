@@ -393,6 +393,13 @@ The graph and auxiliary vectors are concatenated into $\mathbf{h} = [\mathbf{g} 
 \end{equation}
 with the constant $\tfrac12\log(2\pi)$ omitted during optimization. The reported test NLL restores that constant and substitutes the total predictive variance from Eq.~\eqref{eq:var_decomp}. The second head is needed for the modeled aleatoric term, total-variance evaluation, and the two explicitly noise-aware acquisition scores; it is not required by Epistemic Top-$k$ or Core-set. Its presence is a modeling choice, not an empirically established improvement over a single-head predictor. Figure~\ref{fig:backend_architectures} shows how this shared architecture is instantiated under each uncertainty backend. Both panels use the identical GNN trunk and the two parallel prediction heads described above; they differ only in how the $S$ stochastic samples are generated, by $M$ independently trained ensemble members in panel (a) and by $T$ dropout-active forward passes through a single model in panel (b). The variance decomposition of Eq.~\eqref{eq:var_decomp} is applied identically in both cases.
 
+\subsection{Architecture Ablation}
+\label{sec:architecture_methods}
+
+We used MC Dropout on KSOL and HLM CLint to test whether changing the molecular representation or prediction head changes the advantage of Epistemic Top-$k$ over random acquisition. We compared five variants: two-head fusion, graph only, ECFP4 only, descriptors only, and fusion with a single mean head. Each feature-only variant used the same two-head design with only its specified input. The single-head model used mean squared error for training and validation-based early stopping, so its comparison with two-head fusion includes the change in loss. Epistemic Top-$k$ ranked molecules by the variance of the dropout-active mean predictions for all five variants.
+
+For each endpoint, we used five seeds (0--4) and reused the strict cluster partitions and uniform 200-molecule starts from the chemical-similarity study. We fitted any target-transform parameters on the initial labels and held them fixed. Each model used the same warm-start schedule and acquired 48 molecules per round for ten rounds. For each seed and architecture, we subtracted the random-policy mean test RMSE over rounds 1--10 from the corresponding epistemic-policy mean. We then compared that difference with the two-head fusion difference for the same seed. We report descriptive paired effects and round-by-round RMSE on the currently labeled training set, the validation set, and the test set, all in original target units.
+
 \subsection{Random Forest Comparisons}
 \label{sec:rf_methods}
 
