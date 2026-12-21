@@ -8,6 +8,7 @@
 | RF active learning | Integrated in the manuscript and supplement. Verified 1,594 ordered random-acquisition matches with the two GNN backends and audited the MBPB interval failure. |
 | Focused GNN architecture ablation | Complete and integrated. SLURM arrays 4678 and 4717 produced all 100 trajectories. CPU job 4725 validated 1,100 round records and summarized 50 paired effects. The manuscript and supplement report the endpoint, feature representation, and head comparisons. |
 | Separate initialization ablation | Incomplete. The uniform MC Dropout arm finished 29 of 30 cells. The dependent arms did not run. No results from the incomplete study enter the manuscript. |
+| Literature audit | Complete. [Source evidence](docs/literature_audit.md) covers every manuscript citation. The manuscript, Supporting Information, and private response were rebuilt for author review. |
 | Repo cleanup | Consolidated experiment instructions, pruned redundant assets and historical launchers, and made the RF grid launcher shared across local and SLURM runs. |
 
 The manuscript, Supporting Information, TOC graphic, and confidential

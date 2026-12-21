@@ -28,7 +28,7 @@ Difficulty describes the work involved and excludes queue time.
 
 | Rank | Follow-up | Priority | Difficulty | Score | Status |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | Verify every literature claim against its source | 5 | 2 | 8 | Open |
+| 1 | Verify every literature claim against its source | 5 | 2 | 8 | Done |
 | 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Open |
 | 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Open |
 | 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Open |
@@ -104,3 +104,16 @@ Difficulty describes the work involved and excludes queue time.
 ## Outcome log
 
 Record each item's status, evidence, and remaining work here as it progresses.
+
+### 1. Literature audit — complete, 21 December 2026
+
+The [citation ledger](literature_audit.md) records primary-source evidence for
+56 bibliography entries and 83 source mentions. The revision corrects the
+scope of prior benchmarks, the description of Bailey's batch optimizer, the
+ensemble-size attribution, and the claims about out-of-distribution acquisition
+and calibration. The manuscript, Supporting Information, and confidential
+point-by-point response were rebuilt with Tectonic. Every active citation
+matches a ledger entry, every bibliography entry appears in first-citation
+order, and all document references resolve. The refreshed Overleaf bundle
+contains 21 verified source files. The next open item is the Efflux
+inverse-transform comparison.
