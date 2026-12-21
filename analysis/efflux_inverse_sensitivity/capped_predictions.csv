@@ -1,0 +1,2 @@
+split_mode,backend,endpoint,seed,round,method,test_idx,n_test,y_true,pred_mean_t,z_pole,original,replayed,squared_error_share,original_rmse,replayed_rmse
+random,mc_dropout,Caco-2 Permeability Efflux,3,6,random,305,432,5.94,2.491317749023437,2.485691820968895,1000000.0,238.9089833412525,0.9999999665848539,48112.23744792429,14.247262353528951

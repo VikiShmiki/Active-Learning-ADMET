@@ -81,6 +81,40 @@ All 36 primary split interaction tests remained above the adjusted threshold
 inverse-transform cap and dominates that cell's mean. See the
 [similarity results](../analysis/similarity_study/) and supplement for details.
 
+### Efflux inverse-transform sensitivity
+
+The shifted Box–Cox fit has a finite upper boundary on the transformed
+scale when its fitted power is negative. The archived random-split MC
+Dropout prediction for seed 3, random acquisition, round 6 crosses that
+boundary. The legacy inverse maps it to the numerical cap of one million.
+
+The sensitivity analysis re-evaluates all saved Efflux point predictions
+on the same splits, models, seeds, rounds, and acquired molecules. For each
+split and seed, it retains the Box–Cox fit from the 200 initial labels. The
+inverse follows the Box–Cox curve through the largest ratio observed in
+those initial labels or the validation set. Above that point it follows
+the tangent in transformed coordinates. The same rule applies to every
+backend and acquisition policy. The rule also respects the nonnegative
+range of the ratio. No test outcome is used to set it. This isolates the
+effect of the inverse on point-error comparisons. Interval calibration and
+the fitted predictions on the transformed scale are a separate question.
+
+\`\`\`bash
+python code/shared/validate_similarity_runs.py --endpoints 'Caco-2 Permeability Efflux'
+python code/shared/efflux_inverse_sensitivity.py --out-dir analysis/local_similarity/efflux_inverse
+\`\`\`
+
+The replay verifies the archived transformed labels, inverse predictions,
+and original Efflux metrics. It then recomputes the original inference
+families using the replayed Efflux metrics and the published KSOL and HLM
+CLint metrics. The CPU replay verified 30 matched split–seed pairs and 1,980
+backend–policy–round evaluations. The capped prediction fell from 1,000,000 to
+238.91, and its round RMSE from 48,112.24 to 14.25. The three adjusted
+within-split findings persisted. No primary split interaction passed
+adjustment (minimum q = 0.793 after replay). The
+[analysis snapshot](../analysis/efflux_inverse_sensitivity/) records the
+inverse parameters, capped prediction, and primary comparisons.
+
 ### Transform fitting and initialization
 
 HLM CLint and Efflux use identical cluster partitions across three arms. The

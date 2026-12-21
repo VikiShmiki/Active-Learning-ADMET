@@ -29,7 +29,7 @@ Difficulty describes the work involved and excludes queue time.
 | Rank | Follow-up | Priority | Difficulty | Score | Status |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | 1 | Verify every literature claim against its source | 5 | 2 | 8 | Done |
-| 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Open |
+| 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Done |
 | 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Open |
 | 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Open |
 | 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Open |
@@ -117,3 +117,24 @@ matches a ledger entry, every bibliography entry appears in first-citation
 order, and all document references resolve. The refreshed Overleaf bundle
 contains 21 verified source files. The next open item is the Efflux
 inverse-transform comparison.
+
+### 2. Efflux inverse transform — complete, 21 December 2026
+
+The capped MC-Dropout prediction exceeded the fitted Box–Cox inverse's
+upper domain boundary. The [CPU replay](experiments.md#efflux-inverse-transform-sensitivity)
+continues the inverse along its tangent beyond the maximum initial or
+validation label. This evaluates the same fitted predictions and acquisition
+trajectories across both backends, three splits, and ten seeds. The joint
+validator passed all 30 matched split–seed pairs. The replay verified 1,980
+archived evaluations before recomputing the original inference families.
+
+Round-6 RMSE in the affected run fell from 48,112.24 to 14.25. The random-split
+MC-Dropout mean acquisition effects fell from about −483 to −0.198 for
+Epistemic Top-k and −0.232 for Core-set. The three original adjusted
+within-split findings persisted, and no adjusted split interaction was
+detected (minimum q = 0.793). The
+[analysis snapshot](../analysis/efflux_inverse_sensitivity/) records the
+original and replayed results. The scope is Efflux point evaluation in the
+similarity study. The manuscript, Supporting Information, and confidential
+response were rebuilt. Next is item 3, the identity-transformed target
+distributions.

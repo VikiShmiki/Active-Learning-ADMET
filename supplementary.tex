@@ -261,7 +261,7 @@ MC Dropout & KSOL & Scaffold & Core-set & $-1.830$ & 0.047 \\
 \end{tabular}
 \end{table}
 
-Figures~\ref{fig:supp_similarity_mc} and~\ref{fig:supp_similarity_de} show every round for the three studied endpoints and splits. Lines are means of ten seeds; shaded bands are the 10th--90th percentile across seeds, not confidence intervals. In the MC-Dropout random-split Efflux panel, one seed's random-acquisition round-6 prediction reaches the inverse-Box--Cox cap of $10^6$ for a test molecule with observed value 5.94, causing that seed's round RMSE to reach 48{,}112.24. The full-scale panel preserves this event; an inset shows the ordinary 5--20 RMSE range. It makes the corresponding random-split mean effects (approximately $-483$ for both methods) unrepresentative of typical seeds. Exploratory medians of the ten seed effects are $-0.412$ for Core-set and $-0.151$ for Epistemic Top-$k$; these were not substituted into the prespecified tests. No claim about similarity dependence rests on that extreme mean.
+Figures~\ref{fig:supp_similarity_mc} and~\ref{fig:supp_similarity_de} show the original learning curves. Lines are means of ten seeds, and shaded bands span the 10th--90th percentiles. In the random-split MC-Dropout run for seed~3, the random-acquisition round-6 prediction for one test molecule with observed ratio 5.94 exceeded the upper boundary of the fitted Box--Cox inverse. The fallback value was $10^6$, accounting for more than $99.99999\%$ of the squared error in that round. Its RMSE was 48{,}112.24. The full-scale panel preserves this event, with an inset for the ordinary RMSE range.
 
 \begin{figure}[H]
 \centering
@@ -278,6 +278,33 @@ Figures~\ref{fig:supp_similarity_mc} and~\ref{fig:supp_similarity_de} show every
 \end{figure}
 
 This study uses one source dataset, three endpoints, and one predictor architecture per backend. The split regimes also change the identities and sizes of training and test partitions. Seed-paired differences of acquisition effects control the within-split random baseline but do not isolate chemical similarity as the sole cause of a contrast. The absence of adjusted discoveries is not an equivalence test.
+
+\subsection{Sensitivity to Efflux inverse extrapolation}
+\label{sec:supp_efflux_inverse}
+
+We replayed point evaluation from the stored transformed means for all Efflux trajectories, with the fitted models, labeled sets, acquisition order, and test sets fixed. For each split and seed, let $f$ denote the standardized Box--Cox transform fitted to the 200 initial labels, let $y_\star$ be the largest ratio in the initial labeled or validation set, and let $z_\star=f(y_\star)$. For predicted means $z$ above $z_\star$, we use the tangent $y_\star+(z-z_\star)/f'(y_\star)$. For smaller $z$, we apply the original inverse on its supported nonnegative range and return zero below that range. The tangent is continuous with the inverse and stays finite at its pole. The rule uses no test responses and is shared by all policies and backends. It changes the point evaluation of tail predictions and leaves interval evaluation to the original analysis.
+
+Table~\ref{tab:supp_efflux_inverse} compares the mean paired effects for both inverse procedures. We recomputed the exact sign-flip tests and reapplied the original multiplicity families across all three endpoints, using the same KSOL and HLM CLint scores. Across 1{,}980 Efflux method-round evaluations, 70 of 877{,}998 predicted means were above their respective continuation knots. The capped prediction became 238.91, and its round RMSE became 14.25. Its observed ratio was 5.94, so the replay still counts a large prediction error. Both random-split MC-Dropout effects have $q=0.776$ after replay. For Deep Ensemble on the random split, the Epistemic Top-$k$ effect changes sign from $-0.577$ to $+0.054$. The same three within-split contrasts meet the adjusted threshold. No split interaction meets it (minimum $q=0.793$ after replay).
+
+\begin{table}[H]
+\centering
+\caption{Efflux acquisition-minus-random mean test RMSE over rounds 1--10. Each entry shows the original and tangent-continuation mean paired effects across ten seeds. Negative values favor acquisition.}
+\label{tab:supp_efflux_inverse}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Epistemic Top-$k$} & \multicolumn{2}{c}{Core-set} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Backend & Split & Original & Tangent & Original & Tangent \\
+\midrule
+MC Dropout & Random & $-483.396$ & $-0.198$ & $-483.447$ & $-0.232$ \\
+MC Dropout & Scaffold & $-0.221$ & $-0.104$ & $-0.236$ & $-0.122$ \\
+MC Dropout & Cluster & $+0.011$ & $+0.011$ & $-0.040$ & $-0.040$ \\
+Deep Ensemble & Random & $-0.577$ & $+0.054$ & $+0.282$ & $+0.055$ \\
+Deep Ensemble & Scaffold & $-0.246$ & $-0.173$ & $-0.121$ & $-0.048$ \\
+Deep Ensemble & Cluster & $-0.071$ & $-0.071$ & $-0.053$ & $-0.053$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Target-Transform Fit and Initialization Sensitivity}
 \label{sec:supp_transform_fit_sensitivity}
