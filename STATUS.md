@@ -6,7 +6,7 @@
 | Chemical similarity study | Complete. All 180 cells validated. No adjusted split interaction in the primary outcome. |
 | Target-transform and initialization sensitivity | Complete for HLM CLint and Efflux. All 40 new cells validated. No adjusted primary contrast. |
 | RF active learning | Integrated in the manuscript and supplement. Verified 1,594 ordered random-acquisition matches with the two GNN backends and audited the MBPB interval failure. |
-| Focused GNN architecture ablation | SLURM arrays 4678 and 4717. Seeds 0, 2, 3, and 4 and all seed 1 KSOL trajectories passed validation (90 of 100). Task 4717_1 is running the remaining HLM CLint configurations. CPU job 4725 checks and summarizes the complete run after recovery succeeds. |
+| Focused GNN architecture ablation | SLURM arrays 4678 and 4717. All 98 completed trajectories passed validation. Task 4717_1 is running the final two trajectories for the HLM CLint single-head model. CPU job 4725 checks and summarizes the complete run after recovery succeeds. |
 | Separate initialization ablation | Incomplete. The uniform MC Dropout arm finished 29 of 30 cells. The dependent arms did not run. No results from the incomplete study enter the manuscript. |
 | Repo cleanup | Consolidated experiment instructions, pruned redundant assets and historical launchers, and made the RF grid launcher shared across local and SLURM runs. |
 
