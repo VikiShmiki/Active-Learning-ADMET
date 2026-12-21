@@ -13,7 +13,7 @@
 \usepackage{xltabular}
 \usepackage{xcolor}
 \usepackage{xurl}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \usepackage{float}
 \usepackage{placeins}
@@ -50,7 +50,7 @@
 
 \section{Overview}
 
-This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a three-endpoint chemical-similarity sensitivity study and a targeted two-endpoint check of transform fitting and initialization. We also report the Random Forest active-learning runs and their fit-scope sensitivity analysis. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
+This supplement documents the eight-endpoint benchmark under strict chemotype-cluster extrapolation and a three-endpoint chemical-similarity sensitivity study and a targeted two-endpoint check of transform fitting and initialization. We also report the Random Forest active-learning runs, their fit-scope sensitivity analysis, and the two-endpoint architecture ablation with per-round training, validation, and test RMSE. In the main benchmark, whole held-out test chemotypes are absent from the acquisition pool, so no method can query molecules from the chemistry on which it is evaluated; this is the difficult end of the distribution-shift spectrum, not a universal model of every ADMET campaign. The supplement contains the protocol, split and completeness audit, compact statistical summaries for the four lower-is-better metrics cited in the manuscript in both the versus-random and cross-backend directions, complete RMSE learning curves, the random--scaffold--cluster sensitivity study, a fixed-data Random Forest predictor comparison, backend-split uncertainty--actionability diagnostics, and an annotated aggregate compute report. Exhaustive per-seed and per-cell tables remain available as machine-readable analysis artifacts in the accompanying repository output and are not reproduced here to keep the print supplement focused.
 
 The eight-endpoint results use the final validated paper-ready roots; the similarity study uses a separate validated output root and leaves those original artifacts unchanged. Test data were never used for acquisition, calibration, tuning, early stopping, model selection, or run filtering. Reported test intervals are described as empirically calibrated intervals: formal conformal coverage guarantees require exchangeability, whereas validation and test occupy different held-out chemotype clusters in the original benchmark, so that assumption need not hold. Coverage is therefore evaluated empirically under the benchmark's chemotype shift.
 
@@ -497,5 +497,37 @@ MBPB & 0.996 & 0.001 & 66.169 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\clearpage
+\section{Architecture Ablation}
+\label{sec:supp_architecture}
+
+The MC Dropout comparison crosses five model variants with random and Epistemic Top-$k$ acquisition on KSOL and HLM CLint. Each seed uses the same strict-cluster partitions, uniform initial set of 200 labels, and 48-molecule rounds across variants. KSOL uses the identity transform. For HLM CLint, a standardized Yeo--Johnson transform is fitted to the initial labels and applied throughout the trajectory. Random acquisition selects the same ordered batches for every variant within each endpoint and seed.
+
+Table~\ref{tab:supp_architecture_effects} summarizes the five paired seeds. We average original-unit test RMSE over rounds 1--10 within each trajectory before computing the seed-level differences. Figures~\ref{fig:supp_architecture_random} and \ref{fig:supp_architecture_epistemic} show training, validation, and test RMSE by round. Training RMSE uses the currently labeled set. Validation and test RMSE use their respective fixed partitions. The repository provides per-seed effects and all round-level RMSE values.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Architecture effects on mean test RMSE over acquisition rounds 1--10. RMSE is in $\mu$M for KSOL and mL/min/kg for HLM CLint. The acquisition effect $\Delta_{\mathrm{acq}}$ is Epistemic Top-$k$ minus matched random RMSE, so negative values favor epistemic acquisition. Change is the difference in acquisition effect from two-head fusion for the same seed. The seed range gives the smallest and largest of the five paired changes. These are descriptive summaries.}
+\label{tab:supp_architecture_effects}
+\setlength{\tabcolsep}{4pt}
+\SuppInput{architecture_effects_table.tex}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\SuppFig[width=\textwidth]{architecture_random_learning_curves.pdf}
+\caption{Mean RMSE by round under random acquisition for each architecture. Each line averages five seeds. Round~0 uses the 200 initial labels. Within each endpoint, the axes use the same RMSE scale across partitions and acquisition policies.}
+\label{fig:supp_architecture_random}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\SuppFig[width=\textwidth]{architecture_epistemic_learning_curves.pdf}
+\caption{Mean RMSE by round under Epistemic Top-$k$ acquisition for each architecture, using the same axes as Figure~\ref{fig:supp_architecture_random}. Each line averages five seeds.}
+\label{fig:supp_architecture_epistemic}
+\end{figure}
+\FloatBarrier
 
 \end{document}
