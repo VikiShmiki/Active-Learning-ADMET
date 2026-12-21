@@ -154,10 +154,12 @@ singularity exec -B "$PWD:/work" --pwd /work images/active-learning.sif \
 
 It checks the locked test and starting sets, the label budget, selections and
 labels against the original acquisition pool, exact replay of random batches,
-and saved test RMSE against the predictions. It writes the per-seed effects,
-the descriptive effects table, and train, validation, and test figures for
-each acquisition method under `analysis/architecture_ablation/`. In the table,
-a negative acquisition effect favors epistemic selection. The change column
+and saved test RMSE against the predictions. It also refits the target
+transform on the locked initial labels and checks the transformed test
+targets saved at each round. It writes the per-seed effects, the descriptive
+effects table with model parameter counts, and train, validation, and test
+figures for each acquisition method under `analysis/architecture_ablation/`.
+A negative acquisition effect favors epistemic selection. The change column
 subtracts the fusion model's matched effect and the seed range describes the
 spread of those changes. The range is descriptive and the figures use
 matching RMSE scales across splits within each endpoint.

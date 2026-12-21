@@ -8,8 +8,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.preprocessing import PowerTransformer
 
 ENDPOINTS = ("KSOL", "HLM CLint")
+TARGET_TRANSFORMS = {"KSOL": "identity", "HLM CLint": "yeo_johnson"}
 SEEDS = tuple(range(5))
 VARIANTS = ("fusion", "graph", "fingerprint", "descriptors", "single_head")
 VARIANT_NAMES = ("Fusion", "Graph only", "Fingerprint only", "Descriptors only", "Single mean head")
@@ -35,6 +37,12 @@ def collect(root: Path, split_root: Path, seeds=SEEDS) -> pd.DataFrame:
         reference_test = pd.read_csv(split / "test.csv", usecols=test_columns).sort_values(
             "test_idx"
         ).reset_index(drop=True)[test_columns]
+        transform_family = TARGET_TRANSFORMS[endpoint]
+        test_targets = reference_test[["y_true"]].to_numpy(dtype=np.float64)
+        if transform_family == "yeo_johnson":
+            transformer = PowerTransformer(method="yeo-johnson", standardize=True)
+            transformer.fit(reference_initial[["y_true"]].to_numpy(dtype=np.float64))
+            test_targets = transformer.transform(test_targets)
         pool = pd.read_csv(split / "train_pool.csv")
         pool = (pool[pool.initial_labeled == 0].sort_values("pool_order")
                 .rename(columns={"train_pool_idx": "pool_idx", "y_true": "true_label"})
@@ -67,6 +75,7 @@ def collect(root: Path, split_root: Path, seeds=SEEDS) -> pd.DataFrame:
                 name = f"round{r}_run_meta.json"
                 meta = json.loads((cell / "metadata" / key / method / name).read_text())
                 expected = dict(architecture_variant=variant, transform_fit_scope="initial_labeled",
+                                target_transform=transform_family,
                                 seed=seed, endpoint=endpoint, method=method, split_mode="cluster",
                                 backend="mc_dropout", round=r, initial_size=200, labeled=200 + 48*r,
                                 acq_size=48, max_rounds=10, mc_passes_acq=96, mc_passes_eval=128)
@@ -75,9 +84,11 @@ def collect(root: Path, split_root: Path, seeds=SEEDS) -> pd.DataFrame:
                         raise ValueError(f"Protocol mismatch for {field}: {cell}/{method}/{name}")
                 parameter_counts.add(meta["parameter_count"])
                 prediction = cell / "outputs_predictions" / key / method / f"round{r}_test_predictions.csv"
-                predictions = pd.read_csv(prediction, usecols=test_columns + ["y_pred"])
+                predictions = pd.read_csv(prediction, usecols=test_columns + ["y_pred", "y_true_t"])
                 predictions = predictions.sort_values("test_idx").reset_index(drop=True)
                 pd.testing.assert_frame_equal(reference_test, predictions[test_columns], check_dtype=False)
+                np.testing.assert_allclose(predictions.y_true_t, test_targets.ravel(), rtol=1e-8,
+                                           atol=1e-8, err_msg=f"Target transform mismatch: {prediction}")
                 rmse = np.sqrt(np.mean((predictions.y_pred - predictions.y_true)**2))
                 if not np.isclose(rmse, metrics.iloc[r]["RMSE"], rtol=1e-8, atol=1e-8):
                     raise ValueError(f"Test RMSE mismatch: {prediction}")
@@ -147,6 +158,10 @@ def summarize(curves: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         change_from_fusion_min=("change_from_fusion", "min"),
         change_from_fusion_max=("change_from_fusion", "max"),
     )
+    parameters = curves.groupby(["endpoint", "variant"])["parameter_count"]
+    if (parameters.nunique() != 1).any():
+        raise ValueError("Parameter counts vary within an endpoint and architecture")
+    summary["parameter_count"] = parameters.first()
     return effects, summary
 
 
@@ -159,14 +174,15 @@ def write_effect_table(summary: pd.DataFrame, path: Path) -> None:
                       if variant != "fusion" else r"\textemdash")
             change = (f"{row.change_from_fusion_mean:.2f}"
                       if variant != "fusion" else r"\textemdash")
-            rows.append(f"{endpoint if i == 0 else ''} & {name} & {row.random_mean:.2f} & "
+            rows.append(f"{endpoint if i == 0 else ''} & {name} & {int(row.parameter_count):,} & "
+                        f"{row.random_mean:.2f} & "
                         f"{row.epistemic_mean:.2f} & {row.acquisition_effect_mean:.2f} & "
                         f"{change} & {spread} " + r"\\")
         if endpoint != ENDPOINTS[-1]:
             rows.append(r"\addlinespace")
-    table = r"""\begin{tabular}{@{}llrrrrl@{}}
+    table = r"""\begin{tabular}{@{}llrrrrrl@{}}
 \toprule
-Endpoint & Variant & Random & Epistemic & $\Delta_{\rm acq}$ & Change & Seed range \\
+Endpoint & Variant & Parameters & Random & Epistemic & $\Delta_{\rm acq}$ & Change & Seed range \\
 \midrule
 """
     path.write_text(table + "\n".join(rows) + "\n" + r"\bottomrule" + "\n"
