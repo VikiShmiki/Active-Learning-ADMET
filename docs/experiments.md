@@ -145,8 +145,19 @@ With `ARCH_RESUME=1`, the launcher skips complete cells and archives any
 interrupted cell under `out_architecture_ablation_interrupted/` before rerunning
 it. The superseded held task was cancelled after the recovery was accepted.
 
-On completion, run `code/shared/architecture_ablation_analysis.py` against the
-new run root. It validates the budget, metadata, original locked test set and
-starting sets, matching random selections and recorded test RMSE. It writes
-the paired effects and the train, validation, and test curve figures for both
-acquisition methods under `analysis/architecture_ablation/`.
+On completion, run the validator and analysis from the repository root:
+
+```bash
+singularity exec -B "$PWD:/work" --pwd /work images/active-learning.sif \
+  env PYTHONNOUSERSITE=1 MPLBACKEND=Agg python code/shared/architecture_ablation_analysis.py
+```
+
+It checks the locked test and starting sets, the label budget, selections and
+labels against the original acquisition pool, exact replay of random batches,
+and saved test RMSE against the predictions. It writes the per-seed effects,
+the descriptive effects table, and train, validation, and test figures for
+each acquisition method under `analysis/architecture_ablation/`. In the table,
+a negative acquisition effect favors epistemic selection. The change column
+subtracts the fusion model's matched effect and the seed range describes the
+spread of those changes. The range is descriptive and the figures use
+matching RMSE scales across splits within each endpoint.
