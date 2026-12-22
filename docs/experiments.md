@@ -80,6 +80,37 @@ versions when reproducing results.
 
 ## GNN sensitivity studies
 
+### Prospective labeling protocol
+
+The prospective simulation preserves the original strict-cluster train,
+validation, and test partitions. For each endpoint and seed it samples
+200 starting molecules uniformly without labels. For endpoints other than
+Efflux, it uses Yeo–Johnson when the absolute adjusted sample skewness of
+the initial labels exceeds 1 and identity otherwise. MBPB uses the existing
+bounded Yeo–Johnson inverse when selected. Efflux uses Box–Cox by assay
+definition with its power fit on the initial labels and the verified
+validation-supported tangent for point evaluation. Transform parameters
+are fixed throughout a trajectory. Test labels enter outcome evaluation.
+Interval calibration and fitting use the established backend protocols.
+
+The grid evaluates the eight manuscript endpoints, ten matched seeds, both
+GNN backends, and all seven policies (1,120 trajectories). It runs in
+`out_prospective/` using `outputs_splits_prospective/uniform_random/`.
+Each 20-hour array task runs the eight endpoints for one backend and seed.
+Validated cells are published separately, so recovery resumes at the first
+unfinished endpoint. The feeder queues waves of at most four tasks with a
+one-job throttle. It records array IDs in `runs/prospective_job_history.jsonl`
+and submits CPU analysis after all validated cells are available.
+
+The primary outcomes are seed-paired final-common-round RMSE effects
+relative to random, and prospective-minus-locked changes in those effects.
+Each backend and contrast has a separate Benjamini–Hochberg family of 48
+two-sided exact sign-flip tests. Nominal intervals resample ten seeds.
+The locked Efflux point predictions are also replayed under the same tangent
+rule, retaining the original full-pool power fit. The output records both
+the standardized-inverse and published-inverse locked effects. An interaction
+represents the joint change in starting-label selection and transform protocol.
+
 ### Chemical similarity
 
 KSOL, HLM CLint, and Efflux use random, whole Bemis–Murcko scaffold, and strict
