@@ -65,6 +65,7 @@ from ensemble_config import ensemble_accuracy_config, epochs_for_round, finetune
 from ensemble_predict import predict_ensemble, ensemble_backend_metadata, build_prediction_record
 from ensemble_calibration import calibrate_on_validation, apply_calibrator_bounds, compute_metrics
 from final_protocol import FINAL_SPLIT_ROOT, DEEP_ENSEMBLE_FINAL_ROOT, member_seeds_for_experiment
+from prospective_targets import fit_prospective_target, inverse_point
 from shared_splits import (
     load_split_artifacts,
     artifacts_exist,
@@ -624,6 +625,7 @@ def run_al_for_method(
     out_root: str,
     split_mode: str,
     transform_fit_scope: str = "train_pool",
+    prospective_fit: dict | None = None,
     git_commit: str = "unknown",
 ) -> list[dict[str, Any]]:
     """Run one seed/endpoint/method AL loop. Returns per-round metric dicts."""
@@ -773,7 +775,8 @@ def run_al_for_method(
         lower_t, upper_t, interval_var_t = apply_calibrator_bounds(
             agg_test["pred_mean_t"], agg_test["total_var"], calibrator
         )
-        y_pred = np.nan_to_num(transformer.inverse(agg_test["pred_mean_t"]), nan=0.0, posinf=0.0, neginf=0.0)
+        point = inverse_point(agg_test["pred_mean_t"], transformer, prospective_fit)
+        y_pred = np.nan_to_num(point, nan=0.0, posinf=0.0, neginf=0.0)
         lower = np.nan_to_num(transformer.inverse(lower_t), nan=0.0, posinf=0.0, neginf=0.0)
         upper = np.nan_to_num(transformer.inverse(upper_t), nan=0.0, posinf=0.0, neginf=0.0)
         lower, upper = np.minimum(lower, upper), np.maximum(lower, upper)
@@ -840,6 +843,7 @@ def run_al_for_method(
             "shortlist_multiplier": int(cfg.get("shortlist_multiplier", 10)),
             "target_transform": str(endpoint_spec.target_transform),
             "transform_fit_scope": transform_fit_scope,
+            **({"prospective_target_fit": prospective_fit} if prospective_fit else {}),
             "calibration_mode": str(calibrator.get("mode", "")),
             "calibration_target_coverage": float(cfg.get("target_coverage", 0.95)),
             "calibration_bins": int(calibrator.get("num_bins", 0)),
@@ -1167,6 +1171,8 @@ def _parse_args() -> Any:
     ap.add_argument("--transform_fit_scope", default="train_pool",
                     choices=["train_pool", "initial_labeled"],
                     help="Fit the fixed target transform on all train-pool labels (legacy) or only initial labels.")
+    ap.add_argument("--prospective_targets", action="store_true",
+                    help="Select and fit targets from the verified uniform initial labels.")
     ap.add_argument("--mode", default="paper", choices=["paper", "fast", "full"],
                     help="Training config mode.")
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
@@ -1183,7 +1189,10 @@ def _parse_args() -> Any:
                     help="Shared immutable split artifact root directory.")
     ap.add_argument("--no_uncert_hist", action="store_true",
                     help="Disable uncertainty histogram plots.")
-    return ap.parse_args()
+    args = ap.parse_args()
+    if args.prospective_targets and args.transform_fit_scope != "initial_labeled":
+        ap.error("--prospective_targets needs --transform_fit_scope initial_labeled")
+    return args
 
 
 def main() -> None:
@@ -1252,7 +1261,14 @@ def main() -> None:
 
             fit_labels = (artifacts["initial_labeled"] if args.transform_fit_scope == "initial_labeled"
                           else train_pool_df)["y_true"].to_numpy(dtype=np.float64)
-            transformer = make_transformer(ep_spec.target_transform).fit(fit_labels)
+            prospective_fit = None
+            if args.prospective_targets:
+                ep_spec, transformer, prospective_fit = fit_prospective_target(
+                    ep_spec, artifacts, make_transformer)
+                print(f"[prospective] {endpoint} seed={seed} family={ep_spec.target_transform}",
+                      flush=True)
+            else:
+                transformer = make_transformer(ep_spec.target_transform).fit(fit_labels)
 
             all_results.setdefault(endpoint, {})
             for method in _tqdm(acq_methods, desc="Methods", leave=False):
@@ -1274,6 +1290,7 @@ def main() -> None:
                     out_root=out_root,
                     split_mode=split_mode,
                     transform_fit_scope=args.transform_fit_scope,
+                    prospective_fit=prospective_fit,
                     git_commit=git_commit,
                 )
                 df_res = pd.DataFrame(res)

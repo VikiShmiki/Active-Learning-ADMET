@@ -1,0 +1,7 @@
+characteristic,outcome,n_endpoints,spearman_rho,loo_min,loo_max
+mean_pairwise_distance,all_methods_pct_rmse,8,0.2142857142857143,-0.03571428571428572,0.3571428571428572
+mean_pairwise_distance,diversity_methods_pct_rmse,8,-0.04761904761904763,-0.21428571428571433,0.3214285714285715
+median_fifth_neighbor_similarity,all_methods_pct_rmse,8,-0.19047619047619052,-0.42857142857142866,0.21428571428571433
+median_fifth_neighbor_similarity,diversity_methods_pct_rmse,8,0.04761904761904763,-0.1785714285714286,0.39285714285714296
+local_rank_gap_ratio,all_methods_pct_rmse,8,0.09523809523809526,-0.1785714285714286,0.39285714285714296
+local_rank_gap_ratio,diversity_methods_pct_rmse,8,0.4761904761904762,0.21428571428571433,0.6785714285714287

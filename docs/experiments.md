@@ -26,6 +26,27 @@ when rerunning an analysis.
   `make_supplementary_artifacts.py`. The supplement generator writes a full
   asset set. Copy the figures and tables used by the paper after reviewing them.
 
+### Training-pool characteristics
+
+Run `python code/shared/endpoint_characteristics.py` in the project container
+to reproduce the [endpoint-characteristics analysis](../analysis/endpoint_characteristics/).
+The script reads the 80 locked cluster training pools and the published
+paired final-RMSE table. It uses chiral ECFP4 fingerprints to calculate
+mean pairwise distance and median fifth-neighbor similarity. For local
+activity variation it divides the mean absolute difference in target
+midranks along five-nearest-neighbor edges by the corresponding mean
+across all distinct pairs. This gives all endpoints a common rank scale
+and accommodates skew and ties.
+
+Ten label-independent subsamples of 600 molecules per pool equalize the
+sample sizes, with the pool used directly when it has exactly 600 rows.
+The analysis averages draws within each seed and takes the median across
+seeds. It relates these characteristics to the paired percentage change
+in final test RMSE versus random, checking the available labeled budget
+and final common round for each seed. The summaries give each policy and
+backend equal weight. Spearman correlations across the eight endpoints
+and their leave-one-endpoint-out ranges are descriptive.
+
 ## RF acquisition backend
 
 The [RF requirements](../code/classical_baseline/requirements.txt) support the
@@ -59,6 +80,47 @@ versions when reproducing results.
 
 ## GNN sensitivity studies
 
+### Prospective labeling protocol
+
+The prospective simulation preserves the original strict-cluster train,
+validation, and test partitions. For each endpoint and seed it samples
+200 starting molecules uniformly without labels. For endpoints other than
+Efflux, it uses Yeo–Johnson when the absolute adjusted sample skewness of
+the initial labels exceeds 1 and identity otherwise. MBPB uses the existing
+bounded Yeo–Johnson inverse when selected. Efflux uses Box–Cox by assay
+definition with its power fit on the initial labels and the verified
+validation-supported tangent for point evaluation. Transform parameters
+are fixed throughout a trajectory. Test labels enter outcome evaluation.
+Interval calibration and fitting use the established backend protocols.
+
+The grid evaluates the eight manuscript endpoints, ten matched seeds, both
+GNN backends, and all seven policies (1,120 trajectories). It runs in
+`out_prospective/` using `outputs_splits_prospective/uniform_random/`.
+Each 20-hour array task runs the eight endpoints for one backend and seed.
+Validated cells are published separately, so recovery resumes at the first
+unfinished endpoint. The feeder queues waves of at most four tasks with a
+one-job throttle. It records array IDs in `runs/prospective_job_history.jsonl`
+and submits CPU analysis after all validated cells are available.
+
+The first GPU array is `4757`. Check the journal above and
+`logs/prospective/feeder.log` for later waves. The preparation command is:
+
+```bash
+python code/shared/make_initialization_ablation_splits.py \
+  --source_root outputs_splits_final --out_base outputs_splits_prospective \
+  --regimes uniform_random \
+  --endpoints 'LogD,KSOL,HLM CLint,MLM CLint,Caco-2 Papp A->B,Caco-2 Permeability Efflux,MPPB,MBPB'
+```
+
+The primary outcomes are seed-paired final-common-round RMSE effects
+relative to random, and prospective-minus-locked changes in those effects.
+Each backend and contrast has a separate Benjamini–Hochberg family of 48
+two-sided exact sign-flip tests. Nominal intervals resample ten seeds.
+The locked Efflux point predictions are also replayed under the same tangent
+rule, retaining the original full-pool power fit. The output records both
+the tangent-inverse and published-inverse locked effects. An interaction
+represents the joint change in starting-label selection and transform protocol.
+
 ### Chemical similarity
 
 KSOL, HLM CLint, and Efflux use random, whole Bemis–Murcko scaffold, and strict
@@ -80,6 +142,40 @@ All 36 primary split interaction tests remained above the adjusted threshold
 (minimum q = 0.650). One random-split MC Dropout Efflux prediction hit the
 inverse-transform cap and dominates that cell's mean. See the
 [similarity results](../analysis/similarity_study/) and supplement for details.
+
+### Efflux inverse-transform sensitivity
+
+The shifted Box–Cox fit has a finite upper boundary on the transformed
+scale when its fitted power is negative. The archived random-split MC
+Dropout prediction for seed 3, random acquisition, round 6 crosses that
+boundary. The legacy inverse maps it to the numerical cap of one million.
+
+The sensitivity analysis re-evaluates all saved Efflux point predictions
+on the same splits, models, seeds, rounds, and acquired molecules. For each
+split and seed, it retains the Box–Cox fit from the 200 initial labels. The
+inverse follows the Box–Cox curve through the largest ratio observed in
+those initial labels or the validation set. Above that point it follows
+the tangent in transformed coordinates. The same rule applies to every
+backend and acquisition policy. The rule also respects the nonnegative
+range of the ratio. No test outcome is used to set it. This isolates the
+effect of the inverse on point-error comparisons. Interval calibration and
+the fitted predictions on the transformed scale are a separate question.
+
+\`\`\`bash
+python code/shared/validate_similarity_runs.py --endpoints 'Caco-2 Permeability Efflux'
+python code/shared/efflux_inverse_sensitivity.py --out-dir analysis/local_similarity/efflux_inverse
+\`\`\`
+
+The replay verifies the archived transformed labels, inverse predictions,
+and original Efflux metrics. It then recomputes the original inference
+families using the replayed Efflux metrics and the published KSOL and HLM
+CLint metrics. The CPU replay verified 30 matched split–seed pairs and 1,980
+backend–policy–round evaluations. The capped prediction fell from 1,000,000 to
+238.91, and its round RMSE from 48,112.24 to 14.25. The three adjusted
+within-split findings persisted. No primary split interaction passed
+adjustment (minimum q = 0.793 after replay). The
+[analysis snapshot](../analysis/efflux_inverse_sensitivity/) records the
+inverse parameters, capped prediction, and primary comparisons.
 
 ### Transform fitting and initialization
 

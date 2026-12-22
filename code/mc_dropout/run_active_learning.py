@@ -101,6 +101,7 @@ from mc_dropout.mc_predict import (
 )
 
 from final_protocol import ENDPOINT_SPECS, EndpointSpec, MC_DROPOUT_FINAL_ROOT, FINAL_SPLIT_ROOT
+from prospective_targets import fit_prospective_target, inverse_point
 from shared_splits import artifacts_exist, load_split_artifacts, parse_seeds, resolve_endpoint_specs
 
 try:
@@ -166,6 +167,7 @@ def run_al_for_method(
     out_root: str,
     split_mode: str,
     transform_fit_scope: str = "train_pool",
+    prospective_fit: dict | None = None,
     git_commit: str = "unknown",
 ) -> list[dict[str, Any]]:
     """Run one seed/endpoint/method AL loop. Returns per-round metric dicts."""
@@ -351,7 +353,8 @@ def run_al_for_method(
         total_var_test = np.maximum(unc_test["total_var"], 1e-12)
         lower_t, upper_t, interval_var_t = apply_calibrator_bounds(mean_test, total_var_test, calibrator)
 
-        y_pred = np.nan_to_num(transformer.inverse(mean_test), nan=0.0, posinf=0.0, neginf=0.0)
+        point = inverse_point(mean_test, transformer, prospective_fit)
+        y_pred = np.nan_to_num(point, nan=0.0, posinf=0.0, neginf=0.0)
         lower = np.nan_to_num(transformer.inverse(lower_t), nan=0.0, posinf=0.0, neginf=0.0)
         upper = np.nan_to_num(transformer.inverse(upper_t), nan=0.0, posinf=0.0, neginf=0.0)
         lower, upper = np.minimum(lower, upper), np.maximum(lower, upper)
@@ -430,6 +433,7 @@ def run_al_for_method(
             "shortlist_multiplier": int(cfg.get("shortlist_multiplier", 10)),
             "target_transform": str(endpoint_spec.target_transform),
             "transform_fit_scope": transform_fit_scope,
+            **({"prospective_target_fit": prospective_fit} if prospective_fit else {}),
             "calibration_mode": str(calibrator.get("mode", "")),
             "calibration_target_coverage": float(cfg.get("target_coverage", 0.95)),
             "warm_start_or_cold_start": "warm_start",
@@ -730,6 +734,8 @@ def _parse_args() -> argparse.Namespace:
     ap.add_argument("--transform_fit_scope", default="train_pool",
                     choices=["train_pool", "initial_labeled"],
                     help="Fit the fixed target transform on all train-pool labels (legacy) or only initial labels.")
+    ap.add_argument("--prospective_targets", action="store_true",
+                    help="Select and fit targets from the verified uniform initial labels.")
     ap.add_argument("--mode", default="paper", choices=["paper", "fast", "full"],
                     help="Training config mode.")
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
@@ -751,6 +757,8 @@ def _parse_args() -> argparse.Namespace:
                     choices=("fusion", "graph", "fingerprint", "descriptors", "single_head"),
                     help="Run a separate architecture sensitivity arm with per-round train/validation RMSE.")
     args = ap.parse_args()
+    if args.prospective_targets and args.transform_fit_scope != "initial_labeled":
+        ap.error("--prospective_targets needs --transform_fit_scope initial_labeled")
     if args.ablation_variant and not {
         method.strip() for method in args.acq_methods.split(",") if method.strip()
     } <= {"random", "epistemic"}:
@@ -830,7 +838,14 @@ def main() -> None:
 
             fit_labels = (artifacts["initial_labeled"] if args.transform_fit_scope == "initial_labeled"
                           else train_pool_df)["y_true"].to_numpy(dtype=np.float64)
-            transformer = make_transformer(ep_spec.target_transform).fit(fit_labels)
+            prospective_fit = None
+            if args.prospective_targets:
+                ep_spec, transformer, prospective_fit = fit_prospective_target(
+                    ep_spec, artifacts, make_transformer)
+                print(f"[prospective] {endpoint} seed={seed} family={ep_spec.target_transform}",
+                      flush=True)
+            else:
+                transformer = make_transformer(ep_spec.target_transform).fit(fit_labels)
 
             # Per-endpoint c_hi override for calibration
             if hasattr(ep_spec, "c_hi") and ep_spec.c_hi is not None:
@@ -856,6 +871,7 @@ def main() -> None:
                     out_root=out_root,
                     split_mode=split_mode,
                     transform_fit_scope=args.transform_fit_scope,
+                    prospective_fit=prospective_fit,
                     git_commit=git_commit,
                 )
                 df_res = pd.DataFrame(res)
