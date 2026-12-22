@@ -1,0 +1,13 @@
+{
+  "split_root": "outputs_splits_final",
+  "paired_source": "analysis/final_paper_ready/paired_analysis/all_comparisons_per_seed.csv",
+  "sample_size": 600,
+  "subsamples_per_split": 10,
+  "neighbors": 5,
+  "rng_seed": 20261221,
+  "rdkit_version": "2023.09.6",
+  "size_matching": "minimum of the 80 locked training pools",
+  "endpoint_pool_summary": "median over seeds after averaging each seed's draws",
+  "activity_base": "mean absolute difference in midranks over all distinct pairs",
+  "effect": "100 * (acquisition RMSE - matched random RMSE) / matched random RMSE"
+}

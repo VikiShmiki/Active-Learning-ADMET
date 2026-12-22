@@ -31,7 +31,7 @@ Difficulty describes the work involved and excludes queue time.
 | 1 | Verify every literature claim against its source | 5 | 2 | 8 | Done |
 | 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Done |
 | 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Done |
-| 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Open |
+| 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Done |
 | 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Open |
 | 6 | Replicate the acquisition comparison on an independent dataset | 5 | 5 | 5 | Open |
 | 7 | Validate diagnostics for choosing an acquisition policy in advance | 5 | 5 | 5 | Open |
@@ -155,3 +155,24 @@ compiled Supporting Information. The manuscript, Supporting Information,
 and confidential response were rebuilt and the Overleaf bundle verified.
 Next is item 4, quantifying intrinsic endpoint diversity, density, and
 activity variation.
+
+### 4. Endpoint characteristics — complete, 21 December 2026
+
+The [analysis snapshot](../analysis/endpoint_characteristics/) combines
+size-matched ECFP4 diagnostics from 80 locked training pools with 960
+paired final-RMSE effects. With 600 molecules per sample, fifth-neighbor
+similarity ranged from 0.533 to 0.631 and local activity rank differences
+ranged from 0.581 to 0.733 of arbitrary-pair differences. Local variation
+had the largest descriptive rank correlation with the pooled BADGE-style
+and Core-set effects (Spearman ρ = 0.48, leave-one-endpoint-out range
+0.21–0.68). Global diversity and local density each had an absolute
+correlation of 0.05 with those effects. The associations describe eight
+endpoints from one chemistry collection.
+
+The [experiment guide](experiments.md#training-pool-characteristics)
+records the calculation. Two regression tests passed in the project
+container, and the paired summaries and rank correlations were checked
+against the archived tables. Supporting Information Table S14 reports
+the metrics alongside the matched effects. The manuscript, supplement,
+and confidential response were rebuilt and the Overleaf bundle verified.
+Next is item 5, the prospective-label-protocol rerun.

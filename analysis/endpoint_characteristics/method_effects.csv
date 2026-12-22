@@ -1,0 +1,97 @@
+endpoint,backend,compare_method,pct_rmse
+Caco-2 Papp A->B,deep_ensemble,badge,-0.18710336951141673
+Caco-2 Papp A->B,deep_ensemble,batchbald,-1.549270684385166
+Caco-2 Papp A->B,deep_ensemble,coreset,0.7192874098780444
+Caco-2 Papp A->B,deep_ensemble,covdrop,-0.3019384929938699
+Caco-2 Papp A->B,deep_ensemble,epistemic,-0.8036150213876242
+Caco-2 Papp A->B,deep_ensemble,noiseaware,1.541132787714355
+Caco-2 Papp A->B,mc_dropout,badge,0.930233431176233
+Caco-2 Papp A->B,mc_dropout,batchbald,0.854533813714179
+Caco-2 Papp A->B,mc_dropout,coreset,0.22737747652744894
+Caco-2 Papp A->B,mc_dropout,covdrop,-0.9805253926511444
+Caco-2 Papp A->B,mc_dropout,epistemic,0.5692549604000894
+Caco-2 Papp A->B,mc_dropout,noiseaware,-0.5363844063500207
+Caco-2 Permeability Efflux,deep_ensemble,badge,2.249000443263367
+Caco-2 Permeability Efflux,deep_ensemble,batchbald,0.49740609047124773
+Caco-2 Permeability Efflux,deep_ensemble,coreset,-0.02206545286002922
+Caco-2 Permeability Efflux,deep_ensemble,covdrop,0.6531539876045886
+Caco-2 Permeability Efflux,deep_ensemble,epistemic,4.03194720026424
+Caco-2 Permeability Efflux,deep_ensemble,noiseaware,1.548551822104982
+Caco-2 Permeability Efflux,mc_dropout,badge,1.4677751220910429
+Caco-2 Permeability Efflux,mc_dropout,batchbald,2.893047372061268
+Caco-2 Permeability Efflux,mc_dropout,coreset,1.4436166967285018
+Caco-2 Permeability Efflux,mc_dropout,covdrop,-0.09078945841363355
+Caco-2 Permeability Efflux,mc_dropout,epistemic,2.3909586776317164
+Caco-2 Permeability Efflux,mc_dropout,noiseaware,2.2477733935432616
+HLM CLint,deep_ensemble,badge,1.317449948799858
+HLM CLint,deep_ensemble,batchbald,0.9593110989962786
+HLM CLint,deep_ensemble,coreset,0.4196478369969848
+HLM CLint,deep_ensemble,covdrop,1.2656837823904517
+HLM CLint,deep_ensemble,epistemic,1.3939116714825819
+HLM CLint,deep_ensemble,noiseaware,0.46544957225205186
+HLM CLint,mc_dropout,badge,0.971754876572126
+HLM CLint,mc_dropout,batchbald,2.102606044896075
+HLM CLint,mc_dropout,coreset,0.04654326989672458
+HLM CLint,mc_dropout,covdrop,1.0599068779268266
+HLM CLint,mc_dropout,epistemic,1.6581966201993095
+HLM CLint,mc_dropout,noiseaware,1.711227186402478
+KSOL,deep_ensemble,badge,0.20600509520283747
+KSOL,deep_ensemble,batchbald,1.9943698602147664
+KSOL,deep_ensemble,coreset,-1.3752916497597978
+KSOL,deep_ensemble,covdrop,0.017284875952384017
+KSOL,deep_ensemble,epistemic,-0.032955839142702524
+KSOL,deep_ensemble,noiseaware,-0.9553947139929237
+KSOL,mc_dropout,badge,-3.6960790877562175
+KSOL,mc_dropout,batchbald,-3.38777672213997
+KSOL,mc_dropout,coreset,-1.9092293766503505
+KSOL,mc_dropout,covdrop,-3.8376663549829386
+KSOL,mc_dropout,epistemic,-1.4207299009693066
+KSOL,mc_dropout,noiseaware,-2.052219015290653
+LogD,deep_ensemble,badge,0.9324978949323697
+LogD,deep_ensemble,batchbald,0.6230020326563971
+LogD,deep_ensemble,coreset,-0.8712662114237253
+LogD,deep_ensemble,covdrop,1.1290410153345176
+LogD,deep_ensemble,epistemic,2.1536388114115765
+LogD,deep_ensemble,noiseaware,2.652179628427163
+LogD,mc_dropout,badge,1.0776661535027694
+LogD,mc_dropout,batchbald,9.052447728504939
+LogD,mc_dropout,coreset,2.9402175829398347
+LogD,mc_dropout,covdrop,5.879336967305335
+LogD,mc_dropout,epistemic,3.091105975158368
+LogD,mc_dropout,noiseaware,4.214315748794197
+MBPB,deep_ensemble,badge,1.1111574592937115
+MBPB,deep_ensemble,batchbald,1.3441717047202202
+MBPB,deep_ensemble,coreset,-0.12689334471734495
+MBPB,deep_ensemble,covdrop,-0.2738188179575292
+MBPB,deep_ensemble,epistemic,1.1094406690955103
+MBPB,deep_ensemble,noiseaware,0.9962028317461001
+MBPB,mc_dropout,badge,0.4960618371307931
+MBPB,mc_dropout,batchbald,1.5623106275259333
+MBPB,mc_dropout,coreset,0.1688468519806376
+MBPB,mc_dropout,covdrop,1.840422343360992
+MBPB,mc_dropout,epistemic,1.4674079137321523
+MBPB,mc_dropout,noiseaware,-1.162441004910986
+MLM CLint,deep_ensemble,badge,0.029838571601008203
+MLM CLint,deep_ensemble,batchbald,0.5849503997029569
+MLM CLint,deep_ensemble,coreset,-1.4845479484195372
+MLM CLint,deep_ensemble,covdrop,0.05100374359838935
+MLM CLint,deep_ensemble,epistemic,-0.2621592672592088
+MLM CLint,deep_ensemble,noiseaware,-0.10897388553672742
+MLM CLint,mc_dropout,badge,0.27910721601370253
+MLM CLint,mc_dropout,batchbald,0.49641522337164823
+MLM CLint,mc_dropout,coreset,-0.41347762374738223
+MLM CLint,mc_dropout,covdrop,0.8987581176974224
+MLM CLint,mc_dropout,epistemic,1.034207424951105
+MLM CLint,mc_dropout,noiseaware,1.2418179605466257
+MPPB,deep_ensemble,badge,1.1913243505989948
+MPPB,deep_ensemble,batchbald,-0.35900026584563965
+MPPB,deep_ensemble,coreset,-0.8433887063319926
+MPPB,deep_ensemble,covdrop,-0.561801934105981
+MPPB,deep_ensemble,epistemic,-0.7516586315573088
+MPPB,deep_ensemble,noiseaware,0.9167668389183161
+MPPB,mc_dropout,badge,-2.3912216377767246
+MPPB,mc_dropout,batchbald,-1.2870405489673165
+MPPB,mc_dropout,coreset,1.7408908966447723
+MPPB,mc_dropout,covdrop,-1.399967137806883
+MPPB,mc_dropout,epistemic,0.415880148259505
+MPPB,mc_dropout,noiseaware,1.4111475068567143

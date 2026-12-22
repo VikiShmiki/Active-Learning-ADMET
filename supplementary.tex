@@ -404,6 +404,39 @@ Backend & Method & $\rho_{\mathrm{epi},|e|}$ & Enrich. & Overlap & Next $\Delta$
 
 Endpoint-level actionability summaries and the remaining method-by-endpoint diagnostics are retained in the machine-readable artifact set; the main manuscript reports the aggregate patterns needed for interpretation.
 
+\subsection{Training-pool chemistry and local target variation}
+\label{sec:supp_endpoint_characteristics}
+
+We summarized the locked cluster-split training pools for eight endpoints and ten seeds. To control the dependence of nearest-neighbor similarity on sample size, we made ten uniform draws without replacement of 600 molecules per pool. The smallest pool contained exactly 600 molecules, so it was used in full. Structures were represented by chiral 2{,}048-bit ECFP4 fingerprints. Global diversity is the mean pairwise Tanimoto distance, $1-T$, over distinct pairs. Local density is the median Tanimoto similarity to the fifth-nearest other molecule. We broke similarity ties by the locked source index. The local activity ratio is the mean absolute difference in within-draw target midranks over each molecule's five nearest neighbors, divided by the mean absolute midrank difference over all distinct pairs in that draw. Values below one indicate smaller activity differences among local neighbors than among arbitrary pairs. Ranking keeps the comparison independent of assay units and limits the influence of skew and extreme values. The ratio reflects structure--activity variation at this fingerprint scale and can also reflect measurement noise.
+
+Table~\ref{tab:supp_endpoint_characteristics} gives medians across seeds after averaging each seed's draws. For each policy, backend, endpoint, and seed, the acquisition effect is the percentage difference in test RMSE relative to matched random acquisition at the final common round. Within each endpoint, we average the seed-level effects within each policy--backend combination, then give each included combination equal weight. We report averages across either all six acquisition policies or the two diversity-oriented policies, BADGE-style and Core-set. MBPB uses its documented seed-specific final label budgets.
+
+\begin{table}[H]
+\centering
+\caption{Training-pool characteristics and mean paired final-RMSE effects by endpoint. Pool size is the median original training-pool size. Structural and activity summaries use equally sized 600-molecule samples. Negative percentage differences favor acquisition over matched random sampling. Diversity policies are BADGE-style and Core-set.}
+\label{tab:supp_endpoint_characteristics}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & & & & \multicolumn{2}{c}{RMSE difference (\%)} \\
+\cmidrule(l){6-7}
+Endpoint & Pool size & Diversity & Density & Activity ratio & All policies & Diversity policies \\
+\midrule
+LogD & $3{,}356$ & 0.824 & 0.533 & 0.657 & $+2.74$ & $+1.02$ \\
+KSOL & $3{,}399$ & 0.819 & 0.540 & 0.683 & $-1.37$ & $-1.69$ \\
+HLM CLint & $2{,}492.5$ & 0.822 & 0.542 & 0.721 & $+1.11$ & $+0.69$ \\
+MLM CLint & $2{,}994$ & 0.825 & 0.538 & 0.605 & $+0.20$ & $-0.40$ \\
+Caco-2 Papp A$\to$B & $1{,}415$ & 0.819 & 0.568 & 0.717 & $+0.04$ & $+0.42$ \\
+Caco-2 Efflux Ratio & $1{,}427$ & 0.818 & 0.570 & 0.733 & $+1.61$ & $+1.28$ \\
+MPPB & $847$ & 0.805 & 0.598 & 0.661 & $-0.16$ & $-0.08$ \\
+MBPB & $639.5$ & 0.795 & 0.631 & 0.581 & $+0.71$ & $+0.41$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across endpoints, mean pairwise distance ranged from 0.795 to 0.825 and median fifth-neighbor similarity from 0.533 to 0.631. The local activity ratio ranged from 0.581 (MBPB) to 0.733 (Efflux). For the average effect across all policies, Spearman $\rho$ was $+0.21$ with global diversity, $-0.19$ with density, and $+0.10$ with the activity ratio. For BADGE-style and Core-set, the corresponding correlations were $-0.05$, $+0.05$, and $+0.48$. Leaving out one endpoint at a time gave $\rho$ between $+0.21$ and $+0.68$ for the latter association. The eight endpoints share a chemistry collection and differ in assay and response properties. These coefficients describe the observed rankings.
+
 \section{Compute-Aware Reporting}
 
 The comparison is protocol-matched, not compute-matched. MC Dropout trains one stochastic model per method, seed, endpoint, and round; Deep Ensemble trains five deterministic members. Deep Ensembles therefore train exactly five times as many models, but wall-clock cost does not follow that ratio, because MC Dropout performs many more stochastic inference passes per trained model. The MC Dropout range straddles the Deep Ensemble range rather than sitting above or below it: MC Dropout spans 10.10--14.71 h across the seven acquisition methods against Deep Ensemble's much narrower 11.19--12.22 h. The cheapest MC Dropout methods (BADGE 10.10 h, Core-set 10.81 h) are faster than any Deep Ensemble configuration, while the most expensive (Epistemic Top-$k$ 14.71 h, Noise-Aware 14.42 h, NN-Cov 14.31 h) run about 20\% longer than Deep Ensemble's slowest. Under MC Dropout, wall-clock cost is therefore governed more by the acquisition function than by the backend choice, and no single-direction comparison between backends is supportable.

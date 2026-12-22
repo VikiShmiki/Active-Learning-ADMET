@@ -26,6 +26,27 @@ when rerunning an analysis.
   `make_supplementary_artifacts.py`. The supplement generator writes a full
   asset set. Copy the figures and tables used by the paper after reviewing them.
 
+### Training-pool characteristics
+
+Run `python code/shared/endpoint_characteristics.py` in the project container
+to reproduce the [endpoint-characteristics analysis](../analysis/endpoint_characteristics/).
+The script reads the 80 locked cluster training pools and the published
+paired final-RMSE table. It uses chiral ECFP4 fingerprints to calculate
+mean pairwise distance and median fifth-neighbor similarity. For local
+activity variation it divides the mean absolute difference in target
+midranks along five-nearest-neighbor edges by the corresponding mean
+across all distinct pairs. This gives all endpoints a common rank scale
+and accommodates skew and ties.
+
+Ten label-independent subsamples of 600 molecules per pool equalize the
+sample sizes, with the pool used directly when it has exactly 600 rows.
+The analysis averages draws within each seed and takes the median across
+seeds. It relates these characteristics to the paired percentage change
+in final test RMSE versus random, checking the available labeled budget
+and final common round for each seed. The summaries give each policy and
+backend equal weight. Spearman correlations across the eight endpoints
+and their leave-one-endpoint-out ranges are descriptive.
+
 ## RF acquisition backend
 
 The [RF requirements](../code/classical_baseline/requirements.txt) support the
