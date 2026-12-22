@@ -32,8 +32,8 @@ Difficulty describes the work involved and excludes queue time.
 | 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Done |
 | 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Done |
 | 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Done |
-| 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Waiting for SLURM |
-| 6 | Replicate the acquisition comparison on an independent dataset | 5 | 5 | 5 | Open |
+| 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Ongoing |
+| 6 | Replicate the acquisition comparison on an independent dataset | 5 | 5 | 5 | [Ready for Jana](independent_replication.md) |
 | 7 | Validate diagnostics for choosing an acquisition policy in advance | 5 | 5 | 5 | Open |
 | 8 | Test multi-stage acquisition schedules | 4 | 4 | 4 | Open |
 | 9 | Test a finer similarity gradient within analog series | 4 | 4 | 4 | Open |
@@ -177,7 +177,7 @@ the metrics alongside the matched effects. The manuscript, supplement,
 and confidential response were rebuilt and the Overleaf bundle verified.
 Next is item 5, the prospective-label-protocol rerun.
 
-### 5. Prospective labeling protocol — submitted, 22 December 2026
+### 5. Prospective labeling protocol — ongoing, submitted 22 December 2026
 
 [The prospective protocol](experiments.md#prospective-labeling-protocol)
 fixes the original partitions and uses 200 uniformly selected starting
@@ -199,3 +199,11 @@ CPU comparison once the 160 cells have validated.
 Completion still requires the SLURM results, validation of the paired
 analysis, and integration into the manuscript, Supporting Information, and
 confidential response. The launch code is in commit `5117d81`.
+
+### 6. Independent replication — ready for Jana
+
+The [replication handoff](independent_replication.md) gives Jana the dataset
+requirements, a split-preparation command, and a GPU launcher for her own
+checkout and HPC account. The prospective protocol is available for the
+independent pilot while item 5 is ongoing. The final cross-dataset
+comparison uses item 5's observed results once they are available.

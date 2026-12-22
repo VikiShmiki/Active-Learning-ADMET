@@ -9,6 +9,7 @@ backend and its analysis joined the repository in commit `1378abe`.
 | --- | --- |
 | [Code](code/) | `mc_dropout/`, `ensemble/`, `classical_baseline/`, and shared split and analysis utilities |
 | [Experiments](docs/experiments.md) | Reproduction commands, run inputs, and analysis results |
+| [Independent replication handoff](docs/independent_replication.md) | Item 6 dataset preparation and GPU pilot for Jana |
 | [Status](STATUS.md) | What is finished and what remains before manuscript submission |
 | [Analysis](analysis/) | Published numeric snapshots for the GNN, RF, and sensitivity studies |
 | [Locked splits](outputs_splits_final/) and [similarity splits](outputs_splits_similarity/) | Exact train, validation, test, and initial labeled sets |
