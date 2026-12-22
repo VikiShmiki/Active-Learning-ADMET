@@ -32,7 +32,7 @@ Difficulty describes the work involved and excludes queue time.
 | 2 | Stabilize the Efflux inverse-transform comparison | 5 | 3 | 7 | Done |
 | 3 | Add distributions for the three identity-transformed targets | 4 | 1 | 7 | Done |
 | 4 | Quantify intrinsic diversity, density, and activity variation by endpoint | 4 | 2 | 6 | Done |
-| 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Open |
+| 5 | Rerun the benchmark with a prospective label protocol | 5 | 5 | 5 | Waiting for SLURM |
 | 6 | Replicate the acquisition comparison on an independent dataset | 5 | 5 | 5 | Open |
 | 7 | Validate diagnostics for choosing an acquisition policy in advance | 5 | 5 | 5 | Open |
 | 8 | Test multi-stage acquisition schedules | 4 | 4 | 4 | Open |
@@ -176,3 +176,26 @@ against the archived tables. Supporting Information Table S14 reports
 the metrics alongside the matched effects. The manuscript, supplement,
 and confidential response were rebuilt and the Overleaf bundle verified.
 Next is item 5, the prospective-label-protocol rerun.
+
+### 5. Prospective labeling protocol — submitted, 22 December 2026
+
+[The prospective protocol](experiments.md#prospective-labeling-protocol)
+fixes the original partitions and uses 200 uniformly selected starting
+molecules. Transform choices and power fits use initial labels. Efflux
+uses the verified point inverse with its tangent knot set from initial and
+validation labels. The split generator verified all 80 partitions and
+both backends passed a round-one smoke test with matching ordered random
+acquisitions. All 80 prospective transform fits and the 20 locked Efflux
+inverse inputs were also checked independently.
+
+First array **4757** contains task 0 (MC Dropout, seed 0) and task 10
+(Deep Ensemble, seed 0). It was pending for resources when submitted.
+The current account permits one GPU job at a time. Each task requests
+20 hours and covers the eight endpoints for one backend and seed. The
+local `admet-prospective` tmux session feeds the remaining tasks as slots
+open, records job IDs in `runs/prospective_job_history.jsonl`, and queues
+CPU comparison once the 160 cells have validated.
+
+Completion still requires the SLURM results, validation of the paired
+analysis, and integration into the manuscript, Supporting Information, and
+confidential response. The launch code is in commit `5117d81`.

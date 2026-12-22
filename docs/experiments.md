@@ -102,13 +102,23 @@ unfinished endpoint. The feeder queues waves of at most four tasks with a
 one-job throttle. It records array IDs in `runs/prospective_job_history.jsonl`
 and submits CPU analysis after all validated cells are available.
 
+The first GPU array is `4757`. Check the journal above and
+`logs/prospective/feeder.log` for later waves. The preparation command is:
+
+```bash
+python code/shared/make_initialization_ablation_splits.py \
+  --source_root outputs_splits_final --out_base outputs_splits_prospective \
+  --regimes uniform_random \
+  --endpoints 'LogD,KSOL,HLM CLint,MLM CLint,Caco-2 Papp A->B,Caco-2 Permeability Efflux,MPPB,MBPB'
+```
+
 The primary outcomes are seed-paired final-common-round RMSE effects
 relative to random, and prospective-minus-locked changes in those effects.
 Each backend and contrast has a separate Benjamini–Hochberg family of 48
 two-sided exact sign-flip tests. Nominal intervals resample ten seeds.
 The locked Efflux point predictions are also replayed under the same tangent
 rule, retaining the original full-pool power fit. The output records both
-the standardized-inverse and published-inverse locked effects. An interaction
+the tangent-inverse and published-inverse locked effects. An interaction
 represents the joint change in starting-label selection and transform protocol.
 
 ### Chemical similarity
